@@ -44,6 +44,21 @@ python pipeline/validate_graph.py
 ```
 Copilot (optional locally): create `.env.local` with `ANTHROPIC_API_KEY=...` (ask Youssef privately). **Never commit it.** In production the key lives only in Vercel → Project Settings → Environment Variables.
 
+## Design decisions (keep in sync — every new decision goes here, in the same PR)
+| Topic | Decision |
+|---|---|
+| Look | Dark **"memory" gallery**: near-black room; warm gold light for the past (≤ 2026), cyan fog and glow for the future (≥ 2027). |
+| Room | **One reusable room shell** for every year (`src/world/layout.js`): 3 wall slots + 3 floor slots → max **6 exhibits per year**; extra events are listed in the HUD. |
+| Exhibit spot by `kind` | `discovery` → wall frame · `crisis` → cracked wall plaque · `invention` → pedestal · `human` → statue base. |
+| Exhibit object | Each event gets **its own custom 3D object** (e.g. a phone-like object for 2007), made in Blender → GLB in `public/models/`, referenced by the event's optional `model` field. Until then (`model: null`) a **grey placeholder** is shown. |
+| Future events | Not yet remembered = translucent **cyan ghost** ("Forgotten, not lost — click to discover and remember"). |
+| Camera | **3 fixed viewpoints** per room (entrance, left, right), point-and-click style; click an exhibit → camera **focuses** on it; `Esc` returns. Keys: `←` `→` change viewpoint. |
+| Transitions | Smooth, slightly **cinematic**: eased curved camera paths, FOV easing, gentle idle "breathing". Changing room = glide to the door → fade to black → push-in arrival. **Reduced motion → instant cuts.** |
+| Doors | Left door = previous year with events, right door = next year. The 2026 room has a **discreet hidden door** to the "20 Nuits" room (the intro ends with *P.S. Make sure to find the hidden room in 2026.*). |
+| Accessibility | The canvas is decorative (`aria-hidden`); every action (exhibits, doors, viewpoints) also exists as a **HUD button**, so the 3D world is usable with keyboard and screen reader. |
+| Languages | **FR (default) + EN** toggle; missing EN text falls back to FR. |
+| Performance | The 3D world is lazy-loaded after the intro (small first paint). |
+
 ---
 
 ## ✅ LES LIVRABLES — what the juries require (keep this checklist updated!)

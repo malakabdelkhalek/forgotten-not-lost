@@ -1,17 +1,19 @@
 // App shell (owner: Youssef). Other members: change this file only through a PR that says why.
-// TEMPORARY: `stage`, `lang` and `year` are local state until Malak's store (WP1, src/state/store.js)
-// lands; then they move to useMuseum (settings.lang, settings.introSeen, currentYear).
-import { lazy, Suspense, useState } from 'react'
+// Shared state comes from Malak's store (src/state/store.js): language, current year, selection.
+import { lazy, Suspense, useEffect, useState } from 'react'
 import Intro from './intro/Intro.jsx'
 import { t } from './i18n/index.js'
+import { useMuseum } from './state/store.js'
 
 // Three.js is heavy: load the 3D world only after the intro (fast first paint, eco-friendlier).
 const MuseumCanvas = lazy(() => import('./world/MuseumCanvas.jsx'))
 
 export default function App() {
-  const [stage, setStage] = useState('intro') // 'intro' | 'museum'
-  const [lang, setLang] = useState('fr')
-  const [year] = useState(2006)
+  const [stage, setStage] = useState('intro') // 'intro' | 'museum'  (WP4 will remember "skip" via settings.introSeen)
+  const [hiddenRoomOpen, setHiddenRoomOpen] = useState(false)
+  const lang = useMuseum((s) => s.settings.lang)
+  const setSetting = useMuseum((s) => s.setSetting)
+  useEffect(() => { document.documentElement.lang = lang }, [lang])
 
   return (
     <>
@@ -22,7 +24,7 @@ export default function App() {
           {stage === 'museum' && (
             <button type="button" disabled title="WP6 (Ahmed)">{t('museum.accessibleMode', lang)}</button>
           )}
-          <button type="button" onClick={() => setLang(lang === 'fr' ? 'en' : 'fr')} lang={lang === 'fr' ? 'en' : 'fr'}>
+          <button type="button" onClick={() => setSetting('lang', lang === 'fr' ? 'en' : 'fr')} lang={lang === 'fr' ? 'en' : 'fr'}>
             {t('lang.switch', lang)}
           </button>
         </div>
@@ -32,18 +34,22 @@ export default function App() {
         {stage === 'intro' ? (
           <Intro lang={lang} onDone={() => setStage('museum')} />
         ) : (
-          <>
-            <h1 className="visually-hidden">{t('museum.room', lang, { year })}</h1>
-            <Suspense fallback={<p role="status" className="loading">…</p>}>
-              <MuseumCanvas lang={lang} year={year} />
-            </Suspense>
+          <Suspense fallback={<p role="status" className="loading">…</p>}>
+            <MuseumCanvas onOpenHiddenRoom={() => setHiddenRoomOpen(true)} />
             {/* Overlay slots (2D DOM, outside the canvas):
-                <ExhibitPanel />   WP5  Malak
-                <YearCorridor />   WP6  Ahmed
+                <ExhibitPanel />   WP5  Malak  (reads selectedEventId from the store)
+                <YearCorridor />   WP6  Ahmed  (setYear)
                 <AccessibleView /> WP6  Ahmed
                 <Mascot />         WP10 Ahmed
                 <BetModal />       WP11 Ahmed */}
-          </>
+            {hiddenRoomOpen && (
+              // Placeholder until WP15 (Ahmed) provides <HiddenRoom onClose=… />
+              <div role="dialog" aria-modal="true" aria-label="20 Nuits" className="hidden-room-placeholder">
+                <p>{t('hidden.placeholder', lang)}</p>
+                <button type="button" autoFocus onClick={() => setHiddenRoomOpen(false)}>{t('hidden.close', lang)}</button>
+              </div>
+            )}
+          </Suspense>
         )}
       </main>
     </>
