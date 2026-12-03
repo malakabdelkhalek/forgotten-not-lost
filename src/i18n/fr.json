@@ -1,0 +1,11 @@
+{
+  "app.title": "Oublié mais pas perdu",
+  "app.skipToContent": "Aller au contenu",
+  "lang.switch": "English",
+  "intro.placeholder": "Demandez-moi n'importe quoi…",
+  "intro.send": "Envoyer",
+  "intro.skip": "Passer l'intro",
+  "museum.canvasLabel": "Salle du musée en 3D. Utilisez le mode accessible pour une version texte.",
+  "museum.accessibleMode": "Mode accessible",
+  "museum.room": "Salle {year}"
+}
