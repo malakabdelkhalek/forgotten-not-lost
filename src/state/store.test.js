@@ -14,11 +14,14 @@ describe('store API (PROJECT_BRIEF §5)', () => {
   });
 
   it('years, events by year, navigation', () => {
-    expect(S().yearsWithEvents()).toEqual([2006, 2007, 2012, 2026, 2031]);
+    const years = S().yearsWithEvents();
+    for (let y = 2006; y <= 2026; y++) expect(years).toContain(y); // every past room has exhibits
+    expect(years).toContain(2031);
     expect(S().currentYear).toBe(2006);
     S().setYear(2012);
     expect(S().currentYear).toBe(2012);
-    expect(S().eventsByYear(2012).map((e) => e.id)).toEqual(['e2012_alexnet']);
+    expect(S().eventsByYear(2012).map((e) => e.id)).toContain('e2012_alexnet');
+    for (let y = 2006; y <= 2026; y++) expect(S().eventsByYear(y).length).toBeLessThanOrEqual(10); // room capacity
     S().selectEvent('e2007_iphone');
     expect(S().selectedEventId).toBe('e2007_iphone');
   });
@@ -51,8 +54,8 @@ describe('store API (PROJECT_BRIEF §5)', () => {
 
   it('branchOf on sample data', () => {
     const br = S().branchOf('e2031_offline_assistant');
-    expect(br.ancestors).toEqual(['e2007_iphone', 'e2012_alexnet', 'e2026_nuit20']);
+    expect(br.ancestors).toEqual(expect.arrayContaining(['e2007_iphone', 'e2012_alexnet', 'e2026_nuit20']));
     expect(br.descendants).toEqual([]);
-    expect(br.edges).toHaveLength(3);
+    expect(br.edges.filter((e) => e.to === 'e2031_offline_assistant').length).toBeGreaterThanOrEqual(3);
   });
 });

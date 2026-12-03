@@ -62,6 +62,11 @@ Copilot (optional locally): create `.env.local` with `ANTHROPIC_API_KEY=...` (as
 | Accessibility | The canvas is decorative (`aria-hidden`); every action (exhibits, doors, turning, secret panel) also exists as a **HUD button**, so the museum works with keyboard and screen reader. |
 | Languages | **FR (default) + EN** toggle; missing EN text falls back to FR. |
 | Performance | The 3D world is lazy-loaded after the intro; textures are small JPEGs generated in Blender; no network fetch for lighting. |
+| Past events (WP7) | **53 curated real events, 2006–2026**, every year filled (1–5 per room, max 10). Each has FR + EN title and summary, a source opened during curation, and `model: null` (optional `.glb` path, checked by the validator). Full keep/merge/drop log: [docs/research/WP7_curation_log.md](docs/research/WP7_curation_log.md). |
+| Crises | A crisis is kept only if its answer is in the museum (`solved_by`: Ebola → vaccine, COVID → mRNA, Notre-Dame fire → reopening). **3 stay unresolved on purpose as hooks for the future rooms**: 2008 financial crisis, WannaCry, hottest year 2023. Wars and pure natural disasters are left out. |
+| Edges | `led_to` / `solved_by` / `caused`, **each with a one-line reason** in `note`, and both directions must hold historically. No "same domain" links. An event that cannot be linked is dropped, unless it is a key exhibit (it then stays as an open tip for the future pipeline). |
+| AI thread | Limited to **7 milestones** (AlexNet, AlphaGo, Transformer, ChatGPT, Nobel Physics, EU AI Act, IMO gold), plus AlphaFold and its Nobel under `biology`, so the AI does not take over the museum. |
+| Kinds & domains | Science Nobel prizes = `discovery` (frame); peace Nobel prizes = `human` (statue). There is no new domain: economy → `society`/`computing`, agriculture → `biology`, engineering → `transport`. |
 
 ---
 
