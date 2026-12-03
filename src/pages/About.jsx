@@ -15,7 +15,7 @@ const challenges = ['dataDetective', 'responsibleCopilot', 'matrixBug', 'userExp
 
 export default function About({ lang = 'fr' }) {
   return (
-    <main id="main" className="about-page">
+    <div className="about-page">
       <header className="about-heading">
         <p className="about-eyebrow">{t('about.eyebrow', lang)}</p>
         <h1>{t('about.title', lang)}</h1>
@@ -78,6 +78,6 @@ export default function About({ lang = 'fr' }) {
           <li>{t('about.license.content', lang)}</li>
         </ul>
       </section>
-    </main>
+    </div>
   )
 }

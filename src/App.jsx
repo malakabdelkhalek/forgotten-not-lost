@@ -4,6 +4,7 @@
 import { lazy, Suspense, useState } from 'react'
 import Intro from './intro/Intro.jsx'
 import { t } from './i18n/index.js'
+import ExhibitPanel from './ui/ExhibitPanel/ExhibitPanel.jsx'
 
 // Three.js is heavy: load the 3D world only after the intro (fast first paint, eco-friendlier).
 const MuseumCanvas = lazy(() => import('./world/MuseumCanvas.jsx'))
@@ -37,8 +38,9 @@ export default function App() {
             <Suspense fallback={<p role="status" className="loading">…</p>}>
               <MuseumCanvas lang={lang} year={year} />
             </Suspense>
+            <ExhibitPanel lang={lang} />
             {/* Overlay slots (2D DOM, outside the canvas):
-                <ExhibitPanel />   WP5  Malak
+                <ExhibitPanel />   WP5  Malak (done, above)
                 <YearCorridor />   WP6  Ahmed
                 <AccessibleView /> WP6  Ahmed
                 <Mascot />         WP10 Ahmed

@@ -4,7 +4,7 @@ import './Credits.css'
 
 export default function Credits({ lang = 'fr' }) {
   return (
-    <main id="main" className="credits-page">
+    <div className="credits-page">
       <header className="credits-heading">
         <p className="credits-eyebrow">{t('credits.eyebrow', lang)}</p>
         <h1>{t('credits.title', lang)}</h1>
@@ -46,6 +46,6 @@ export default function Credits({ lang = 'fr' }) {
       </section>
 
       <p className="credits-license-note">{t('credits.allowedLicenses', lang)}</p>
-    </main>
+    </div>
   )
 }

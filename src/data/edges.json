@@ -1,0 +1,5 @@
+[
+  { "from": "e2007_iphone", "to": "e2031_offline_assistant", "type": "led_to", "note": "A computer in every pocket: the device the offline assistant runs on." },
+  { "from": "e2012_alexnet", "to": "e2031_offline_assistant", "type": "led_to", "note": "Deep learning is the technique behind today's AI assistants." },
+  { "from": "e2026_nuit20", "to": "e2031_offline_assistant", "type": "led_to", "note": "Fiction: Nuitudiants of 2026 among the builders." }
+]

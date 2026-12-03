@@ -33,5 +33,19 @@
     "author": "Poimandres",
     "license": "MIT",
     "url": "https://github.com/pmndrs/zustand"
+  },
+  {
+    "name": "@react-three/drei",
+    "type": "library",
+    "author": "Poimandres",
+    "license": "MIT",
+    "url": "https://github.com/pmndrs/drei"
+  },
+  {
+    "name": "Anthropic SDK (@anthropic-ai/sdk)",
+    "type": "library",
+    "author": "Anthropic",
+    "license": "MIT",
+    "url": "https://github.com/anthropics/anthropic-sdk-typescript"
   }
 ]
