@@ -113,6 +113,10 @@ def main() -> int:
                 warn(where, "past event: year_range / confidence should be null")
         if not isinstance(e.get("sources"), list):
             err(where, "sources must be a list")
+        # Optional: the event's own 3D object (GLB in public/models/), null until it is made in Blender.
+        mdl = e.get("model")
+        if mdl is not None and not (isinstance(mdl, str) and mdl.endswith(".glb")):
+            err(where, 'model must be null or a path to a .glb file (e.g. "/models/e2007_iphone.glb")')
 
     # ---------- edges ----------
     seen_edges = set()

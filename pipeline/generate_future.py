@@ -347,7 +347,7 @@ def generate(args):
             ev = {"id": eid, "year": year, "era": "future", "kind": ans["kind"], "domain": ans["domain"],
                   "title_fr": ans["title_fr"].strip(), "title_en": ans["title_en"].strip(),
                   "summary_fr": ans["summary_fr"].strip(), "summary_en": ans["summary_en"].strip(),
-                  "sources": [], "image": None, "fictional": True, "year_range": yr, "confidence": conf}
+                  "sources": [], "image": None, "model": None, "fictional": True, "year_range": yr, "confidence": conf}
             new_events.append(ev)
             pool.append(ev)
             gen_of[eid] = gen

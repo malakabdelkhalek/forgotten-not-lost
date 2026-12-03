@@ -18,5 +18,6 @@ python pipeline/generate_future.py generate --mode offline   # writes pipeline/o
 python pipeline/generate_future.py generate --mode offline --answers pipeline/out/answers.json
 python pipeline/generate_future.py apply                     # adds the approved ones to src/data
 python pipeline/test_generate_future.py                      # 26 checks, no AI needed
+python pipeline/network_report.py --past                    # events per year/domain/kind, orphans, open tips (read-only)
 ```
 `pipeline/out/` is git-ignored (drafts). Options: `--target 22`, `--max-rounds 6`, `--seed 7`.
