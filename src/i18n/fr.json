@@ -104,5 +104,6 @@
   "notFound.title": "La maison oublie toujours",
   "notFound.message": "On dirait que cette page a quitté la table. Retournons au musée.",
   "notFound.navigation": "Navigation de la page introuvable",
-  "notFound.homeLink": "Retourner à l'accueil"
+  "notFound.homeLink": "Retourner à l'accueil",
+  "credits.type.model": "Modèle 3D"
 }
