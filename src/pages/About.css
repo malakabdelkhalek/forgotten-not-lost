@@ -1,0 +1,103 @@
+.about-page {
+  width: min(100% - 2rem, 64rem);
+  min-height: 100%;
+  margin: 0 auto;
+  padding: 6rem 0 3rem;
+  line-height: 1.65;
+}
+
+.about-heading {
+  margin-bottom: 1.5rem;
+}
+
+.about-heading h1 {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+}
+
+.about-eyebrow {
+  margin: 0 0 0.4rem;
+  color: #f2c14e;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.about-nav {
+  margin: 0 0 2.5rem;
+  padding: 1rem;
+  border: 1px solid #525866;
+  border-radius: 10px;
+  background: #1a1d26;
+}
+
+.about-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.about-nav a {
+  color: #a9d8ff;
+}
+
+.about-nav a:hover {
+  color: #d5ecff;
+}
+
+.about-section {
+  margin: 0 0 2.5rem;
+  scroll-margin-top: 5rem;
+}
+
+.about-section h2 {
+  margin: 0 0 0.75rem;
+  font-size: clamp(1.35rem, 3vw, 1.8rem);
+}
+
+.about-section p {
+  max-width: 54rem;
+  color: #d0d1d7;
+}
+
+.about-stack-list,
+.about-detail-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.about-stack-list li,
+.about-detail-list li,
+.about-challenge-list li {
+  padding: 0.9rem 1rem;
+  border: 1px solid #525866;
+  border-radius: 10px;
+  background: #1a1d26;
+}
+
+.about-challenge-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding-left: 2rem;
+}
+
+.about-challenge-list li {
+  padding-left: 1.25rem;
+}
+
+.about-challenge-list h3 {
+  margin: 0 0 0.4rem;
+  font-size: 1.1rem;
+}
+
+.about-challenge-list p {
+  margin: 0;
+}
