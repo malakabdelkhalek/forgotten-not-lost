@@ -12,6 +12,29 @@
 - Future memories come from **AI-assisted extrapolation grounded in our curated graph**, reviewed by humans (see *How we remembered the future*).
 - Fully usable in **Accessible mode** (keyboard + screen reader), with a skippable intro and reduced-motion support.
 
+## Folder layout (who owns what)
+```
+api/                    Malak   Vercel serverless function (copilot)
+pipeline/               Malak   Python: graph validator + future-events pipeline
+public/models/          Youssef GLB models from Blender
+src/App.jsx, main.jsx   Youssef app shell (others: PR + explain why)
+src/intro/              Youssef intro sequence
+src/world/              Youssef 3D rooms, exhibits, doors, camera
+src/state/              Malak   zustand store + reveal logic (shared contract)
+src/data/               Malak (schema, future) / Ahmed (past content, nuit_history)
+src/i18n/               everyone adds their own keys (fr.json required, en.json optional)
+src/ui/ExhibitPanel/    Malak   branch view
+src/ui/DataDetective/   Malak
+src/ui/Casino/          Ahmed (UI) + Malak (odds)
+src/ui/Mascot/          Ahmed   mascot + copilot chat
+src/ui/AccessibleView/  Ahmed
+src/ui/YearCorridor/    Ahmed
+src/ui/HiddenRoom/      Ahmed
+src/pages/              Malak (How it works pages) / Ahmed (Credits, About, 404)
+docs/                   défi documents (BUG_MATRICE.md, DATA_DETECTIVE.md)
+```
+Workflow: branch `wp<N>-<name>-<slug>` → PR to `main` with the template → reviewed by Youssef → merge. Never push to `main`.
+
 ## Run locally
 ```bash
 npm install

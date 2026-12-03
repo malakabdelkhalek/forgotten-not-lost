@@ -1,0 +1,11 @@
+{
+  "app.title": "Forgotten, Not Lost",
+  "app.skipToContent": "Skip to content",
+  "lang.switch": "Français",
+  "intro.placeholder": "Ask me anything…",
+  "intro.send": "Send",
+  "intro.skip": "Skip intro",
+  "museum.canvasLabel": "3D museum room. Use accessible mode for a text version.",
+  "museum.accessibleMode": "Accessible mode",
+  "museum.room": "Room {year}"
+}
