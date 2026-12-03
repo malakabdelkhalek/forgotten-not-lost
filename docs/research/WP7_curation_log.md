@@ -184,13 +184,13 @@ Batch 4's growth tables (B1â€“B4) are not events, so they are untouched. The Sta
 | 25 | e2020_alphafold | led_to | e2024_nobel_chemistry | Hassabis and Jumper share the 2024 chemistry Nobel for AlphaFold 2, presented in 2020. |
 | 26 | e2022_chatgpt | led_to | e2024_eu_ai_act | After ChatGPT, the European Parliament added rules for general-purpose AI models (June 2023 position), which are in the final AI Act. |
 | 27 | e2018_gdpr | led_to | e2024_eu_ai_act | The AI Act follows the GDPR model of EU-wide rules with fines, and is designed to apply alongside it. |
-| 28 | e2014_ebola | solved_by | e2019_ervebo | Ervebo was tested during the 2014–2016 West African outbreak (notably in Guinea) and recommended in 2019 (EMA). |
+| 28 | e2014_ebola | solved_by | e2019_ervebo | Ervebo was tested during the 2014â€“2016 West African outbreak (notably in Guinea) and recommended in 2019 (EMA). |
 | 29 | e2020_covid19 | solved_by | e2020_mrna_vaccine | The first mRNA vaccine was authorised less than a year after the pandemic was declared. |
 | 30 | e2021_malaria_vaccine | led_to | e2023_r21_malaria | WHO: R21 is the second malaria vaccine it recommends, following RTS,S (2021), to meet demand that far exceeds RTS,S supply. |
 | 31 | e2019_notre_dame_fire | solved_by | e2024_notre_dame_reopen | Five years of work by craftspeople, funded by donations from all over the world, reopened the cathedral on 7 Dec 2024. |
-| 32 | e2015_paris_agreement | led_to | e2016_kigali | UNEP called Kigali the largest climate breakthrough since Paris: the single biggest step towards the well-below-2 °C target agreed there. |
+| 32 | e2015_paris_agreement | led_to | e2016_kigali | UNEP called Kigali the largest climate breakthrough since Paris: the single biggest step towards the well-below-2 Â°C target agreed there. |
 | 33 | e2015_paris_agreement | led_to | e2018_school_strike | Greta Thunberg's school strike demanded that Sweden cut its emissions in line with the Paris Agreement. |
-| 34 | e2016_kigali | led_to | e2023_ozone | Kigali amended the Montreal Protocol; the 2023 UN assessment of that protocol confirms the ozone recovery and counts Kigali's expected 0.3–0.5 °C of avoided warming. |
+| 34 | e2016_kigali | led_to | e2023_ozone | Kigali amended the Montreal Protocol; the 2023 UN assessment of that protocol confirms the ozone recovery and counts Kigali's expected 0.3â€“0.5 Â°C of avoided warming. |
 | 35 | e2020_solar_cheapest | led_to | e2025_renewables | Science credits falling prices that made solar and wind the cheapest power in much of the world for the 2025 renewables surge. |
 | 36 | e2007_mpesa | led_to | e2031_offline_assistant | Fiction: M-Pesa proved basic phones can deliver services to people with no infrastructure; the offline assistant does the same for school. |
 | 37 | e2014_malala | led_to | e2031_offline_assistant | Fiction: Malala's fight for girls' education is the goal the offline school assistant serves. |
