@@ -47,5 +47,12 @@
     "author": "Anthropic",
     "license": "MIT",
     "url": "https://github.com/anthropics/anthropic-sdk-typescript"
+  },
+  {
+    "name": "Museum room & exhibit stands (museum_room.glb, museum_props.glb)",
+    "type": "model",
+    "author": "Forgotten, Not Lost team — generated with Blender by blender/build_museum.py",
+    "license": "CC BY 4.0",
+    "url": "https://www.blender.org/"
   }
 ]

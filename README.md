@@ -16,7 +16,8 @@
 ```
 api/                    Malak   Vercel serverless function (copilot)
 pipeline/               Malak   Python: graph validator + future-events pipeline
-public/models/          Youssef GLB models from Blender
+blender/                Youssef Blender build script (+ museum.blend) that generates the room GLBs
+public/models/          Youssef GLB models from Blender (museum_room, museum_props, one per event)
 src/App.jsx, main.jsx   Youssef app shell (others: PR + explain why)
 src/intro/              Youssef intro sequence
 src/world/              Youssef 3D rooms, exhibits, doors, camera
@@ -41,8 +42,26 @@ npm install
 npm run dev
 # data check
 python pipeline/validate_graph.py
+# rebuild the 3D room + stands from Blender (Blender 5.x); add `-- --preview` for renders in blender/previews/
+blender --background --factory-startup --python blender/build_museum.py
 ```
 Copilot (optional locally): create `.env.local` with `ANTHROPIC_API_KEY=...` (ask Youssef privately). **Never commit it.** In production the key lives only in Vercel → Project Settings → Environment Variables.
+
+## Design decisions (keep in sync — every new decision goes here, in the same PR)
+| Topic | Decision |
+|---|---|
+| Look | **Grand classical museum**: red walls, marble pilasters and dado, checkerboard marble floor, coffered ceiling with a skylight, gilded frames. Built in **Blender** by a script (`blender/build_museum.py`) → `public/models/museum_room.glb` + `museum_props.glb` (~0.6 MB total). |
+| Past vs future | Past rooms (≤ 2026): warm gallery light. Future rooms (≥ 2027): **the same room re-tinted cold cyan, in mist** — a fading memory. |
+| Room | **One reusable room** for every year. **Front wall + left wall = exhibits** (3 frames + 2 stands each → max **10 exhibits per year**; extra events are listed in the HUD). **Right wall = door to the next year. Behind you = the door you came in by (previous year).** |
+| Exhibit stand by `kind` | `discovery` → gilded frame · `crisis` → cracked bronze plaque · `invention` → square pedestal · `human` → round statue base. |
+| Exhibit object | Each event gets **its own 3D object** made in Blender (e.g. a phone-like object for 2007) → GLB in `public/models/`, set in the event's optional `model` field. Until then (`model: null`) a **grey placeholder** sits on the stand. |
+| Future events | Not yet remembered = translucent **cyan hologram** ("Forgotten, not lost — click to discover and remember"). |
+| Camera | You stand on the medallion in the middle and **turn to face a wall** (◄ ► buttons or `←` `→`): far wall → right wall → behind you → left wall. Click an exhibit → you **walk up to it** and the exhibit panel opens; `Esc` steps back. |
+| Transitions | Smooth, slightly **cinematic**: curved camera moves, head-like turns, FOV easing, gentle idle "breathing". Changing room = **the doors swing open**, you walk to them, fade to black, you arrive through the next room's door. **Reduced motion → instant cuts.** |
+| Hidden room | In **2026**, one of the tall corner panels of the left wall is a **secret panel** (the others are identical decoys): it sinks into the wall and opens the "20 Nuits" room. The intro ends with *P.S. Make sure to find the hidden room in 2026.* |
+| Accessibility | The canvas is decorative (`aria-hidden`); every action (exhibits, doors, turning, secret panel) also exists as a **HUD button**, so the museum works with keyboard and screen reader. |
+| Languages | **FR (default) + EN** toggle; missing EN text falls back to FR. |
+| Performance | The 3D world is lazy-loaded after the intro; textures are small JPEGs generated in Blender; no network fetch for lighting. |
 
 ---
 
