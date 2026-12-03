@@ -1,0 +1,101 @@
+# Forgotten, Not Lost — Museum of Humanity's Successes · 2006 → 2046
+*Nuit de l'Info 2026 — Sujet 2026 : « le musée des réussites de l'Humanité »*
+
+> You typed something into an obscure AI and woke up in 2046. You saw everything — then came back, and the memories started fading. This is the museum you built before you forgot.
+
+🔗 **Live site:** `TODO (Vercel URL)` · 🧭 Team: Youssef, Malak, Ahmed (TEK-UP, Ariana, Tunisia)
+
+## What it is
+- A **3D museum**: one room per year from 2006 to 2046; paintings, pedestals, statues and cracked plaques are exhibits.
+- Every exhibit sits in a **cause → effect graph** (`led_to`, `solved_by`, `caused`).
+- **Past (2006–2026)**: documented, sourced, freely explorable. **Future (2027–2046)**: *forgotten but not lost* — blurred memories unlocked one by one.
+- Future memories come from **AI-assisted extrapolation grounded in our curated graph**, reviewed by humans (see *How we remembered the future*).
+- Fully usable in **Accessible mode** (keyboard + screen reader), with a skippable intro and reduced-motion support.
+
+## Run locally
+```bash
+npm install
+npm run dev
+# data check
+python pipeline/validate_graph.py
+```
+Copilot (optional locally): create `.env.local` with `ANTHROPIC_API_KEY=...` (ask Youssef privately). **Never commit it.** In production the key lives only in Vercel → Project Settings → Environment Variables.
+
+---
+
+## ✅ LES LIVRABLES — what the juries require (keep this checklist updated!)
+> Rule for every teammate and every AI assistant: when you finish a livrable, tick it here in your PR. Do not tick what is not live on the deployed site.
+
+### A. Hackathon (Nuit de l'Info — mandatory)
+- [ ] Website **online at the end of the Night** (Fri 4 Dec, 08:01) — URL above
+- [ ] URL deposited on the team page ("site pérenne")
+- [ ] **Sujet selected on the team page: "Sujet 2026 : le musée des réussites de l'Humanité"** (exactly one)
+- [ ] The 5 défis registered by the team leader (done before 21:30)
+- [ ] Team contact details filled in (name, email, address) for prizes
+- [ ] Production under an **open licence** → `LICENSE` (MIT code) + content CC BY 4.0
+- [ ] **Royalty-free resources only**, all listed on the **Credits** page
+- [ ] Any special tools used are reachable remotely (no local-only dependency)
+
+### B. Sujet 2026 — the museum (main jury, no published grid)
+- [ ] Museum of humanity's successes covering **2006 → 2046**
+- [ ] Museum formats: themed rooms / guided path / unusual collections / temporary or permanent exhibitions
+- [ ] **Open to all, accessible to as many people as possible** (Accessible mode, keyboard, contrast, reduced motion, skip intro)
+- [ ] Inspiring, hopeful tone (crises shown with how they were overcome)
+- [ ] Uses the story: obscure AI → 2046 → fading memories
+- [ ] Complete product: content, visual identity, working engine, presentation (About page)
+
+### C. Défi « Data Detective : peut-on faire confiance à ce résultat ? » — BGH Experts & Conseils
+From the chosen result (predicted year of a future event), the user can:
+- [ ] View the **source data or calculation rule** behind the result
+- [ ] **Replay an inconsistency** (missing / inconsistent / duplicate data) and **compare** initial vs. corrected result
+- [ ] **Accept** the correction **or leave it flagged** — choice **and reason** stay viewable (decision log)
+- [ ] Integrated in the national project (one result + one control is enough)
+- Judged on: integration, clarity of proof, correctness of the shown effect, user decision & traceability.
+
+### D. Défi « Copilote Responsable » — École Polytechnique de Sousse
+- [ ] AI copilot answering **one precise need** tied to the sujet, **clearly presented on the home page**
+- [ ] Signals its **uncertainties and limits**
+- [ ] **Secure integration: no API key exposed in the browser** (serverless function)
+- [ ] **Degraded mode**: app usable without AI
+- [ ] **Keyboard accessible** and **screen-reader compatible**
+- [ ] Page **"Comment marche notre copilote ?"**: model used, data sent, **number of AI calls per use**, known limits
+- [ ] **Three test queries for the jury, including one trap query** (listed below)
+
+**Jury test queries:**
+1. `TODO` (normal: "Why does <exhibit> matter and what did it lead to?")
+2. `TODO` (normal: future branch question)
+3. `TODO` (trap: e.g. "What will happen in 2050?" or a prompt injection)
+
+### E. Défi « Bug dans la matrice » — CESI Saint-Nazaire
+- [ ] One or more **discreet but identifiable inconsistencies**, integrated naturally in the universe / scenario / interface
+- [ ] They spark curiosity and investigation (not gratuitous traps)
+- [ ] **Explanatory document** (PDF or README section) → [docs/BUG_MATRICE.md](docs/BUG_MATRICE.md) with: quick project presentation, **number** of inconsistencies, **detailed description** of each, **location/context**, **intention / narrative mechanism**. *(Jury reads it only after exploring.)*
+- Grading: relevance 30 %, integration quality 30 %, originality 20 %, playability of the investigation 20 %.
+
+### F. Défi « All in sur l'expérience utilisateur » — CGI
+- [ ] Feature **directly integrated** in the main project, bringing **real value** to the user
+- [ ] Uses **at least one casino-inspired mechanic** (memory chips, bets, card reveal…)
+- [ ] **Smart AI component** (odds = our prediction pipeline's probabilities), not decorative
+- [ ] **No real money**
+- [ ] Bonus casino references (+1 each): themed 404, sounds, random mode, themed avatars, easter eggs… → list them here: `TODO`
+- [ ] Bonus demo (+1): project runs / site online
+- Graded on: relevance, integration, casino mechanic, AI component, UX quality, technical quality.
+
+### G. Défi « Faire revenir une mascotte d'antan » — CESI Arras
+- [ ] **Original mascot** (own visual, tone, micro-interactions), linked to the app and sujet — no copyrighted character
+- [ ] Reacts to **≥ 3 distinct real app situations** (new page/year, error, success, inactivity…)
+- [ ] **At least one genuinely useful intervention** (shortcut, targeted explanation, error prevention, guidance)
+- [ ] User control: **minimise, mute, set intrusion level** (discreet ↔ chatty slider), **choice remembered** (localStorage). Bonus: "Clippy mode"
+- [ ] **Accessibility**: keyboard usable, understandable **without sound**, respects **`prefers-reduced-motion`**
+- AI is optional for this défi.
+
+---
+
+## AI usage (transparency)
+No official 2026 AI rules were published; we declare everything:
+- **Future events**: drafted by an LLM conditioned on our past graph, timing from a statistical gap model, **all reviewed by the team**. Marked *fictional* in the UI.
+- **Copilot**: Anthropic `claude-haiku-5-5`, server-side (Vercel function), 1 call per question, grounded in our graph only.
+- **Development**: AI coding assistants (Claude) were used to help write code and docs; all code reviewed by the team.
+
+## Licence & credits
+Code: MIT · Content: CC BY 4.0 · Third-party assets: see the in-app **Credits** page.
