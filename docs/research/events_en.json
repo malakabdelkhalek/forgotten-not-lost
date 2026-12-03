@@ -1,0 +1,482 @@
+[
+  {
+    "id": "e2006_ips_cells",
+    "year": 2006,
+    "title_en": "Reprogramming an adult cell",
+    "summary_en": "Shinya Yamanaka's team turns adult mouse cells into pluripotent stem cells (iPS) without using embryos. These cells open the way to regenerative medicine."
+  },
+  {
+    "id": "e2006_grameen",
+    "year": 2006,
+    "title_en": "Microcredit wins the Nobel Peace Prize",
+    "summary_en": "Muhammad Yunus and the Grameen Bank receive the Nobel Peace Prize for showing that small loans can help poor people build their own businesses."
+  },
+  {
+    "id": "e2007_iphone",
+    "year": 2007,
+    "title_en": "The smartphone goes mainstream",
+    "summary_en": "Unveiled in January and sold from June 2007, the iPhone brings the touchscreen and the Internet into your pocket. It launches the era of mobile apps."
+  },
+  {
+    "id": "e2010_chile_miners",
+    "year": 2010,
+    "title_en": "33 miners brought back to the surface",
+    "summary_en": "Trapped deep underground in Chile, 33 miners survive 69 days. Engineers, rescuers and families around the world rally, and all 33 are brought up by 13 October 2010."
+  },
+  {
+    "id": "e2012_crispr",
+    "year": 2012,
+    "title_en": "CRISPR-Cas9: genetic scissors",
+    "summary_en": "Jennifer Doudna and Emmanuelle Charpentier show that the Cas9 protein can be programmed to cut DNA at a chosen spot. Genome editing becomes simpler, faster and available to many laboratories."
+  },
+  {
+    "id": "e2014_ebola",
+    "year": 2014,
+    "title_en": "The West African Ebola epidemic",
+    "summary_en": "Starting in Guinea in March 2014, the epidemic also reaches Liberia and Sierra Leone, with more than 28,600 cases and 11,325 deaths. It is declared over in June 2016."
+  },
+  {
+    "id": "e2015_paris_agreement",
+    "year": 2015,
+    "title_en": "The Paris Agreement",
+    "summary_en": "In December 2015, almost every country in the world adopts a common agreement to keep warming well below 2 °C and to aim for 1.5 °C."
+  },
+  {
+    "id": "e2015_falcon9_landing",
+    "year": 2015,
+    "title_en": "A rocket lands back on Earth",
+    "summary_en": "On 21 December 2015, the first stage of a Falcon 9 that has just helped put 11 satellites into orbit lands upright at Cape Canaveral. Reusing rockets becomes possible."
+  },
+  {
+    "id": "e2016_ligo",
+    "year": 2016,
+    "title_en": "We finally \"hear\" gravitational waves",
+    "summary_en": "Detected on 14 September 2015 and announced on 11 February 2016, gravitational waves come from the merger of two black holes 1.3 billion light-years away. A new way of observing the Universe begins."
+  },
+  {
+    "id": "e2017_transformer",
+    "year": 2017,
+    "title_en": "\"Attention is all you need\"",
+    "summary_en": "Google researchers publish the Transformer, a neural network architecture based on attention. It becomes the basis of most of today's language AI."
+  },
+  {
+    "id": "e2019_ervebo",
+    "year": 2019,
+    "title_en": "A first Ebola vaccine",
+    "summary_en": "In October 2019, the European Medicines Agency recommends Ervebo, the first vaccine against Ebola virus disease."
+  },
+  {
+    "id": "e2020_covid19",
+    "year": 2020,
+    "title_en": "The COVID-19 pandemic",
+    "summary_en": "On 11 March 2020, the WHO calls COVID-19 a pandemic. People around the world adapt their daily lives and their health systems."
+  },
+  {
+    "id": "e2020_mrna_vaccine",
+    "year": 2020,
+    "title_en": "The first mRNA vaccines",
+    "summary_en": "On 2 December 2020, the United Kingdom grants emergency authorization to the Pfizer-BioNTech vaccine, the first mRNA vaccine authorized anywhere in the world."
+  },
+  {
+    "id": "e2020_alphafold",
+    "year": 2020,
+    "title_en": "AlphaFold predicts protein shapes",
+    "summary_en": "At the CASP14 competition in 2020, the AlphaFold system predicts protein structures with accuracy close to experiments. A 50-year-old question moves forward at once."
+  },
+  {
+    "id": "e2022_nif_ignition",
+    "year": 2022,
+    "title_en": "Fusion ignition in the lab",
+    "summary_en": "On 5 December 2022, the National Ignition Facility in the United States carries out a laser fusion experiment that produces more fusion energy than the lasers delivered to the target. It is a first."
+  },
+  {
+    "id": "e2008_seed_vault",
+    "year": 2008,
+    "title_en": "A vault for the world's seeds",
+    "summary_en": "On 26 February 2008, a vault opens in the permafrost of a Norwegian Arctic island near Longyearbyen to protect seeds from natural or human-made disasters. It is designed to hold more than 2 billion seeds."
+  },
+  {
+    "id": "e2009_kepler",
+    "year": 2009,
+    "title_en": "Kepler goes looking for other worlds",
+    "summary_en": "Launched on 6 March 2009, the Kepler space telescope confirmed more than 2,600 exoplanets in nearly ten years. Planets around other stars become commonplace."
+  },
+  {
+    "id": "e2011_rinderpest",
+    "year": 2011,
+    "title_en": "Rinderpest is eradicated",
+    "summary_en": "On 28 June 2011, the FAO declares rinderpest eradicated. It is the first animal disease, and only the second disease in history after smallpox, to be eradicated."
+  },
+  {
+    "id": "e2014_philae",
+    "year": 2014,
+    "title_en": "A probe lands on a comet",
+    "summary_en": "On 12 November 2014, the Philae probe of the European Rosetta mission lands on comet 67P/Churyumov-Gerasimenko, a world first."
+  },
+  {
+    "id": "e2014_ice_bucket",
+    "year": 2014,
+    "title_en": "The Ice Bucket Challenge",
+    "summary_en": "In 2014, millions of people pour ice water over their heads to support ALS research. The ALS Association reports 220 million dollars raised, which funded the study that identified the NEK1 gene."
+  },
+  {
+    "id": "e2016_kigali",
+    "year": 2016,
+    "title_en": "The Kigali Amendment",
+    "summary_en": "On 15 October 2016, nearly 200 countries agree in Kigali to reduce HFCs, gases used in air conditioning and refrigeration. This could avoid up to 0.5 °C of warming by the end of the century."
+  },
+  {
+    "id": "e2018_tham_luang",
+    "year": 2018,
+    "title_en": "The Tham Luang cave rescue",
+    "summary_en": "Twelve boys and their coach, trapped in a flooded cave in Thailand since 23 June, are found on 2 July and brought out between 8 and 10 July 2018. Divers and teams from around the world work in relays."
+  },
+  {
+    "id": "e2019_notre_dame_fire",
+    "year": 2019,
+    "title_en": "The Notre-Dame fire",
+    "summary_en": "In April 2019, a fire devastates Notre-Dame cathedral in Paris. A huge wave of donations and craftsmanship will make its rebuilding possible."
+  },
+  {
+    "id": "e2021_ingenuity",
+    "year": 2021,
+    "title_en": "The first flight on another planet",
+    "summary_en": "On 19 April 2021, NASA's Ingenuity helicopter rises 3 metres above Mars and flies for 39 seconds."
+  },
+  {
+    "id": "e2021_malaria_vaccine",
+    "year": 2021,
+    "title_en": "A first malaria vaccine is recommended",
+    "summary_en": "On 6 October 2021, the WHO recommends the RTS,S vaccine for children in sub-Saharan Africa, where more than 260,000 children under five die of malaria every year."
+  },
+  {
+    "id": "e2022_jwst",
+    "year": 2022,
+    "title_en": "The first images from the James Webb telescope",
+    "summary_en": "On 12 July 2022, the James Webb telescope reveals its first full-colour images: nebulae, galaxies, a deep field. We see the Universe in infrared with unprecedented sharpness."
+  },
+  {
+    "id": "e2022_dart",
+    "year": 2022,
+    "title_en": "We nudge an asteroid for real",
+    "summary_en": "On 26 September 2022, NASA's DART probe hits the asteroid Dimorphos and shortens its orbit by 32 minutes (from 11 h 55 to 11 h 23). It is the first full-scale demonstration of asteroid deflection."
+  },
+  {
+    "id": "e2022_gbf",
+    "year": 2022,
+    "title_en": "A global deal to protect nature",
+    "summary_en": "On 19 December 2022 in Montreal, countries adopt the global biodiversity framework: four goals and 23 targets, including protecting at least 30% of land and sea by 2030."
+  },
+  {
+    "id": "e2023_casgevy",
+    "year": 2023,
+    "title_en": "The first CRISPR-based medicine",
+    "summary_en": "In November 2023, the United Kingdom authorizes Casgevy for sickle-cell disease and beta-thalassaemia. It is the first licensed medicine to use CRISPR genome editing."
+  },
+  {
+    "id": "e2023_ozone",
+    "year": 2023,
+    "title_en": "The ozone layer is on track to heal",
+    "summary_en": "On 9 January 2023, the UN expert panel estimates that ozone will return to 1980 levels around 2040 worldwide, 2045 over the Arctic and 2066 over Antarctica, if current policies continue. The Montreal Protocol has also avoided about 0.5 °C of warming."
+  },
+  {
+    "id": "e2023_electric_cars",
+    "year": 2023,
+    "title_en": "Electric cars go mainstream",
+    "summary_en": "In 2023, global electric car sales approach 14 million, or 18% of cars sold, up from 14% in 2022 (International Energy Agency)."
+  },
+  {
+    "id": "e2024_notre_dame_reopen",
+    "year": 2024,
+    "title_en": "Notre-Dame reopens",
+    "summary_en": "On 7 December 2024, five years after the fire, the cathedral reopens to the public thanks to craftspeople and donations from around the world."
+  },
+  {
+    "id": "e2024_lenacapavir",
+    "year": 2024,
+    "title_en": "A shot that protects against HIV for months",
+    "summary_en": "The journal Science names lenacapavir its 2024 Breakthrough of the Year. This HIV prevention drug is taken far less often than others, and its protection can last up to six months."
+  },
+  {
+    "id": "e2024_nobel_chemistry",
+    "year": 2024,
+    "title_en": "A Nobel for proteins and AI",
+    "summary_en": "The 2024 Nobel Prize in Chemistry rewards David Baker for protein design, and Demis Hassabis and John Jumper for predicting protein structure with AlphaFold."
+  },
+  {
+    "id": "e2025_renewables",
+    "year": 2025,
+    "title_en": "Renewables top science's list",
+    "summary_en": "The journal Science names the rise of renewable energy its 2025 Breakthrough of the Year."
+  },
+  {
+    "id": "e2026_artemis2",
+    "year": 2026,
+    "title_en": "Artemis II: humans return to lunar space",
+    "summary_en": "Launched on 1 April 2026, the Artemis II mission flies around the Moon in early April with a crew that includes Wiseman, Glover and Koch. It passes the distance record from Earth set by Apollo 13."
+  },
+  {
+    "id": "e2006_aws_s3",
+    "year": 2006,
+    "title_en": "Storage becomes an online service",
+    "summary_en": "On 14 March 2006, Amazon launches S3, storage \"for the Internet\" that developers use simply over the web, at 15 cents per gigabyte. The cloud starts to replace servers that everyone had to buy and run."
+  },
+  {
+    "id": "e2007_mpesa",
+    "year": 2007,
+    "title_en": "Money in a phone, in Kenya",
+    "summary_en": "Launched in 2007 in Kenya, M-Pesa lets people store value on their phones, transfer it, pay for goods and services, and convert it to cash. People without a bank account gain access to financial services."
+  },
+  {
+    "id": "e2008_lehman_crisis",
+    "year": 2008,
+    "title_en": "The global financial crisis",
+    "summary_en": "In September 2008, the bankruptcy of Lehman Brothers freezes credit worldwide and triggers the worst global downturn since the 1930s. Stimulus packages from China and the G20 help stabilize markets."
+  },
+  {
+    "id": "e2009_bitcoin",
+    "year": 2009,
+    "title_en": "Bitcoin: money without a central bank",
+    "summary_en": "On 31 October 2008, an author using the pseudonym Satoshi Nakamoto shares Bitcoin's founding paper; the first block is mined on 3 January 2009. The project opens a worldwide debate on digital money."
+  },
+  {
+    "id": "e2009_h1n1",
+    "year": 2009,
+    "title_en": "The H1N1 flu pandemic",
+    "summary_en": "On 11 June 2009, the WHO declares the first flu pandemic of the century and raises its alert to level 6."
+  },
+  {
+    "id": "e2010_synthetic_cell",
+    "year": 2010,
+    "title_en": "The first cell run by a synthetic genome",
+    "summary_en": "Published in Science in May 2010, a team at the J. Craig Venter Institute chemically synthesizes a bacterial genome of 1.08 million base pairs and \"boots it up\" in a cell."
+  },
+  {
+    "id": "e2010_deepwater_horizon",
+    "year": 2010,
+    "title_en": "The Deepwater Horizon disaster",
+    "summary_en": "On 20 April 2010, an explosion on a rig in the Gulf of Mexico kills 11 workers. Oil flows for about three months, until 15 July, for roughly 134 million gallons."
+  },
+  {
+    "id": "e2010_haiti_earthquake",
+    "year": 2010,
+    "title_en": "The Haiti earthquake",
+    "summary_en": "On 12 January 2010, a magnitude 7.0 earthquake strikes Haiti. The death toll remains uncertain: from under 100,000 to more than 300,000 depending on the estimate."
+  },
+  {
+    "id": "e2011_tunisian_revolution",
+    "year": 2011,
+    "title_en": "The Tunisian revolution",
+    "summary_en": "Starting in Sidi Bouzid after Mohamed Bouazizi's desperate act on 17 December 2010, protests push President Ben Ali to leave the country on 14 January 2011."
+  },
+  {
+    "id": "e2011_fukushima",
+    "year": 2011,
+    "title_en": "Fukushima Daiichi",
+    "summary_en": "On 11 March 2011, a magnitude 9.0 earthquake and a 15-metre tsunami flood the plant. Three cores melt; about 160,000 people are evacuated. No radiation deaths are recorded, but thousands of deaths are linked to the evacuation."
+  },
+  {
+    "id": "e2013_cultivated_burger",
+    "year": 2013,
+    "title_en": "The first lab-grown burger",
+    "summary_en": "On 5 August 2013 in London, biologist Mark Post (Maastricht University) presents a hamburger made of bovine stem cells grown in a lab, at a cost of about 332,000 dollars."
+  },
+  {
+    "id": "e2014_malala",
+    "year": 2014,
+    "title_en": "Malala, the youngest Nobel laureate",
+    "summary_en": "At 17, Malala Yousafzai receives the 2014 Nobel Peace Prize, shared with Kailash Satyarthi. She becomes the youngest laureate in history."
+  },
+  {
+    "id": "e2015_sdgs",
+    "year": 2015,
+    "title_en": "The 17 Sustainable Development Goals",
+    "summary_en": "On 25 September 2015, the UN General Assembly adopts the 2030 Agenda: 17 goals and 169 targets to end poverty, reduce inequality and act on climate."
+  },
+  {
+    "id": "e2015_tunisia_quartet",
+    "year": 2015,
+    "title_en": "The National Dialogue Quartet wins the Nobel Peace Prize",
+    "summary_en": "The 2015 Nobel Peace Prize honours the Tunisian National Dialogue Quartet for its \"decisive contribution to the building of a pluralistic democracy in Tunisia\" after the 2011 revolution."
+  },
+  {
+    "id": "e2016_alphago",
+    "year": 2016,
+    "title_en": "An AI beats the world Go champion",
+    "summary_en": "In March 2016 in Seoul, AlphaGo beats Lee Sedol 4 to 1 in front of more than 200 million viewers, about ten years ahead of experts' forecasts."
+  },
+  {
+    "id": "e2016_gotthard",
+    "year": 2016,
+    "title_en": "The world's longest railway tunnel",
+    "summary_en": "Inaugurated on 1 June 2016 after 17 years of work, the Gotthard Base Tunnel in Switzerland is 57.1 km long."
+  },
+  {
+    "id": "e2017_car_t",
+    "year": 2017,
+    "title_en": "A first CAR-T cancer therapy",
+    "summary_en": "In late August 2017, the US FDA approves Kymriah, a therapy that reprograms a patient's own immune cells, for children and young adults up to 25 with refractory B-cell acute lymphoblastic leukaemia."
+  },
+  {
+    "id": "e2017_wannacry",
+    "year": 2017,
+    "title_en": "The WannaCry attack",
+    "summary_en": "On 12 May 2017, ransomware hits at least 81 of the 236 NHS trusts in England and causes more than 19,000 appointments to be cancelled."
+  },
+  {
+    "id": "e2018_gdpr",
+    "year": 2018,
+    "title_en": "The GDPR: taking back control of your data",
+    "summary_en": "On 25 May 2018, the European data protection regulation starts to apply. It gives people more control over their data and creates a right to data portability."
+  },
+  {
+    "id": "e2020_locust_upsurge",
+    "year": 2020,
+    "title_en": "The East African desert locust upsurge",
+    "summary_en": "From 2019 to 2021, the worst locust upsurge in decades hits the Horn of Africa and Yemen. The FAO response treated nearly 2.3 million hectares, averted 4.5 million tonnes of crop losses and secured food for 41.5 million people."
+  },
+  {
+    "id": "e2020_black_summer",
+    "year": 2020,
+    "title_en": "Australia's Black Summer",
+    "summary_en": "During the 2019-2020 season, fires devastate south-east Australia: about 1.8 million hectares of forest exposed to high-severity fire."
+  },
+  {
+    "id": "e2020_solar_cheapest",
+    "year": 2020,
+    "title_en": "Solar becomes the cheapest electricity in history",
+    "summary_en": "On 13 October 2020, the International Energy Agency estimates that, for well-financed and well-located projects, solar is \"the cheapest source of electricity in history\"."
+  },
+  {
+    "id": "e2021_golden_rice",
+    "year": 2021,
+    "title_en": "Golden Rice approved in the Philippines",
+    "summary_en": "On 21 July 2021, the Philippines becomes the first country to approve Golden Rice for commercial propagation, with the aim of reducing malnutrition."
+  },
+  {
+    "id": "e2022_ukraine_war",
+    "year": 2022,
+    "title_en": "The war in Ukraine",
+    "summary_en": "In early 2022, Russia's invasion of Ukraine causes a humanitarian, energy and food crisis. The UN General Assembly votes a resolution calling for hostilities to stop (140 in favour, 5 against, 38 abstentions)."
+  },
+  {
+    "id": "e2022_chatgpt",
+    "year": 2022,
+    "title_en": "ChatGPT arrives",
+    "summary_en": "Launched on 30 November 2022, ChatGPT reaches one million users in five days. Conversational agents enter everyday life."
+  },
+  {
+    "id": "e2022_pig_heart",
+    "year": 2022,
+    "title_en": "A pig heart transplanted into a human",
+    "summary_en": "In early January 2022, surgeons at the University of Maryland transplant a genetically modified pig heart (10 gene edits) into a patient, to limit rejection."
+  },
+  {
+    "id": "e2023_hottest_year",
+    "year": 2023,
+    "title_en": "2023, the hottest year on record",
+    "summary_en": "According to Copernicus, 2023 is about 1.48 °C warmer than the pre-industrial era, 0.17 °C above the 2016 record."
+  },
+  {
+    "id": "e2023_turkey_syria_quake",
+    "year": 2023,
+    "title_en": "The Türkiye-Syria earthquakes",
+    "summary_en": "On 6 February 2023, a magnitude 7.8 earthquake strikes the Turkish-Syrian border: more than 50,000 deaths in Türkiye and about 5,900 in Syria."
+  },
+  {
+    "id": "e2024_paris_olympics",
+    "year": 2024,
+    "title_en": "Paris 2024: Games on the Seine",
+    "summary_en": "On 26 July 2024, the first Olympic opening ceremony held outside a stadium takes place on the Seine: 85 boats, about 6,800 athletes and 320,000 spectators on the quays."
+  },
+  {
+    "id": "e2006_deep_belief_nets",
+    "year": 2006,
+    "title_en": "Teaching deep networks again",
+    "summary_en": "Geoffrey Hinton, Simon Osindero and Yee-Whye Teh publish in Neural Computation a method that trains a deep network one layer at a time. On the MNIST handwritten-digit test it reaches 1.25% error, against 1.4% for a support vector machine."
+  },
+  {
+    "id": "e2011_watson",
+    "year": 2011,
+    "title_en": "Watson wins Jeopardy!",
+    "summary_en": "In February 2011, IBM's system beats Brad Rutter and Ken Jennings, the show's two greatest champions. Watson ran on 90 servers and 2,880 processor cores."
+  },
+  {
+    "id": "e2011_siri",
+    "year": 2011,
+    "title_en": "A voice answers from your pocket",
+    "summary_en": "On 4 October 2011, Apple unveils Siri with the iPhone 4S, on sale in the United States on 14 October. Born from a DARPA-funded research project at SRI International, the assistant understands English, French and German."
+  },
+  {
+    "id": "e2012_alexnet",
+    "year": 2012,
+    "title_en": "AlexNet changes computer vision",
+    "summary_en": "A network of about 60 million parameters and 650,000 neurons, trained on two GTX 580 graphics cards, reaches 15.3% top-5 error at the 2012 ImageNet contest. The runner-up is at 26.2%."
+  },
+  {
+    "id": "e2014_gan",
+    "year": 2014,
+    "title_en": "Two networks compete to create",
+    "summary_en": "On 10 June 2014, Ian Goodfellow, Yoshua Bengio and their colleagues propose generative adversarial networks: a generator produces samples and a discriminator tries to tell them from real ones."
+  },
+  {
+    "id": "e2015_resnet",
+    "year": 2015,
+    "title_en": "Networks 152 layers deep",
+    "summary_en": "Published on 10 December 2015, ResNet reaches 152 layers, 8 times more than VGG networks, with lower complexity. An ensemble wins ImageNet 2015 with 3.57% error."
+  },
+  {
+    "id": "e2018_bert",
+    "year": 2018,
+    "title_en": "BERT reads text both ways",
+    "summary_en": "Submitted on 11 October 2018, BERT reaches 80.5% on the GLUE benchmark (+7.7 points), 86.7% on MultiNLI and an F1 of 93.2 on SQuAD 1.1."
+  },
+  {
+    "id": "e2019_gpt2",
+    "year": 2019,
+    "title_en": "GPT-2: too capable to release all at once?",
+    "summary_en": "On 14 February 2019, OpenAI presents GPT-2 (1.5 billion parameters), trained to predict the next word on 40 GB of web text. It first releases a smaller version, then the larger ones in stages."
+  },
+  {
+    "id": "e2020_gpt3",
+    "year": 2020,
+    "title_en": "GPT-3: 175 billion parameters",
+    "summary_en": "Posted on 28 May 2020, the paper describes a model of 175 billion parameters, 10 times more than any previous dense language model."
+  },
+  {
+    "id": "e2022_stable_diffusion",
+    "year": 2022,
+    "title_en": "Generating images on your own machine",
+    "summary_en": "On 22 August 2022, Stability AI publishes the weights and code of Stable Diffusion, which runs with 6.9 GB of video memory, under the Creative ML OpenRAIL-M licence that allows commercial use."
+  },
+  {
+    "id": "e2023_gpt4",
+    "year": 2023,
+    "title_en": "GPT-4 passes a simulated bar exam",
+    "summary_en": "The technical report, submitted on 15 March 2023, presents a model that accepts images and text and scores \"around the top 10%\" of test takers on a simulated bar exam. The number of parameters is not published."
+  },
+  {
+    "id": "e2024_nobel_physics",
+    "year": 2024,
+    "title_en": "A physics Nobel for neural networks",
+    "summary_en": "John Hopfield and Geoffrey Hinton receive the 2024 Nobel Prize in Physics \"for foundational discoveries and inventions that enable machine learning with artificial neural networks\"."
+  },
+  {
+    "id": "e2024_eu_ai_act",
+    "year": 2024,
+    "title_en": "Europe adopts an AI law",
+    "summary_en": "On 1 August 2024, the European AI Act enters into force, sorting AI systems into four risk levels. Rules for general-purpose AI models apply 12 months later; new transparency rules take effect on 2 August 2026."
+  },
+  {
+    "id": "e2025_deepseek_r1",
+    "year": 2025,
+    "title_en": "DeepSeek-R1: learning to reason by reinforcement",
+    "summary_en": "Submitted on 22 January 2025, the paper shows that a model can develop self-reflection and verification behaviours through reinforcement learning, without human-written reasoning examples. It was later published in Nature (vol. 645, 2025)."
+  },
+  {
+    "id": "e2025_imo_gold",
+    "year": 2025,
+    "title_en": "An AI reaches gold level at the Math Olympiad",
+    "summary_en": "On 21 July 2025, Gemini Deep Think scores 35 out of 42 at the International Mathematical Olympiad, within the 4.5-hour time limit and in natural language. In 2024, systems had reached 28 points (silver) but with problems translated by experts and 2 to 3 days of computing."
+  }
+]
