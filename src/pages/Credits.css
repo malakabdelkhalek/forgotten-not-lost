@@ -1,0 +1,91 @@
+.credits-page {
+  width: min(100% - 2rem, 72rem);
+  min-height: 100%;
+  margin: 0 auto;
+  padding: 6rem 0 3rem;
+  line-height: 1.6;
+}
+
+.credits-heading {
+  max-width: 48rem;
+  margin-bottom: 2rem;
+}
+
+.credits-heading h1 {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+}
+
+.credits-heading p:last-child {
+  color: #d0d1d7;
+}
+
+.credits-eyebrow {
+  margin: 0 0 0.4rem;
+  color: #f2c14e;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.credits-empty {
+  margin: 0 0 1rem;
+  color: #d0d1d7;
+}
+
+.credits-table-wrap {
+  overflow-x: auto;
+  border: 1px solid #525866;
+  border-radius: 10px;
+}
+
+.credits-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.credits-table caption {
+  padding: 0.8rem 1rem;
+  color: #f3f1ec;
+  text-align: left;
+  font-weight: 700;
+}
+
+.credits-table th,
+.credits-table td {
+  padding: 0.75rem 1rem;
+  border-top: 1px solid #525866;
+  vertical-align: top;
+}
+
+.credits-table thead th {
+  background: #1a1d26;
+}
+
+.credits-table tbody th {
+  font-weight: 600;
+}
+
+.credits-table a {
+  color: #a9d8ff;
+  overflow-wrap: anywhere;
+}
+
+.credits-table a:hover {
+  color: #d5ecff;
+}
+
+.credits-license-note {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  border-left: 4px solid #f2c14e;
+  background: #1a1d26;
+}
+
+@media (max-width: 40rem) {
+  .credits-table th,
+  .credits-table td {
+    padding: 0.65rem;
+  }
+}

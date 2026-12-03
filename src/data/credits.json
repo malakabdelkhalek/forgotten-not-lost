@@ -1,0 +1,51 @@
+[
+  {
+    "name": "React",
+    "type": "library",
+    "author": "Meta",
+    "license": "MIT",
+    "url": "https://react.dev/"
+  },
+  {
+    "name": "Vite",
+    "type": "library",
+    "author": "Evan You and contributors",
+    "license": "MIT",
+    "url": "https://vite.dev/"
+  },
+  {
+    "name": "three.js",
+    "type": "library",
+    "author": "Mr.doob and contributors",
+    "license": "MIT",
+    "url": "https://threejs.org/"
+  },
+  {
+    "name": "@react-three/fiber",
+    "type": "library",
+    "author": "Poimandres",
+    "license": "MIT",
+    "url": "https://github.com/pmndrs/react-three-fiber"
+  },
+  {
+    "name": "zustand",
+    "type": "library",
+    "author": "Poimandres",
+    "license": "MIT",
+    "url": "https://github.com/pmndrs/zustand"
+  },
+  {
+    "name": "@react-three/drei",
+    "type": "library",
+    "author": "Poimandres",
+    "license": "MIT",
+    "url": "https://github.com/pmndrs/drei"
+  },
+  {
+    "name": "Anthropic SDK (@anthropic-ai/sdk)",
+    "type": "library",
+    "author": "Anthropic",
+    "license": "MIT",
+    "url": "https://github.com/anthropics/anthropic-sdk-typescript"
+  }
+]
