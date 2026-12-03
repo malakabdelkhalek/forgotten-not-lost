@@ -3,6 +3,7 @@
 // secret panel (hidden room) in 2026.
 import { Suspense, useEffect, useMemo, useRef } from 'react'
 import { Canvas } from '@react-three/fiber'
+import { NeutralToneMapping } from 'three'
 import { useMuseum } from '../state/store.js'
 import { field } from '../i18n/index.js'
 import { assignSlots, isFutureYear, VIEWPOINTS } from './layout.js'
@@ -88,6 +89,7 @@ function Scene({ room, actions, reducedMotion }) {
           state={ex.state}
           title={ex.title}
           reducedMotion={reducedMotion}
+          future={room.future}
           onActivate={() => actions.openExhibit(ex)}
         />
       ))}
@@ -125,6 +127,7 @@ export default function MuseumCanvas({ onOpenHiddenRoom, hiddenRoomOpen }) {
           camera={{ position: start.position, fov: start.fov, near: 0.1, far: 80 }}
           dpr={[1, 1.75]}
           gl={{ antialias: true }}
+          onCreated={({ gl }) => { gl.toneMapping = NeutralToneMapping }} // keeps the gallery whites white (ACES greys them)
           onPointerMissed={() => useCamera.getState().setHovered(null)}
         >
           <Suspense fallback={null}>
