@@ -188,7 +188,7 @@ def make_mat(name, color=(1, 1, 1), rough=0.5, metal=0.0, img=None, emit=None, s
 
 def build_materials():
     img, h = floor_tex("wood_floor", 5, tone_sd=0.045)
-    make_mat("WoodFloor", rough=0.38, img=img, normal=save_normal("wood_floor_n", h, 0.012, n_out=512))
+    make_mat("WoodFloor", rough=0.42, img=img, normal=save_normal("wood_floor_n", h, 0.004, n_out=512))
     # walls: warm greige limewash on the exhibit walls, a lighter warm off-white on the door walls
     img, h = plaster_tex("plaster_feature", (0.80, 0.755, 0.69), 41)
     make_mat("WallFeature", rough=0.95, img=img, normal=save_normal("plaster_feature_n", h, 0.0045, n_out=256))
