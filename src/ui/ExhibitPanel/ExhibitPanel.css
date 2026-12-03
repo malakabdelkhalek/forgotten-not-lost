@@ -1,0 +1,126 @@
+/* Exhibit panel + branch view (owner: Malak, WP5). Uses the global tokens from src/styles.css. */
+.exhibit-panel {
+  position: fixed; z-index: 20;
+  top: 3.6rem; right: 1rem; bottom: 1rem;
+  width: min(460px, calc(100vw - 2rem));
+  display: flex; flex-direction: column; gap: 0.6rem;
+  padding: 1rem 1.1rem 1.1rem;
+  overflow-y: auto;
+  background: rgba(20, 23, 31, 0.94);
+  border: 1px solid #3a3f4d; border-radius: 14px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+  animation: panel-in 220ms ease-out;
+}
+@keyframes panel-in { from { opacity: 0; transform: translateX(16px); } to { opacity: 1; transform: none; } }
+
+.exhibit-head { display: flex; align-items: center; gap: 0.6rem; }
+.exhibit-year {
+  font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: 0.04em;
+  color: #111; background: var(--accent); border-radius: 6px; padding: 0.1rem 0.55rem;
+}
+.exhibit-kind { color: var(--muted); font-size: 0.9rem; }
+.exhibit-close { margin-left: auto; padding: 0.25rem 0.6rem; line-height: 1; }
+
+.exhibit-title { margin: 0.2rem 0 0; font-size: 1.35rem; line-height: 1.25; }
+.exhibit-title:focus { outline: none; }
+.exhibit-title:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+
+.exhibit-fiction { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; font-size: 0.9rem; }
+.fiction-badge {
+  border: 1px solid #b9a7ff; color: #d9d0ff; border-radius: 999px; padding: 0.05rem 0.6rem; font-weight: 600;
+}
+.fiction-range { color: var(--muted); }
+
+.exhibit-summary { margin: 0; line-height: 1.6; }
+.exhibit-sources { margin: 0; font-size: 0.9rem; color: var(--muted); }
+.exhibit-sources a { color: var(--focus); }
+
+.exhibit-branch { border-top: 1px solid #2c303b; padding-top: 0.7rem; margin-top: 0.3rem; }
+.exhibit-branch h3 { margin: 0 0 0.5rem; font-size: 1rem; }
+
+/* ---- Branch view: "butterfly" memory map ---- */
+.branch-empty { color: var(--muted); margin: 0; font-size: 0.95rem; }
+.branch-scroll {
+  overflow-x: auto; border-radius: 12px; border: 1px solid #2c303b;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(242, 193, 78, 0.10), transparent 60%),
+    repeating-linear-gradient(45deg, rgba(255,255,255,0.015) 0 2px, transparent 2px 14px),
+    #15171f;
+}
+.branch-canvas { position: relative; margin: 0 auto; }
+.branch-links { position: absolute; inset: 0; overflow: visible; }
+
+.path-bed { fill: none; stroke: #0b0c10; stroke-width: 7; stroke-linecap: round; opacity: 0.8; }
+.branch-link { fill: none; stroke-width: 3; stroke-linecap: round; }
+.link-led_to { stroke: #d9a93c; }
+.link-solved_by { stroke: #4fd1a5; stroke-dasharray: 8 5; }
+.link-caused { stroke: #ff8a65; stroke-dasharray: 1 6; }
+.arrow-led_to { fill: #d9a93c; } .arrow-solved_by { fill: #4fd1a5; } .arrow-caused { fill: #ff8a65; }
+
+/* Gems (each one is a button) */
+.gem {
+  position: absolute; transform: translate(-50%, -50%);
+  padding: 0; border: 0; background: none; border-radius: 50%; line-height: 0; cursor: pointer;
+  transition: transform 120ms ease-out;
+}
+.gem:hover:not(.is-current), .gem:focus-visible:not(.is-current) { transform: translate(-50%, -50%) scale(1.12); }
+.gem:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.gem-year { font-size: 12px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.gem-q { font-size: 13px; font-weight: 800; }
+
+/* past = gold */
+.gem.is-past .gem-body { fill: #b7832a; stroke: #f2c14e; stroke-width: 2.5; }
+.gem.is-past .gem-facet { fill: #d9a93c; opacity: 0.55; }
+.gem.is-past .gem-year { fill: #1a1206; }
+/* revealed future = violet */
+.gem.is-revealed .gem-body { fill: #5b45c9; stroke: #b9a7ff; stroke-width: 2.5; }
+.gem.is-revealed .gem-facet { fill: #8f7cf0; opacity: 0.5; }
+.gem.is-revealed .gem-year { fill: #f3efff; }
+/* current = big, bright, ringed */
+.gem.is-current { cursor: default; }
+.gem.is-current .gem-ring { fill: none; stroke: var(--accent); stroke-width: 2; stroke-dasharray: 4 3; }
+.gem.is-current .gem-body { fill: #f2c14e; stroke: #fff4cc; stroke-width: 3; }
+.gem.is-current.is-fiction .gem-body { fill: #8f7cf0; stroke: #e6e0ff; }
+.gem.is-current .gem-facet { fill: #fff4cc; opacity: 0.35; }
+.gem.is-current .gem-year { fill: #1a1206; font-size: 13px; }
+.gem.is-current.is-fiction .gem-year { fill: #120d2b; }
+/* forgotten (revealable) future = dim, blurred facet, "?" */
+.gem.is-revealable .gem-body { fill: #1f1a3a; stroke: #8f7cf0; stroke-width: 2; stroke-dasharray: 5 3; }
+.gem.is-revealable .gem-facet { fill: #8f7cf0; opacity: 0.35; filter: blur(2px); }
+.gem.is-revealable .gem-year { fill: #cfc5ff; font-size: 11px; }
+.gem.is-revealable .gem-q { fill: #b9a7ff; }
+.gem.is-revealable { animation: memory-flicker 3.2s ease-in-out infinite; }
+/* Slow and gentle: far under 3 flashes per second (WCAG 2.3.1). Disabled by prefers-reduced-motion (styles.css). */
+@keyframes memory-flicker { 0%, 100% { opacity: 1; } 50% { opacity: 0.68; } }
+
+/* Info bar under the map (what the hovered / focused gem is) */
+.map-info {
+  margin: 0.5rem 0 0; min-height: 2.6em; padding: 0.4rem 0.6rem;
+  font-size: 0.85rem; line-height: 1.35; color: #d6d8de;
+  background: #1b1e28; border: 1px solid #2c303b; border-radius: 8px;
+}
+.map-info.is-forgotten { color: #d9d0ff; border-color: #5b45c9; }
+
+.branch-legend {
+  list-style: none; margin: 0.6rem 0 0; padding: 0;
+  display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; font-size: 0.8rem; color: var(--muted);
+}
+.branch-legend li { display: flex; align-items: center; gap: 0.35rem; }
+.legend-forgotten {
+  display: inline-grid; place-items: center; width: 18px; height: 18px;
+  border: 1px dashed #8f7cf0; border-radius: 4px; color: #b9a7ff; font-weight: 700; font-size: 0.75rem;
+}
+
+/* DEV-only picker */
+.dev-picker {
+  position: fixed; left: 1rem; bottom: 1rem; z-index: 20;
+  display: flex; align-items: center; gap: 0.5rem; padding: 0.4rem 0.6rem;
+  font-size: 0.8rem; background: #3b1f1f; border: 1px dashed #ff8a65; border-radius: 8px;
+}
+.dev-picker select { font: inherit; background: var(--surface); color: var(--fg); border: 1px solid #3a3f4d; border-radius: 6px; }
+
+/* Phones: the panel becomes a bottom sheet */
+@media (max-width: 640px) {
+  .exhibit-panel { top: auto; left: 0.5rem; right: 0.5rem; bottom: 0.5rem; width: auto; max-height: 78vh; }
+  @keyframes panel-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+}
