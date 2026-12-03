@@ -1,70 +1,138 @@
-// 3D world (owner: Youssef, WP3/WP13). PLACEHOLDER room with the 4 exhibit types
-// (kind -> object, see PROJECT_BRIEF §2.3). Fixed camera viewpoint; no free walking.
-// Grey placeholders until the 3D style is decided and Blender GLBs replace them.
+// 3D world entry (owner: Youssef, WP3). Data-driven: the room of `currentYear` is built from
+// Malak's store (visible events of that year). Nothing here is specific to one year except the
+// secret panel (hidden room) in 2026.
+import { Suspense, useEffect, useMemo, useRef } from 'react'
 import { Canvas } from '@react-three/fiber'
-import { t } from '../i18n/index.js'
+import { useMuseum } from '../state/store.js'
+import { field } from '../i18n/index.js'
+import { assignSlots, isFutureYear, VIEWPOINTS } from './layout.js'
+import { useCamera } from './cameraStore.js'
+import CameraRig from './CameraRig.jsx'
+import Exhibit from './Exhibit.jsx'
+import Room from './Room.jsx'
+import WorldHUD from './WorldHUD.jsx'
+import './world.css'
 
-function Painting(props) {
+export const HIDDEN_ROOM_YEAR = 2026
+
+/** Everything the room and the HUD need for the current year (recomputed when reveals change). */
+export function useRoomModel() {
+  const year = useMuseum((s) => s.currentYear)
+  const revealed = useMuseum((s) => s.revealed)
+  const lang = useMuseum((s) => s.settings.lang)
+  const { eventsByYear, yearsWithEvents, isVisible, isRevealable } = useMuseum.getState()
+
+  return useMemo(() => {
+    const visible = eventsByYear(year).filter((e) => isVisible(e.id))
+    const { placed, overflow } = assignSlots(visible)
+    // Rooms you can walk to = years with at least one visible event (+ the current one).
+    const years = yearsWithEvents().filter((y) => y === year || eventsByYear(y).some((e) => isVisible(e.id)))
+    const i = years.indexOf(year)
+    const nextYear = i >= 0 && i < years.length - 1 ? years[i + 1] : null
+    return {
+      year,
+      lang,
+      future: isFutureYear(year),
+      exhibits: placed.map(({ event, slot }) => ({
+        event, slot,
+        state: isRevealable(event.id) ? 'revealable' : 'shown',
+        title: isRevealable(event.id) ? null : field(event, 'title', lang),
+      })),
+      overflow,
+      prevYear: i > 0 ? years[i - 1] : null,
+      nextYear,
+      nextFuture: nextYear != null && isFutureYear(nextYear),
+      hasSecret: year === HIDDEN_ROOM_YEAR,
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [year, revealed, lang])
+}
+
+export function useWorldActions(room, { onOpenHiddenRoom } = {}) {
+  const reducedMotion = useMuseum((s) => s.settings.reducedMotion)
+  const setYear = useMuseum((s) => s.setYear)
+  const selectEvent = useMuseum((s) => s.selectEvent)
+  const { focusOn, travel, openSecret } = useCamera.getState()
+
+  const goToYear = (which) => {
+    const target = which === 'next' ? room.nextYear : room.prevYear
+    if (target == null) return
+    selectEvent(null)
+    travel({ which, onSwitch: () => setYear(target), reducedMotion })
+  }
+  return {
+    openExhibit: ({ event, slot }) => {
+      focusOn(event.id, slot)
+      selectEvent(event.id)
+    },
+    goToYear,
+    openHiddenRoom: () => openSecret({ onOpen: () => onOpenHiddenRoom?.(), reducedMotion }),
+    onDoor: (part) => (part === 'secret' ? openSecret({ onOpen: () => onOpenHiddenRoom?.(), reducedMotion }) : goToYear(part)),
+  }
+}
+
+function Scene({ room, actions, reducedMotion }) {
   return (
-    <group {...props}>
-      <mesh><boxGeometry args={[1.6, 1.1, 0.06]} /><meshStandardMaterial color="#8a7a5a" /></mesh>
-      <mesh position={[0, 0, 0.035]}><planeGeometry args={[1.4, 0.9]} /><meshStandardMaterial color="#c9c3b5" /></mesh>
-    </group>
+    <>
+      <CameraRig reducedMotion={reducedMotion} />
+      <Room
+        future={room.future} nextFuture={room.nextFuture}
+        hasPrev={room.prevYear != null} hasNext={room.nextYear != null} hasSecret={room.hasSecret}
+        onDoor={actions.onDoor} reducedMotion={reducedMotion}
+      />
+      {room.exhibits.map((ex) => (
+        <Exhibit
+          key={ex.event.id}
+          event={ex.event}
+          slot={ex.slot}
+          state={ex.state}
+          title={ex.title}
+          reducedMotion={reducedMotion}
+          onActivate={() => actions.openExhibit(ex)}
+        />
+      ))}
+    </>
   )
 }
 
-function Pedestal(props) {
-  return (
-    <group {...props}>
-      <mesh position={[0, 0.5, 0]}><boxGeometry args={[0.6, 1, 0.6]} /><meshStandardMaterial color="#d8d8d8" /></mesh>
-      <mesh position={[0, 1.2, 0]}><icosahedronGeometry args={[0.22, 0]} /><meshStandardMaterial color="#9fb3c8" /></mesh>
-    </group>
-  )
-}
+export default function MuseumCanvas({ onOpenHiddenRoom, hiddenRoomOpen }) {
+  const room = useRoomModel()
+  const reducedMotion = useMuseum((s) => s.settings.reducedMotion)
+  const actions = useWorldActions(room, { onOpenHiddenRoom })
+  const start = VIEWPOINTS.front
 
-function Statue(props) {
-  return (
-    <group {...props}>
-      <mesh position={[0, 0.4, 0]}><cylinderGeometry args={[0.35, 0.35, 0.8, 24]} /><meshStandardMaterial color="#d0d0d0" /></mesh>
-      <mesh position={[0, 1.1, 0]}><sphereGeometry args={[0.25, 24, 16]} /><meshStandardMaterial color="#bdbdbd" /></mesh>
-    </group>
-  )
-}
+  // The hidden room was closed: the secret panel slides back and the camera returns to the wall.
+  const wasOpen = useRef(false)
+  useEffect(() => {
+    if (wasOpen.current && !hiddenRoomOpen) useCamera.getState().closeSecret()
+    wasOpen.current = !!hiddenRoomOpen
+  }, [hiddenRoomOpen])
 
-function CrackedPlaque(props) {
-  return (
-    <group {...props}>
-      <mesh rotation={[0, 0, 0.04]}><boxGeometry args={[1, 0.6, 0.05]} /><meshStandardMaterial color="#7d6e6e" /></mesh>
-    </group>
-  )
-}
+  // Year changed by something other than a door (branch map, year corridor…): follow it.
+  const lastYear = useRef(room.year)
+  useEffect(() => {
+    if (lastYear.current === room.year) return
+    lastYear.current = room.year
+    const selected = useMuseum.getState().selectedEventId
+    const ex = room.exhibits.find((e) => e.event.id === selected)
+    useCamera.getState().arriveFromJump(ex ? { id: ex.event.id, slot: ex.slot } : {}, reducedMotion)
+  }, [room, reducedMotion])
 
-function Room() {
   return (
-    <group>
-      <mesh rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[12, 10]} /><meshStandardMaterial color="#e9e6df" /></mesh>
-      <mesh position={[0, 2.5, -5]}><planeGeometry args={[12, 5]} /><meshStandardMaterial color="#f4f2ee" /></mesh>
-      <mesh position={[-6, 2.5, 0]} rotation={[0, Math.PI / 2, 0]}><planeGeometry args={[10, 5]} /><meshStandardMaterial color="#efece6" /></mesh>
-      <mesh position={[6, 2.5, 0]} rotation={[0, -Math.PI / 2, 0]}><planeGeometry args={[10, 5]} /><meshStandardMaterial color="#efece6" /></mesh>
-      {/* Door placeholder (branch / year navigation) */}
-      <mesh position={[4.5, 1.1, -4.98]}><planeGeometry args={[1.1, 2.2]} /><meshStandardMaterial color="#6b5b4b" /></mesh>
-    </group>
-  )
-}
-
-export default function MuseumCanvas({ lang }) {
-  return (
-    <div className="canvas-wrap" role="img" aria-label={t('museum.canvasLabel', lang)}>
-      <Canvas camera={{ position: [0, 1.7, 5.5], fov: 55 }} dpr={[1, 1.75]}>
-        <color attach="background" args={['#f4f2ee']} />
-        <ambientLight intensity={0.6} />
-        <directionalLight position={[3, 6, 4]} intensity={1.1} />
-        <Room />
-        <Painting position={[-2.2, 1.8, -4.95]} />
-        <Pedestal position={[-0.6, 0, -2.5]} />
-        <Statue position={[1.2, 0, -2.8]} />
-        <CrackedPlaque position={[2.6, 1.6, -4.95]} />
-      </Canvas>
-    </div>
+    <>
+      <div className="canvas-wrap" aria-hidden="true">
+        <Canvas
+          camera={{ position: start.position, fov: start.fov, near: 0.1, far: 80 }}
+          dpr={[1, 1.75]}
+          gl={{ antialias: true }}
+          onPointerMissed={() => useCamera.getState().setHovered(null)}
+        >
+          <Suspense fallback={null}>
+            <Scene room={room} actions={actions} reducedMotion={reducedMotion} />
+          </Suspense>
+        </Canvas>
+      </div>
+      <WorldHUD room={room} actions={actions} />
+    </>
   )
 }
