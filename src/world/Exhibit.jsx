@@ -1,20 +1,23 @@
 // One exhibit in a slot (owner: Youssef, WP3).
 // The STAND depends on the event kind and comes from museum_props.glb (Blender):
-//   discovery → gilded Frame · crisis → cracked bronze Plaque · invention → Pedestal · human → round Plinth.
+//   discovery → gilded Frame · crisis → cracked bronze Plaque · invention → square white Pedestal · human → round white Plinth.
 // The OBJECT on it is the event's own model (`event.model`, a GLB in public/models/) or a grey placeholder.
-// Future events not yet remembered are drawn as a translucent cyan "hologram" (revealable).
+// Future events not yet remembered are drawn as a soft, translucent pale-cyan "hologram" (revealable).
+// Each exhibit has a soft gallery spot from the ceiling track, in the colour of the era grade (grade.js).
 import { Suspense, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { useFrame } from '@react-three/fiber'
 import { useGLTF } from '@react-three/drei'
 import { MeshStandardMaterial } from 'three'
 import { useCamera } from './cameraStore.js'
 import { MODELS, STAND_NODE, STAND_TOP } from './layout.js'
+import { gradeFor } from './grade.js'
 
 const GOLD = '#f2c14e'
-const CYAN = '#5fe3ff'
+const HOLO = '#9fdcf0' // soft pale cyan: reads as "not yet remembered" without shouting in a bright room
+const HOLO_BODY = '#cfe8f0'
 const GHOST_MAT = new MeshStandardMaterial({
-  color: '#1d6a7a', emissive: CYAN, emissiveIntensity: 0.55, roughness: 0.4,
-  transparent: true, opacity: 0.45, depthWrite: false,
+  color: HOLO_BODY, emissive: HOLO, emissiveIntensity: 0.35, roughness: 0.35,
+  transparent: true, opacity: 0.38, depthWrite: false,
 })
 
 /** Spotlight aimed at a point (three's SpotLight target must be updated manually). */
@@ -32,6 +35,7 @@ function Stand({ kind, ghost }) {
   const object = useMemo(() => {
     const c = nodes[STAND_NODE[kind]].clone(true)
     c.position.set(0, 0, 0)
+    c.traverse((o) => { if (o.isMesh) { o.castShadow = !ghost; o.receiveShadow = true } })
     if (ghost) c.traverse((o) => { if (o.isMesh) o.material = GHOST_MAT })
     return c
   }, [nodes, kind, ghost])
@@ -58,7 +62,7 @@ function Placeholder({ kind, children }) {
   )
 }
 
-export default function Exhibit({ event, slot, state, title, onActivate, reducedMotion }) {
+export default function Exhibit({ event, slot, state, title, onActivate, reducedMotion, future }) {
   const ghost = state === 'revealable'
   const isWall = slot.type === 'wall'
   const hovered = useCamera((s) => s.hoveredId === event.id)
@@ -82,8 +86,8 @@ export default function Exhibit({ event, slot, state, title, onActivate, reduced
   const aim = isWall ? [x, y, z] : [x, (STAND_TOP[event.kind] ?? 1) + 0.3, z]
 
   const placeholderMat = ghost ? (
-    <meshStandardMaterial color="#1d6a7a" emissive={CYAN} emissiveIntensity={lit ? 0.9 : 0.5}
-      transparent opacity={0.55} depthWrite={false} roughness={0.4} />
+    <meshStandardMaterial color={HOLO_BODY} emissive={HOLO} emissiveIntensity={lit ? 0.75 : 0.42}
+      transparent opacity={0.5} depthWrite={false} roughness={0.35} />
   ) : (
     <meshStandardMaterial color="#bdb6a6" emissive={GOLD} emissiveIntensity={lit ? 0.22 : 0.02} roughness={0.5} metalness={0.1} />
   )
@@ -92,9 +96,9 @@ export default function Exhibit({ event, slot, state, title, onActivate, reduced
     <group>
       <AimedSpot
         position={lightPos} target={aim}
-        angle={isWall ? 0.34 : 0.3} penumbra={0.8} distance={12} decay={1.6}
-        intensity={(ghost ? 22 : 70) * (lit ? 1.35 : 1)}
-        color={ghost ? '#8fefff' : '#ffe2b8'}
+        angle={isWall ? 0.36 : 0.32} penumbra={0.9} distance={12} decay={1.8}
+        intensity={(ghost ? 14 : 30) * (lit ? 1.35 : 1)}
+        color={ghost ? '#dcf2ff' : gradeFor(future).spot}
       />
       <group
         position={slot.position}

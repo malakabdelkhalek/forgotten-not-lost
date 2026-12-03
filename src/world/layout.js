@@ -1,4 +1,4 @@
-// Room layout (owner: Youssef, WP3). One reusable classical room for every year.
+// Room layout (owner: Youssef, WP3). One reusable gallery room for every year.
 // Units: metres, three.js space. MUST match blender/build_museum.py (which builds museum_room.glb).
 //
 //                       FRONT wall (z = -6): exhibits
@@ -10,7 +10,7 @@
 //          [secret panel, 2026 only]                │
 //          └──────────────── DOOR ← previous year ──┘  BACK wall (z = +6): the door you came in by
 //
-// You stand on the medallion in the middle and TURN to face a wall (point-and-click).
+// You stand in the middle of the room and TURN to face a wall (point-and-click).
 import { LAST_PAST_YEAR } from '../state/graph.js'
 
 export const ROOM = { width: 14, depth: 12, height: 6.5 }
@@ -59,7 +59,7 @@ export const DOORS = {
   },
 }
 
-// Where you stand and look for each facing (standing on the medallion, a step back from the wall you face).
+// Where you stand and look for each facing (in the middle of the room, a step back from the wall you face).
 export const VIEWPOINTS = {
   front: { position: [0, 1.7, 2.2], target: [0, 2.2, -6], fov: 60 },
   right: { position: [-1.6, 1.7, 0.3], target: [7, 2.0, 0.3], fov: 60 },
