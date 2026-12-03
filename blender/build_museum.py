@@ -84,11 +84,29 @@ def save_image(name, rgb):
     return img
 
 
-def plaster_tex(name, base, seed, n=256, cloud=0.012):
-    """Matt painted plaster: an almost flat colour with a faint trowel cloud."""
-    t = fbm(n, 5, seed, base=8)
-    col = np.array(base, np.float32)[None, None, :] * (1 + (t[..., None] - 0.5) * cloud * 2)
-    return save_image(name, col)
+def save_normal(name, h, strength, n_out=None):
+    """Tangent-space normal map (OpenGL / glTF convention) from a tileable height field (rows = v, cols = u)."""
+    if n_out and n_out < h.shape[0]:
+        k = h.shape[0] // n_out
+        h = h.reshape(n_out, k, n_out, k).mean(axis=(1, 3))
+    n = h.shape[0]
+    du = (np.roll(h, -1, axis=1) - np.roll(h, 1, axis=1)) * 0.5 * n * strength
+    dv = (np.roll(h, -1, axis=0) - np.roll(h, 1, axis=0)) * 0.5 * n * strength
+    nv = np.stack([-du, -dv, np.ones_like(h)], axis=2)
+    nv /= np.linalg.norm(nv, axis=2, keepdims=True)
+    img = save_image(name, (nv * 0.5 + 0.5).astype(np.float32))
+    img.colorspace_settings.name = "Non-Color"
+    return img
+
+
+def plaster_tex(name, base, seed, n=512, cloud=0.035):
+    """Limewash plaster: soft mottled colour (brush clouds) + a fine trowelled relief (returned as height)."""
+    clouds = fbm(n, 5, seed, base=4)
+    brush = fbm(n, 4, seed + 5, base=16)
+    tone = 1 + (clouds - 0.5) * cloud * 2 + (brush - 0.5) * cloud
+    col = np.array(base, np.float32)[None, None, :] * tone[..., None]
+    height = fbm(n, 4, seed + 9, base=32) * 0.7 + brush * 0.3
+    return save_image(name, col.astype(np.float32)), height
 
 
 def floor_tex(name, seed, n=1024, planks=16, base=(0.75, 0.53, 0.35), seams=True, tone_sd=0.06, warp_k=2.2):
@@ -118,15 +136,17 @@ def floor_tex(name, seed, n=1024, planks=16, base=(0.75, 0.53, 0.35), seams=True
     col = base[None, None, :] * shade[..., None]
     col[..., 0] *= 1 + warm
     col[..., 2] *= 1 - warm
+    height = 1 - 0.35 * lines - 0.25 * (fine - 0.5)
     if not seams:
-        return save_image(name, col.astype(np.float32))
+        return save_image(name, col.astype(np.float32)), height
     # seams between boards and at the butt joints
     edge = np.minimum(xx % pw, pw - 1 - xx % pw)
     seam = np.where(edge < 1, 0.55, np.where(edge < 2, 0.82, 1.0))
     dj = np.minimum(np.minimum((yy - a) % n, (a - yy) % n), np.minimum((yy - b) % n, (b - yy) % n))
     seam = seam * np.where(dj < 1, 0.6, 1.0)
     col *= seam[..., None]
-    return save_image(name, col.astype(np.float32))
+    height = height * np.where(edge < 2, 0.0, 1.0) * np.where(dj < 2, 0.0, 1.0)   # V-grooves at the seams
+    return save_image(name, col.astype(np.float32)), height
 
 
 # ----------------------------------------------------------------------------- materials
@@ -137,7 +157,7 @@ def lin(c):
     return tuple(v ** 2.2 for v in c)
 
 
-def make_mat(name, color=(1, 1, 1), rough=0.5, metal=0.0, img=None, emit=None, strength=0.0):
+def make_mat(name, color=(1, 1, 1), rough=0.5, metal=0.0, img=None, emit=None, strength=0.0, normal=None, bump=1.0):
     m = bpy.data.materials.new(name)
     try:
         m.use_nodes = True
@@ -152,6 +172,13 @@ def make_mat(name, color=(1, 1, 1), rough=0.5, metal=0.0, img=None, emit=None, s
         tex = nt.nodes.new("ShaderNodeTexImage")
         tex.image = img
         nt.links.new(tex.outputs["Color"], bsdf.inputs["Base Color"])
+    if normal is not None:
+        nm_tex = nt.nodes.new("ShaderNodeTexImage")
+        nm_tex.image = normal
+        nm = nt.nodes.new("ShaderNodeNormalMap")
+        nm.inputs["Strength"].default_value = bump
+        nt.links.new(nm_tex.outputs["Color"], nm.inputs["Color"])
+        nt.links.new(nm.outputs["Normal"], bsdf.inputs["Normal"])
     if emit is not None:
         bsdf.inputs["Emission Color"].default_value = (*lin(emit), 1)
         bsdf.inputs["Emission Strength"].default_value = strength
@@ -160,12 +187,19 @@ def make_mat(name, color=(1, 1, 1), rough=0.5, metal=0.0, img=None, emit=None, s
 
 
 def build_materials():
-    make_mat("WoodFloor", rough=0.38, img=floor_tex("wood_floor", 5, tone_sd=0.045))
-    make_mat("Plaster", rough=0.95, img=plaster_tex("plaster", (0.93, 0.92, 0.9), 41))
+    img, h = floor_tex("wood_floor", 5, tone_sd=0.045)
+    make_mat("WoodFloor", rough=0.38, img=img, normal=save_normal("wood_floor_n", h, 0.012, n_out=512))
+    # walls: warm greige limewash on the exhibit walls, a lighter warm off-white on the door walls
+    img, h = plaster_tex("plaster_feature", (0.80, 0.755, 0.69), 41)
+    make_mat("WallFeature", rough=0.95, img=img, normal=save_normal("plaster_feature_n", h, 0.0045, n_out=256))
+    img, h = plaster_tex("plaster", (0.885, 0.86, 0.815), 43)
+    make_mat("Plaster", rough=0.95, img=img, normal=save_normal("plaster_n", h, 0.0045, n_out=256))
     make_mat("PanelPaint", color=(0.885, 0.87, 0.84), rough=0.7)
     make_mat("Trim", color=(0.95, 0.945, 0.925), rough=0.45)
     make_mat("Ceiling", color=(0.965, 0.96, 0.95), rough=0.9)
-    make_mat("Oak", rough=0.5, img=floor_tex("oak", 53, n=256, planks=4, base=(0.64, 0.47, 0.32), seams=False, warp_k=0.5))
+    img, h = floor_tex("oak", 53, n=256, planks=4, base=(0.64, 0.47, 0.32), seams=False, warp_k=0.5)
+    make_mat("Oak", rough=0.5, img=img, normal=save_normal("oak_n", h, 0.004))
+    make_mat("Upholstery", color=(0.33, 0.30, 0.28), rough=0.95)
     make_mat("Gold", color=(0.92, 0.75, 0.46), rough=0.33, metal=1.0)
     make_mat("GoldAntique", color=(0.72, 0.56, 0.34), rough=0.45, metal=1.0)
     make_mat("Bronze", color=(0.56, 0.40, 0.26), rough=0.42, metal=1.0)
@@ -180,7 +214,7 @@ def build_materials():
 
 
 # ----------------------------------------------------------------------------- geometry helpers
-UV_SCALE = {"WoodFloor": 1.0 / FLOOR_TILE_M, "Plaster": 0.35, "Oak": 1.0}
+UV_SCALE = {"WoodFloor": 1.0 / FLOOR_TILE_M, "Plaster": 0.3, "WallFeature": 0.3, "Oak": 1.0}
 
 
 class Group:
@@ -293,45 +327,86 @@ def corner_panel(g, wall, u):
     wbox(g, wall, u + 0.3, 1.2, 0.1, 0.035, 0.08, 0.02, "Brass")  # small escutcheon (on every panel)
 
 
-def window(g, wall, u, y0=0.95, y1=4.75, ww=1.5):
-    """Tall sash window: frosted daylight pane, white casing, glazing bars and a sill."""
+def window(g, wall, u, y0=1.15, y1=4.75, ww=1.5, reveal=0.2):
+    """Tall sash window set in a deep white reveal: frosted daylight pane, glazing bars, sill and apron."""
     cy, wh = (y0 + y1) / 2, y1 - y0
     wbox(g, wall, u, cy, 0.006, ww, wh, 0.012, "Window")
     c = 0.12
-    for s in (-1, 1):
-        wbox(g, wall, u + s * (ww / 2 + c / 2), cy, 0.025, c, wh + c, 0.05, "Trim")
-    wbox(g, wall, u, y1 + c / 2, 0.025, ww + 2 * c, c, 0.05, "Trim")
-    wbox(g, wall, u, y1 + c + 0.03, 0.04, ww + 2 * c + 0.1, 0.06, 0.08, "Trim")       # little cornice
-    wbox(g, wall, u, y0 - 0.03, 0.06, ww + 2 * c + 0.08, 0.06, 0.12, "Trim")          # sill
-    wbox(g, wall, u, y0 - 0.12, 0.02, ww + 0.1, 0.12, 0.04, "Trim")                    # apron
-    wbox(g, wall, u, cy, 0.03, 0.05, wh, 0.04, "Trim")                                 # centre stile
-    for k in range(1, 4):                                                              # glazing bars
+    for s in (-1, 1):  # deep casings: their inner faces are the reveals
+        wbox(g, wall, u + s * (ww / 2 + c / 2), cy, reveal / 2, c, wh + c, reveal, "Trim")
+    wbox(g, wall, u, y1 + c / 2, reveal / 2, ww + 2 * c, c, reveal, "Trim")
+    wbox(g, wall, u, y1 + c + 0.04, reveal / 2 + 0.02, ww + 2 * c + 0.12, 0.08, reveal + 0.04, "Trim")  # little cornice
+    wbox(g, wall, u, y0 - 0.03, reveal / 2 + 0.04, ww + 2 * c + 0.08, 0.06, reveal + 0.08, "Trim")      # sill
+    wbox(g, wall, u, y0 - 0.11, 0.02, ww + 0.1, 0.1, 0.04, "Trim")                                       # apron
+    wbox(g, wall, u, cy, 0.03, 0.05, wh, 0.04, "Trim")                                                  # centre stile
+    for k in range(1, 4):                                                                               # glazing bars
         wbox(g, wall, u, y0 + wh * k / 4, 0.03, ww, 0.045 if k != 2 else 0.08, 0.04, "Trim")
 
 
-def build_wall(arch, groups, name, door=None, windows=(), corners=(), secret=None, door_name=None):
+DADO = 0.95          # top of the panelled wainscot
+PILASTER_W = 0.42
+
+
+def pilaster(g, wall, u):
+    """Shallow painted pilaster from the floor to the cornice, with a sunk panel, base and capital."""
+    top = H - 0.3
+    wbox(g, wall, u, top / 2, 0.03, PILASTER_W, top, 0.06, "Trim")
+    outline(g, wall, u, (0.45 + top - 0.25) / 2, PILASTER_W - 0.12, top - 0.7, 0.065, band=0.025, depth=0.015)
+    wbox(g, wall, u, 0.16, 0.045, PILASTER_W + 0.08, 0.32, 0.09, "Trim")          # base block
+    wbox(g, wall, u, 0.335, 0.05, PILASTER_W + 0.1, 0.03, 0.1, "Trim")            # base moulding
+    wbox(g, wall, u, top - 0.06, 0.05, PILASTER_W + 0.1, 0.12, 0.1, "Trim")       # capital
+    wbox(g, wall, u, top - 0.15, 0.04, PILASTER_W + 0.04, 0.04, 0.08, "Trim")     # necking
+
+
+def wainscot(g, wall, a, b):
+    """Panelled dado between u = a and u = b: backboard, raised fields with mouldings, chair rail, skirting."""
+    su, cu = b - a, (a + b) / 2
+    if su < 0.15:
+        return
+    wbox(g, wall, cu, DADO / 2, 0.01, su, DADO, 0.02, "PanelPaint")
+    n = max(1, round(su / 1.1))
+    pw = su / n
+    for k in range(n):
+        pu = a + pw * (k + 0.5)
+        if pw > 0.45:
+            wbox(g, wall, pu, 0.57, 0.026, pw - 0.26, DADO - 0.6, 0.012, "PanelPaint")                   # raised field
+            outline(g, wall, pu, 0.57, pw - 0.18, DADO - 0.52, 0.03, band=0.025, depth=0.02)              # moulding
+    wbox(g, wall, cu, DADO + 0.03, 0.03, su, 0.06, 0.06, "Trim")                                          # chair rail
+    wbox(g, wall, cu, 0.08, 0.031, su, 0.16, 0.022, "Trim")                                               # skirting
+    wbox(g, wall, cu, 0.165, 0.036, su, 0.02, 0.032, "Trim")                                              # skirting bead
+
+
+def build_wall(arch, groups, name, door=None, windows=(), corners=(), secret=None, door_name=None,
+               pilasters=(), mat="Plaster"):
     w = WALLS[name]
     L = w["L"]
-    # slab (painted plaster), with a hole for the door
+    # slab (limewash plaster), with a hole for the door
     if door is None:
         segs = [(-L / 2 - T, L / 2 + T)]
     else:
         segs = [(-L / 2 - T, door - DOOR_W / 2), (door + DOOR_W / 2, L / 2 + T)]
-        wbox(arch, w, door, (DOOR_H + H) / 2, -T / 2, DOOR_W, H - DOOR_H, T, "Plaster")
+        wbox(arch, w, door, (DOOR_H + H) / 2, -T / 2, DOOR_W, H - DOOR_H, T, mat)
     for a, b in segs:
-        wbox(arch, w, (a + b) / 2, H / 2, -T / 2, b - a, H, T, "Plaster")
-    # white skirting with a small bead (stops at the door casing)
-    for a, b in segs:
-        a, b = max(a, -L / 2), min(b, L / 2)
-        if door is not None:
-            a = a if a < door else door + DOOR_W / 2 + CASING
-            b = b if b > door else door - DOOR_W / 2 - CASING
-        cu, su = (a + b) / 2, b - a
-        wbox(arch, w, cu, 0.08, 0.011, su, 0.16, 0.022, "Trim")
-        wbox(arch, w, cu, 0.165, 0.016, su, 0.02, 0.032, "Trim")
-    # thin crown moulding
-    wbox(arch, w, 0, H - 0.06, 0.03, L, 0.12, 0.06, "Trim")
-    wbox(arch, w, 0, H - 0.14, 0.012, L, 0.05, 0.024, "Trim")
+        wbox(arch, w, (a + b) / 2, H / 2, -T / 2, b - a, H, T, mat)
+    # panelled dado, interrupted by the door casing, the corner panels and the pilasters
+    blocked = [(u - PILASTER_W / 2 - 0.04, u + PILASTER_W / 2 + 0.04) for u in pilasters]
+    blocked += [(u - 0.45, u + 0.45) for u in corners + ((secret,) if secret is not None else ())]
+    if door is not None:
+        blocked.append((door - DOOR_W / 2 - CASING - 0.015, door + DOOR_W / 2 + CASING + 0.015))
+    a = -L / 2
+    for lo, hi in sorted(blocked) + [(L / 2, L / 2)]:
+        wainscot(arch, w, a, lo)
+        a = max(a, hi)
+    # skirting along the corner panels (they stand on it like jib doors)
+    for u in corners + ((secret,) if secret is not None else ()):
+        wbox(arch, w, u, 0.08, 0.011, 0.9, 0.16, 0.022, "Trim")
+    # picture rail + a stepped cornice
+    wbox(arch, w, 0, H - 0.75, 0.015, L, 0.035, 0.03, "Trim")
+    wbox(arch, w, 0, H - 0.06, 0.07, L, 0.12, 0.14, "Trim")
+    wbox(arch, w, 0, H - 0.17, 0.045, L, 0.1, 0.09, "Trim")
+    wbox(arch, w, 0, H - 0.25, 0.025, L, 0.06, 0.05, "Trim")
+    for u in pilasters:
+        pilaster(arch, w, u)
     for u in windows:
         window(arch, w, u)
     for u in corners:
@@ -352,10 +427,11 @@ def build_door(arch, groups, w, du, name):
     wbox(arch, w, du, DOOR_H - 0.03, -T / 2, DOOR_W, 0.06, T + 0.02, "Trim")
     # white architrave, plinth blocks and a slim cornice
     for s in (-1, 1):
-        wbox(arch, w, du + s * (hw + CASING / 2), (DOOR_H + CASING) / 2, 0.02, CASING, DOOR_H + CASING, 0.04, "Trim")
-        wbox(arch, w, du + s * (hw + CASING / 2), 0.12, 0.03, CASING + 0.03, 0.24, 0.06, "Trim")
-    wbox(arch, w, du, DOOR_H + CASING / 2, 0.02, DOOR_W + 2 * CASING, CASING, 0.04, "Trim")
-    wbox(arch, w, du, DOOR_H + CASING + 0.04, 0.04, DOOR_W + 2 * CASING + 0.14, 0.08, 0.08, "Trim")
+        wbox(arch, w, du + s * (hw + CASING / 2), (DOOR_H + CASING) / 2, 0.035, CASING, DOOR_H + CASING, 0.07, "Trim")
+        wbox(arch, w, du + s * (hw + CASING / 2), 0.15, 0.045, CASING + 0.03, 0.3, 0.09, "Trim")
+    wbox(arch, w, du, DOOR_H + CASING / 2, 0.035, DOOR_W + 2 * CASING, CASING, 0.07, "Trim")
+    wbox(arch, w, du, DOOR_H + CASING + 0.05, 0.06, DOOR_W + 2 * CASING + 0.16, 0.1, 0.12, "Trim")
+    wbox(arch, w, du, DOOR_H + CASING + 0.13, 0.04, DOOR_W + 2 * CASING + 0.08, 0.06, 0.08, "Trim")
     # short bright corridor behind the door
     depth = 2.4
     cd = -T - depth / 2
@@ -380,10 +456,14 @@ def build_door(arch, groups, w, du, name):
         groups.append(leaf)
 
 
+BEAM_D = 0.24        # depth of the ceiling beams (the track hangs under them)
+
+
 def spot_head(g, x, z, target):
     """Track spotlight: short stem from the track, a can aimed at `target`."""
-    g.cyl((x, H - 0.16, z), 0.012, 0.13, "TrackMetal", seg=8)
-    c = Vector((x, H - 0.2, z))
+    top = H - BEAM_D - 0.03
+    g.cyl((x, top - 0.13, z), 0.012, 0.13, "TrackMetal", seg=8)
+    c = Vector((x, top - 0.17, z))
     d = Vector(target) - c
     g.cyl_dir(tuple(c), tuple(d), 0.045, 0.2, "TrackMetal", seg=16, r_top=0.058)
 
@@ -404,9 +484,13 @@ def build_ceiling(arch):
         arch.box((x, H + 0.27, 0), (0.04, 0.04, 4.0), "Trim")
     for z in (-1, 0, 1):
         arch.box((0, H + 0.27, z), (6.0, 0.04, 0.04), "Trim")
-    # ceiling track loop around the laylight + spots aimed at the exhibit spots and windows
+    # beams framing the laylight bay into coffers; the track loop hangs under them
     tx, tz = 4.4, 3.3
-    ty = H - 0.03
+    for z in (-tz, tz):
+        arch.box((0, H - BEAM_D / 2, z), (W, BEAM_D, 0.32), "Ceiling")
+    for x in (-tx, tx):
+        arch.box((x, H - BEAM_D / 2, 0), (0.32, BEAM_D, D), "Ceiling")
+    ty = H - BEAM_D - 0.015
     arch.box((0, ty, -tz), (2 * tx + 0.04, 0.03, 0.04), "TrackMetal")
     arch.box((0, ty, tz), (2 * tx + 0.04, 0.03, 0.04), "TrackMetal")
     arch.box((-tx, ty, 0), (0.04, 0.03, 2 * tz), "TrackMetal")
@@ -427,15 +511,29 @@ def build_floor(arch):
     arch.quad([(-7, 0, 6), (7, 0, 6), (7, 0, -6), (-7, 0, -6)], "WoodFloor")
 
 
+def build_bench(arch, c=(0, 0, 0)):
+    """Gallery bench in the middle of the room: oak frame, soft upholstered seat (long side along x)."""
+    x, _, z = c
+    for s in (-1, 1):
+        arch.box((x + s * 0.72, 0.2, z), (0.07, 0.4, 0.46), "Oak")
+    arch.box((x, 0.37, z), (1.5, 0.05, 0.4), "Oak")
+    arch.box((x, 0.08, z), (1.4, 0.04, 0.06), "Oak")       # stretcher
+    arch.box((x, 0.45, z), (1.66, 0.11, 0.5), "Upholstery")
+
+
 def build_room(coll):
     arch = Group("Architecture")
     groups = []
     build_floor(arch)
-    build_wall(arch, groups, "front")
-    build_wall(arch, groups, "left", corners=(CORNER_PANEL_U,), secret=-CORNER_PANEL_U)
+    build_bench(arch)
+    # exhibit walls: greige limewash; door walls: lighter off-white. Pilasters split the walls into bays.
+    build_wall(arch, groups, "front", pilasters=(-6.3, -2.1, 2.1, 6.3), mat="WallFeature")
+    build_wall(arch, groups, "left", corners=(CORNER_PANEL_U,), secret=-CORNER_PANEL_U,
+               pilasters=(-4.55, -1.6, 1.6, 4.55), mat="WallFeature")
     build_wall(arch, groups, "right", door=0.0, door_name="DoorNext", windows=(-3.2, 3.2),
-               corners=(-CORNER_PANEL_U, CORNER_PANEL_U))
-    build_wall(arch, groups, "back", door=0.0, door_name="DoorPrev", windows=(-4.1, 4.1))
+               corners=(-CORNER_PANEL_U, CORNER_PANEL_U), pilasters=(-4.55, -1.75, 1.75, 4.55))
+    build_wall(arch, groups, "back", door=0.0, door_name="DoorPrev", windows=(-4.1, 4.1),
+               pilasters=(-5.9, -2.2, 2.2, 5.9))
     sky = build_ceiling(arch)
     objs = [arch.build(coll), sky.build(coll)]
     objs += [g.build(coll) for g in groups]

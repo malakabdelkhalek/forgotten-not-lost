@@ -27,6 +27,16 @@ function meshesWithMaterial(root, name) {
   return out
 }
 
+// Only the furniture casts shadows (walls and trim would block the window light); everything receives them.
+const SHADOW_CASTERS = new Set(['Oak', 'Upholstery'])
+function setupShadows(root) {
+  root.traverse((o) => {
+    if (!o.isMesh) return
+    o.receiveShadow = true
+    o.castShadow = o.parent?.name === 'Architecture' && SHADOW_CASTERS.has(o.material.name)
+  })
+}
+
 function ownMaterials(root) {
   root?.traverse((o) => { if (o.isMesh) o.material = o.material.clone() })
 }
@@ -51,6 +61,7 @@ export default function Room({ future, nextFuture, hasPrev, hasNext, hasSecret, 
       ceiling: meshesWithMaterial(room, 'Ceiling'),
     }
     ownMaterials(room) // this room's own copies (glows recoloured per era)
+    setupShadows(room)
     p.secretHome = p.secret?.position.clone()
     return p
   }, [room])
@@ -111,7 +122,12 @@ export default function Room({ future, nextFuture, hasPrev, hasNext, hasSecret, 
       {/* soft, even gallery light: sky + oak-floor bounce, daylight from the windows (right wall) and the laylight */}
       <hemisphereLight args={[g.sky, g.ground, 1.05]} />
       <ambientLight intensity={0.18} color={g.key} />
-      <directionalLight position={[9, 8, 3]} intensity={0.9} color={g.key} />
+      <directionalLight
+        position={[9, 8, 3]} intensity={0.9} color={g.key} castShadow
+        shadow-mapSize={[2048, 2048]} shadow-bias={-0.0004} shadow-normalBias={0.02}
+        shadow-camera-left={-10} shadow-camera-right={10} shadow-camera-top={10} shadow-camera-bottom={-10}
+        shadow-camera-near={1} shadow-camera-far={30}
+      />
       <directionalLight position={[-2, 12, -4]} intensity={0.45} color={g.key} />
       <pointLight position={[0, 4.2, 0]} intensity={10} distance={16} decay={1.6} color={g.key} />
       {/* light spilling through the open doorways */}

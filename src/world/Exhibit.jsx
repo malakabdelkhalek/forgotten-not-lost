@@ -35,6 +35,7 @@ function Stand({ kind, ghost }) {
   const object = useMemo(() => {
     const c = nodes[STAND_NODE[kind]].clone(true)
     c.position.set(0, 0, 0)
+    c.traverse((o) => { if (o.isMesh) { o.castShadow = !ghost; o.receiveShadow = true } })
     if (ghost) c.traverse((o) => { if (o.isMesh) o.material = GHOST_MAT })
     return c
   }, [nodes, kind, ghost])

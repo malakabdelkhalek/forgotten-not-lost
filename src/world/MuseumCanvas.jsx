@@ -126,6 +126,7 @@ export default function MuseumCanvas({ onOpenHiddenRoom, hiddenRoomOpen }) {
         <Canvas
           camera={{ position: start.position, fov: start.fov, near: 0.1, far: 80 }}
           dpr={[1, 1.75]}
+          shadows
           gl={{ antialias: true }}
           onCreated={({ gl }) => { gl.toneMapping = NeutralToneMapping }} // keeps the gallery whites white (ACES greys them)
           onPointerMissed={() => useCamera.getState().setHovered(null)}
