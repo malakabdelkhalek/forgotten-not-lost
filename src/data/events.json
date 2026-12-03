@@ -7,7 +7,7 @@
     "domain": "computing",
     "title_fr": "Le cloud s'ouvre à tous",
     "title_en": "The cloud opens to everyone",
-    "summary_fr": "Amazon Web Services lance le stockage S3 puis les serveurs EC2 : n'importe qui peut louer de la puissance de calcul à la minute, sans acheter de machines.",
+    "summary_fr": "Amazon Web Services lance le stockage S3 puis les serveurs EC2 : n'importe qui peut louer de la puissance de calcul à l'heure, sans acheter de machines.",
     "summary_en": "Amazon Web Services launches S3 storage and then EC2 servers: anyone can rent computing power by the hour without buying machines.",
     "sources": ["https://en.wikipedia.org/wiki/Amazon_Web_Services"],
     "image": null,

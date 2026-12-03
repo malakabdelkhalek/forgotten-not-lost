@@ -35,6 +35,12 @@ def load(path: Path):
 
 
 def main() -> int:
+    # Windows terminals default to cp1252 and cannot print ✓ ✗ ⚠: force UTF-8 output.
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding="utf-8")
+        except (AttributeError, ValueError):
+            pass
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", default=str(Path(__file__).resolve().parent.parent / "src" / "data"))
     args = ap.parse_args()
