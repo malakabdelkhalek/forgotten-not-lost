@@ -5,6 +5,8 @@ import Intro from './intro/Intro.jsx'
 import { t } from './i18n/index.js'
 import { useMuseum } from './state/store.js'
 import ExhibitPanel from './ui/ExhibitPanel/ExhibitPanel.jsx'
+import YearCorridor from './ui/YearCorridor/YearCorridor.jsx' // WP6 (Ahmed): jump to any year
+import AccessibleView from './ui/AccessibleView/AccessibleView.jsx' // WP6 (Ahmed): text version of the museum (own toggle button)
 import HowCopilotWorks from './pages/HowCopilotWorks.jsx' // WP9 (Malak): copilot + « Comment marche notre copilote ? »
 import HowWeRemembered from './pages/HowWeRemembered.jsx' // WP17 (Malak): how the future was made
 
@@ -45,9 +47,6 @@ export default function App() {
           <button type="button" className="topbar-copilot" title={t('copilot.openHint', lang)} onClick={() => setCopilotOpen(true)}>
             {t('copilot.open', lang)}
           </button>
-          {stage === 'museum' && (
-            <button type="button" disabled title="WP6 (Ahmed)">{t('museum.accessibleMode', lang)}</button>
-          )}
           <button type="button" onClick={() => setSetting('lang', lang === 'fr' ? 'en' : 'fr')} lang={lang === 'fr' ? 'en' : 'fr'}>
             {t('lang.switch', lang)}
           </button>
@@ -61,10 +60,9 @@ export default function App() {
           <Suspense fallback={<p role="status" className="loading">{t('world.loading', lang)}</p>}>
             <MuseumCanvas hiddenRoomOpen={hiddenRoomOpen} onOpenHiddenRoom={() => setHiddenRoomOpen(true)} />
             <ExhibitPanel lang={lang} />
-            {/* Overlay slots (2D DOM, outside the canvas):
-                <ExhibitPanel />   WP5  Malak  (done, above — opens on selectEvent(id))
-                <YearCorridor />   WP6  Ahmed  (setYear)
-                <AccessibleView /> WP6  Ahmed
+            <YearCorridor />
+            <AccessibleView />
+            {/* Overlay slots still to come (2D DOM, outside the canvas):
                 <Mascot />         WP10 Ahmed
                 <BetModal />       WP11 Ahmed */}
             {hiddenRoomOpen && (
