@@ -1,0 +1,49 @@
+/* « 20 Nuits » (WP15): the hidden room. Purple = the secret, gold = tonight. */
+.hidden-room { z-index: 70; background: radial-gradient(ellipse at top, #241a36 0%, var(--bg) 60%); }
+.hidden-room .hr-eyebrow { color: #d9b8ff; }
+.hidden-room h1 { color: #f3e9ff; }
+
+.hr-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 0.6rem; margin: 1.2rem 0 0; }
+.hr-stats div { padding: 0.8rem 1rem; border: 1px solid #4a3a66; border-radius: var(--radius); background: #171425; }
+.hr-stats dt { font-size: 1.5rem; font-weight: 800; color: #d9b8ff; font-variant-numeric: tabular-nums; }
+.hr-stats dd { margin: 0.2rem 0 0; color: #d8d6d0; }
+
+.hr-bars {
+  list-style: none; margin: 0; padding: 0.5rem 0 0; height: 13rem;
+  display: grid; grid-template-columns: repeat(20, 1fr); gap: 3px; align-items: end;
+}
+.hr-bars li { height: 100%; }
+.hr-bar {
+  position: relative; width: 100%; height: 100%; padding: 0 0 1.4rem; border: 0; border-radius: 4px 4px 0 0;
+  background: transparent; display: flex; align-items: flex-end; cursor: pointer;
+}
+.hr-fill { display: block; width: 100%; border-radius: 4px 4px 0 0; background: #6b4fa0; transition: background 0.15s; }
+.hr-bar:hover .hr-fill, .hr-bar[aria-pressed='true'] .hr-fill { background: #c48bff; }
+.hr-bar.is-tonight .hr-fill {
+  background: repeating-linear-gradient(135deg, rgba(242, 193, 78, 0.35) 0 6px, rgba(242, 193, 78, 0.12) 6px 12px);
+  outline: 1px dashed var(--accent); outline-offset: -1px;
+}
+.hr-bar.is-tonight[aria-pressed='true'] .hr-fill { background: rgba(242, 193, 78, 0.55); }
+.hr-year { position: absolute; bottom: 0; left: 0; right: 0; font-size: 0.72rem; color: var(--muted); text-align: center; }
+.hr-bar[aria-pressed='true'] .hr-year { color: var(--fg); font-weight: 700; }
+.hr-bar:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+.hr-card { margin-top: 1.4rem; padding: 1.2rem 1.3rem; border: 1px solid #c48bff; border-radius: var(--radius); background: #171425; }
+.hr-card.is-tonight { border-color: var(--accent); }
+.hr-card-k { margin: 0; color: #d9b8ff; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; font-size: 0.85rem; }
+.hr-card.is-tonight .hr-card-k { color: var(--accent); }
+.hidden-room .hr-card h2 { margin: 0.3rem 0 0.2rem; color: var(--fg); font-size: 1.25rem; }
+.hr-dates { margin: 0 0 0.8rem; color: var(--muted); }
+.hr-facts { display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; margin: 0 0 0.6rem; }
+.hr-facts dt { font-size: 1.3rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.hr-facts dd { margin: 0; color: var(--muted); font-size: 0.9rem; }
+.hr-tonight { font-size: 1.1rem; color: var(--accent); }
+.hr-card p { margin: 0.35rem 0; }
+.hr-source a { color: #a9d8ff; }
+.hr-foot { margin-top: 2rem; color: var(--muted); font-style: italic; text-align: center; }
+
+@media (max-width: 600px) {
+  .hr-bars { height: 9rem; gap: 2px; }
+  .hr-year { font-size: 0.6rem; }
+}
+@media (prefers-reduced-motion: reduce) { .hr-fill { transition: none; } }
