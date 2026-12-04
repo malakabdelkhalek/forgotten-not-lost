@@ -1,0 +1,121 @@
+/* Mascot "Minute" (WP10, owner: Youssef). Bottom-left above the year corridor; top-left on narrow screens
+   (the centred 3D HUD takes the full width there). Paper-label look: cream card, ink text, gilded edge. */
+.mascot {
+  --mn-paper: #fbf6ea; --mn-ink: #2b2418; --mn-gold: #c9a24a; --mn-oak: #b98a52;
+  position: fixed; z-index: 15; left: 1rem; bottom: calc(0.75rem + var(--corridor-h, 4.6rem));
+  display: flex; flex-direction: column-reverse; align-items: flex-start; gap: 0.5rem;
+  max-width: min(21rem, calc(100vw - 2rem)); pointer-events: none;
+}
+.mascot > * { pointer-events: auto; }
+body:has(.dev-picker) .mascot { bottom: calc(3.4rem + var(--corridor-h, 4.6rem)); } /* dev-only exhibit picker sits here */
+.mascot-row { display: flex; align-items: flex-end; gap: 0.25rem; }
+
+.mascot button { background: var(--mn-paper); color: var(--mn-ink); border: 1px solid var(--mn-gold); }
+.mascot button:hover { background: #fff; }
+.mascot .mascot-figure, .mascot .mascot-mini {
+  background: none; border: 0; padding: 0; border-radius: 50%; line-height: 0; cursor: pointer;
+}
+.mascot-figure .mn { width: 5.2rem; height: 6.5rem; display: block; filter: drop-shadow(0 3px 4px rgba(40, 28, 10, 0.35)); }
+.mascot-mini .mn { width: 2.6rem; height: 3.25rem; display: block; filter: drop-shadow(0 2px 3px rgba(40, 28, 10, 0.35)); }
+.mascot-mini { background: rgba(251, 246, 234, 0.85) !important; border: 1px solid var(--mn-gold) !important; padding: 0.2rem 0.5rem !important; border-radius: 999px !important; }
+
+.mascot-quick { display: flex; flex-direction: column; gap: 0.25rem; }
+.mascot .mascot-icon { width: 2rem; height: 2rem; padding: 0; border-radius: 50%; font-size: 0.95rem; line-height: 1; }
+
+.mascot-bubble, .mascot-panel {
+  background: var(--mn-paper); color: var(--mn-ink); border: 1px solid var(--mn-gold);
+  border-radius: 12px; box-shadow: 0 6px 20px rgba(30, 20, 5, 0.28);
+}
+.mascot-bubble { position: relative; padding: 0.7rem 0.9rem; margin-left: 1.2rem; font-size: 0.95rem; line-height: 1.4; }
+.mascot-bubble::after { /* tail pointing down to Minute */
+  content: ''; position: absolute; left: 1.4rem; bottom: -7px; width: 12px; height: 12px;
+  background: var(--mn-paper); border-right: 1px solid var(--mn-gold); border-bottom: 1px solid var(--mn-gold); transform: rotate(45deg);
+}
+.mascot-bubble.is-tip { border-width: 2px; }
+.mascot-tip-label { margin: 0 0 0.2rem; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #8a6420; }
+.mascot-bubble-text { margin: 0; }
+.mascot-bubble-actions { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.5rem; }
+.mascot-bubble-actions button { padding: 0.25rem 0.7rem; font-size: 0.85rem; }
+
+.mascot-panel { width: min(21rem, calc(100vw - 2rem)); max-height: min(34rem, calc(100vh - var(--corridor-h, 4.6rem) - 14rem)); overflow-y: auto; padding: 0.8rem 0.9rem; font-size: 0.92rem; }
+.mascot-panel-head { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
+.mascot-panel h2 { margin: 0; font-size: 1.05rem; }
+.mascot-context { margin: 0.4rem 0 0; font-size: 0.82rem; color: #5b4c35; }
+.mascot-ask { display: flex; gap: 0.4rem; margin-top: 0.5rem; }
+.mascot-ask input { flex: 1; min-width: 0; padding: 0.4rem 0.6rem; border-radius: 8px; border: 1px solid #a88a55; background: #fff; color: var(--mn-ink); }
+.mascot-ask button { padding: 0.4rem 0.7rem; }
+.mascot-answer:empty { display: none; }
+.mascot-answer { margin-top: 0.6rem; }
+.mascot-answer p { margin: 0.3rem 0; }
+.mascot-answer-text { white-space: pre-wrap; }
+.mascot-badges { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+.mascot-badge { font-size: 0.75rem; padding: 0.05rem 0.5rem; border-radius: 999px; border: 1px solid; }
+.mascot-badge.is-ai { color: #1d5a35; border-color: #4f9a6b; background: #e8f5ec; }
+.mascot-badge.is-simple { color: #6b4a07; border-color: #c99a2e; background: #fdf1d4; }
+.mascot-badge.is-guard { color: #3b3f6b; border-color: #7b80b8; background: #eceefb; }
+.mascot-badge.is-unsure { color: #7a2f1d; border-color: #c46a52; background: #fbe8e2; }
+.mascot-sources-h { font-weight: 600; font-size: 0.82rem; }
+.mascot-sources { margin: 0; padding-left: 1.1rem; font-size: 0.82rem; }
+
+.mascot-settings { margin: 0.8rem 0 0; border: 1px solid #e0cfa4; border-radius: 8px; padding: 0.5rem 0.7rem 0.6rem; }
+.mascot-settings legend { font-weight: 600; padding: 0 0.3rem; }
+.mascot-range { display: flex; align-items: center; gap: 0.4rem; font-size: 0.8rem; color: #5b4c35; margin: 0.2rem 0 0.4rem; }
+.mascot-range input { flex: 1; accent-color: #a8781f; }
+.mascot-check { display: flex; align-items: center; gap: 0.45rem; margin-top: 0.3rem; }
+.mascot-check input { accent-color: #a8781f; width: 1rem; height: 1rem; }
+.mascot-note { margin: 0.5rem 0 0; font-size: 0.75rem; color: #6d5f48; }
+.mascot :focus-visible { outline: 3px solid #1f6fb2; outline-offset: 2px; }
+
+/* ---------- Simple animations (gentle, no flashing: every loop is ≥ 1.2 s) ---------- */
+.mn-body, .mn-arm, .mn-sparkles, .mn-drop, .mn-z, .mn-dots circle { transform-box: view-box; }
+.mn-body { transform-origin: 60px 140px; animation: mn-bob 3.2s ease-in-out infinite; }
+.mn-arm-left { transform-origin: 28px 80px; }
+.mn-arm-right { transform-origin: 92px 80px; }
+.mn-stream { animation: mn-flow 1.2s linear infinite; }
+@keyframes mn-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+@keyframes mn-flow { to { stroke-dashoffset: -10; } }
+
+/* wave: right arm up, waving 3 times */
+.mood-wave .mn-arm-right { animation: mn-wave 0.7s ease-in-out 3 alternate; transform: rotate(-115deg); }
+@keyframes mn-wave { from { transform: rotate(-95deg); } to { transform: rotate(-135deg); } }
+/* happy: both arms up, a little hop + wiggle */
+.mood-happy .mn-arm-left { transform: rotate(110deg); }
+.mood-happy .mn-arm-right { transform: rotate(-110deg); }
+.mood-happy .mn-body { animation: mn-hop 0.9s ease-in-out 2; }
+.mood-happy .mn-sparkles { animation: mn-twinkle 1.6s ease-in-out 2; }
+@keyframes mn-hop { 0%, 100% { transform: translateY(0) rotate(0); } 30% { transform: translateY(-6px) rotate(-5deg); } 60% { transform: translateY(-3px) rotate(5deg); } }
+@keyframes mn-twinkle { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+/* worried: leans, one hand on the glass, a slow drop */
+.mood-worried .mn-body { animation: none; transform: rotate(-4deg); }
+.mood-worried .mn-arm-left { transform: rotate(60deg); }
+.mood-worried .mn-drop { animation: mn-drop 1.8s ease-in 2; }
+@keyframes mn-drop { from { transform: translateY(0); opacity: 1; } to { transform: translateY(8px); opacity: 0.2; } }
+/* thinking: hand to the chin, thought dots appear one after another */
+.mood-think .mn-arm-right { transform: rotate(-150deg); }
+.mood-think .mn-dots circle { animation: mn-dots 1.5s ease-in-out infinite; }
+.mood-think .mn-dots circle:nth-child(2) { animation-delay: 0.25s; }
+.mood-think .mn-dots circle:nth-child(3) { animation-delay: 0.5s; }
+@keyframes mn-dots { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
+/* sleepy: sand stops, slow breathing, a "z" drifts up */
+.mood-sleepy .mn-body { animation: mn-breathe 4s ease-in-out infinite; }
+.mood-sleepy .mn-z { animation: mn-z 3s ease-in-out infinite; }
+@keyframes mn-breathe { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(0.975); } }
+@keyframes mn-z { from { transform: translate(0, 4px); opacity: 0.2; } to { transform: translate(5px, -6px); opacity: 0.9; } }
+.mascot-bubble { animation: mn-pop 0.25s ease-out; }
+@keyframes mn-pop { from { transform: translateY(6px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* Reduced motion (OS setting or the museum's own setting): static poses only. */
+.mascot.is-still *, .mascot.is-still *::after { animation: none !important; transition: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .mascot *, .mascot *::after { animation: none !important; transition: none !important; }
+}
+
+/* Narrow screens: the 3D HUD spans the bottom, so Minute moves under the room title. */
+@media (max-width: 900px) {
+  .mascot { bottom: auto; top: 6.4rem; left: 0.5rem; flex-direction: column; }
+  .mascot-figure .mn { width: 3.6rem; height: 4.5rem; }
+  .mascot-bubble { margin-left: 0.6rem; }
+  .mascot-bubble::after { bottom: auto; top: -7px; transform: rotate(225deg); }
+  .mascot-panel { max-height: min(60vh, 30rem); }
+}
+@media (max-width: 640px) { .mascot { z-index: 12; } } /* the exhibit sheet (z 20) covers Minute on phones */

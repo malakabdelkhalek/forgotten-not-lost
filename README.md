@@ -27,7 +27,7 @@ src/i18n/               everyone adds their own keys (fr.json required, en.json 
 src/ui/ExhibitPanel/    Malak   branch view
 src/ui/DataDetective/   Malak
 src/ui/Casino/          Ahmed (UI) + Malak (odds)
-src/ui/Mascot/          Ahmed   mascot + copilot chat
+src/ui/Mascot/          Youssef mascot « Minute » + copilot chat (taken over from Ahmed)
 src/ui/AccessibleView/  Ahmed
 src/ui/YearCorridor/    Ahmed
 src/ui/HiddenRoom/      Ahmed
@@ -63,6 +63,7 @@ Copilot (optional locally): create `.env.local` with `ANTHROPIC_API_KEY=...` (as
 | Year corridor & accessible mode | A **year corridor** bar along the bottom jumps to any year (`←` `→` move between years there without turning the 3D camera). The **Accessible mode** button (bottom right) opens a full **text version** of the museum: every visible year and event, its related events, and the "forgotten" memories to discover. The 3D HUD sits above the corridor. |
 | Bet on the future (casino odds) | Odds come from the pipeline's own uncertainty (`year`, `year_range`, `confidence`) over 4 periods (2027–31 · 32–36 · 37–41 · 42–46); payout = fair odds × 0.9, chips only, never real money. **When the memory is revealed, its year is drawn from those same odds** (`drawYear`), so the favourite usually wins but not always: a real bet, and the shown odds are the true chances. The exhibit keeps showing the pipeline's estimate and range; the bet result says the year the memory resurfaced at this time. |
 | Casino flow & memory chips | Clicking a forgotten future memory (3D branch map or accessible view) opens **"Bet on the future"**: the memory stays hidden, you bet 5–50 chips on one of the 4 periods (payout shown on each), the year is drawn, you see won/lost and the year it resurfaced, then **the memory is revealed**. "Continue without betting" reveals it for free. **Chips**: 100 on the first visit, +10 the first time you open each real (past) exhibit: learn the past to bet on the future. Bet window by Ahmed (`BetModal.jsx`), wired to the odds in `Casino.jsx`. |
+| Mascot (WP10) | **« Minute », an original hourglass keeper** (time + memory: every falling grain is a memory), in the museum's palette: honey-oak caps, gilded pillars, cream glass, honey sand, a gilded plaque with the current room's year. Not a clock, no bells, gloves or shoes. **Inline SVG + CSS animation, not Blender:** five expressions swap face parts live, it stays crisp at any size and weighs ~10 kB (a second WebGL canvas would double the GPU cost; rendered sprites would be ~150 kB and blurry). Bottom-left above the year corridor (top-left under the room title below 900 px). **Reacts to** arrival (wave), a new room, an opened exhibit, a revealed memory (happy hop), the copilot in simple mode (worried) or unsure (thinking), ~60 s without input (sleepy). **Useful tips, once each:** the hidden room in 2026, how to reveal a forgotten memory the first time one is in sight, and **accessible mode after keyboard-only use** (with a button that turns it on). **Presence slider 0–4** (silent → useful tips only → discreet → chatty → very chatty): the face always reacts, bubbles need the level, with a cooldown per level; a useful tip is never pushed away by small talk. **Mute** (optional WebAudio « tic-tac », off by default), **minimise**, **« Clippy » mode** (pushy, for fun). All choices are store settings → remembered in localStorage. Bubbles are text and also read by an `aria-live="polite"` region; keyboard usable (Esc closes the chat); reduced motion → static poses. Clicking Minute opens a **copilot chat** (`askCopilot`) with the same badges and « memories used » as the copilot page. Rules: `src/ui/Mascot/mascotLogic.js` (tested). |
 | Languages | **FR (default) + EN** toggle; missing EN text falls back to FR. |
 | Performance | The 3D world is lazy-loaded after the intro; textures are small JPEGs generated in Blender; no network fetch for lighting. |
 | Past events (WP7) | **53 curated real events, 2006–2026**, every year filled (1–5 per room, max 10). Each has FR + EN title and summary, a source opened during curation, and `model: null` (optional `.glb` path, checked by the validator). Full keep/merge/drop log: [docs/research/WP7_curation_log.md](docs/research/WP7_curation_log.md). |
@@ -134,11 +135,11 @@ Try it locally with the real model: `node scripts/try-copilot.mjs "Why does CRIS
 - Graded on: relevance, integration, casino mechanic, AI component, UX quality, technical quality.
 
 ### G. Défi « Faire revenir une mascotte d'antan » — CESI Arras
-- [ ] **Original mascot** (own visual, tone, micro-interactions), linked to the app and sujet — no copyrighted character
-- [ ] Reacts to **≥ 3 distinct real app situations** (new page/year, error, success, inactivity…)
-- [ ] **At least one genuinely useful intervention** (shortcut, targeted explanation, error prevention, guidance)
-- [ ] User control: **minimise, mute, set intrusion level** (discreet ↔ chatty slider), **choice remembered** (localStorage). Bonus: "Clippy mode"
-- [ ] **Accessibility**: keyboard usable, understandable **without sound**, respects **`prefers-reduced-motion`**
+- [x] **Original mascot** (own visual, tone, micro-interactions), linked to the app and sujet — no copyrighted character
+- [x] Reacts to **≥ 3 distinct real app situations** (new page/year, error, success, inactivity…)
+- [x] **At least one genuinely useful intervention** (shortcut, targeted explanation, error prevention, guidance)
+- [x] User control: **minimise, mute, set intrusion level** (discreet ↔ chatty slider), **choice remembered** (localStorage). Bonus: "Clippy mode"
+- [x] **Accessibility**: keyboard usable, understandable **without sound**, respects **`prefers-reduced-motion`**
 - AI is optional for this défi.
 
 ---
