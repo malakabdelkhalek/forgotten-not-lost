@@ -2,15 +2,15 @@
 import GLITCHES from '../data/glitches.json'
 
 // One sentence at a time, in this order. The last one is the P.S. about the hidden room.
-export const LINE_KEYS = ['intro.line1', 'intro.line2', 'intro.line3', 'intro.line4', 'intro.line5',
-  'intro.line6', 'intro.line7', 'intro.line8', 'intro.line9', 'intro.ps']
+export const LINE_KEYS = ['intro.line1', 'intro.line3', 'intro.line4', 'intro.line5',
+  'intro.line6', 'intro.line7', 'intro.line9', 'intro.ps'] // 8 sentences (line2 and line8 were merged into line1 and line7)
 
 export const STORY_YEAR = 2046
 // Bug dans la matrice #5: while the AI reads "2046", the year flickers once to another one.
 export const glitchedYear = (list = GLITCHES) => list.find((g) => g.type === 'introYear')?.shownYear ?? null
 
 // The time-travel rumble: the AI mumbles broken words while the years run to 2046.
-export const RUMBLE_MS = 4800
+export const RUMBLE_MS = 4000
 export const RUMBLE_WORDS = {
   fr: ['souvenir', 'mémoire', 'oublié', 'avenir', 'retour', 'signal perdu', 'qui êtes-vous', 'archive', 'effacement',
     'vingt ans', 'tout noter', 'ne pas oublier', 'erreur', 'boucle', 'lumière', 'trop tard', 'encore', 'vous étiez là',
@@ -33,7 +33,7 @@ export const rumbleYear = (t) => Math.min(2046, 2026 + Math.floor(20 * Math.pow(
 export function lineTiming(text, reduced = false) {
   const words = text.trim().split(/\s+/).length
   if (reduced) return { words, perWord: 0, hold: 1800 + 30 * text.length }
-  return { words, perWord: 150, hold: 700 + 22 * text.length }
+  return { words, perWord: 150, hold: 500 + 20 * text.length }
 }
 
 /** Index of the word that contains character `charIndex` (for the voice's word-boundary events). */

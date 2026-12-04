@@ -18,8 +18,8 @@ import { LINE_KEYS, STORY_YEAR, RUMBLE_MS, RUMBLE_WORDS, corrupt, glitchedYear, 
 import './Intro.css'
 import { MemoryMeshIntro } from '../ui/MemoryMesh/MemoryMesh.jsx' // WP20 (Malak): the memory plan drifting behind the AI; remove with the line below to drop it
 
-const FADE_OUT = 500
-const FLASH_MS = 4500
+const FADE_OUT = 350
+const FLASH_MS = 3600
 const SUGGESTIONS = ['intro.suggest1', 'intro.suggest2', 'intro.suggest3']
 const rand = (a, b) => a + Math.random() * (b - a)
 const pick = (arr) => arr[Math.floor(Math.random() * arr.length)]
@@ -61,11 +61,11 @@ export default function Intro({ lang, onDone }) {
     const full = t('intro.reply', lang)
     const timers = []
     timers.push(setTimeout(() => setReply(''), 300))
-    const start = reduced ? 400 : 800
+    const start = reduced ? 300 : 500
     timers.push(setTimeout(() => { if (voiceRef.current) speak(full, { lang, role: 'ai' }) }, start))
     if (reduced) timers.push(setTimeout(() => setReply(full), start))
     else for (let i = 1; i <= full.length; i++) timers.push(setTimeout(() => setReply(full.slice(0, i)), start + i * 32))
-    timers.push(setTimeout(() => setPhase('rumble'), start + full.length * (reduced ? 0 : 32) + 900))
+    timers.push(setTimeout(() => setPhase('rumble'), start + full.length * (reduced ? 0 : 32) + 500))
     return () => timers.forEach(clearTimeout)
   }, [asked]) // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -129,7 +129,7 @@ export default function Intro({ lang, onDone }) {
     const end = () => {
       if (ended || !voiceDone || !readDone) return
       ended = true
-      const wait = spoken ? 350 : hold
+      const wait = spoken ? 120 : hold
       after(wait, () => setOut(true))
       after(wait + FADE_OUT, next)
     }
@@ -137,7 +137,7 @@ export default function Intro({ lang, onDone }) {
     else words.forEach((_, i) => after(300 + i * beat, () => setShown((s) => Math.max(s, i + 1))))
     after(readEnd, () => { readDone = true; end() })
     if (spoken) {
-      after(150, () => speak(text, {
+      after(60, () => speak(text, {
         lang, role: 'ai',
         onboundary: (e) => { if (alive && (!e.name || e.name === 'word')) setShown((s) => Math.max(s, wordAt(text, e.charIndex) + 1)) },
         onend: () => { if (!alive) return; voiceDone = true; setShown(words.length); end() },
@@ -156,7 +156,7 @@ export default function Intro({ lang, onDone }) {
 
   useEffect(() => {
     if (phase !== 'leave') return
-    const id = setTimeout(finish, reduced ? 200 : 600)
+    const id = setTimeout(finish, reduced ? 200 : 400)
     return () => clearTimeout(id)
   }, [phase, finish, reduced])
 
