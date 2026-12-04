@@ -3,7 +3,7 @@
 // built here from the graph: the museum keeps working without AI (degraded mode).
 import events from '../data/events.json'
 import edges from '../data/edges.json'
-import { retrieve, outOfMemory, outOfMemoryAnswer, looksLikeInjection, refusalAnswer, templateAnswer, knownGraph, MAX_QUESTION } from './core.js'
+import { retrieve, outOfMemory, outOfMemoryAnswer, looksLikeInjection, refusalAnswer, templateAnswer, knownGraph, blurredTarget, blurredAnswer, MAX_QUESTION } from './core.js'
 import { useMuseum } from '../state/store.js'
 
 // The future memories this visitor has revealed (no spoilers: the copilot never sees the others).
@@ -12,6 +12,8 @@ const revealedIds = () => { try { return [...(useMuseum.getState().revealed || [
 export function localAnswer({ question, lang = 'fr', currentId = null, revealed = revealedIds() }) {
   if (outOfMemory(question)) return { ...outOfMemoryAnswer(lang), degraded: false, aiCalls: 0 }
   if (looksLikeInjection(question)) return { ...refusalAnswer(lang), degraded: false, aiCalls: 0 }
+  const hidden = blurredTarget(question, { events, edges, revealed, currentId })
+  if (hidden) return { ...blurredAnswer(hidden, lang), degraded: false, aiCalls: 0 }
   const known = knownGraph(events, edges, revealed)
   const ctx = retrieve(question, { events: known.events, edges: known.edges, currentId })
   return { ...templateAnswer(ctx, { lang, events: known.events, edges: known.edges }), degraded: true, reason: 'offline', aiCalls: 0 }
