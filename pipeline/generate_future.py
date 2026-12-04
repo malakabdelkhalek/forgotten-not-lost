@@ -355,7 +355,21 @@ def generate(args):
 
     pool = list(events)                       # real events + accepted candidates of earlier rounds
     new_events, new_edges = [], []
-    gen_of = {e["id"]: 0 for e in events}     # generation 0 = real data
+    # generation 0 = real data; a future event already in the museum keeps its real depth
+    # (bug found by Data Detective: future tips already in the museum used to count as 0 → over-confident).
+    gen_of = {}
+    def depth(eid, seen=()):
+        if eid in gen_of:
+            return gen_of[eid]
+        e = next((x for x in events if x["id"] == eid), None)
+        if not e or not e.get("fictional") or eid in seen:
+            gen_of.setdefault(eid, 0)
+            return 0
+        ps = [ed["from"] for ed in edges if ed["to"] == eid]
+        gen_of[eid] = 1 + max([depth(p, seen + (eid,)) for p in ps] or [0])
+        return gen_of[eid]
+    for e in events:
+        depth(e["id"])
     ids = {e["id"] for e in events}
 
     for rnd in range(1, args.max_rounds + 1):
@@ -470,7 +484,10 @@ def apply(args):
         (DATA / "edges.json").write_text(backup[1], encoding="utf-8")
         sys.exit("✗ validator failed → data restored, nothing changed")
     # Keep the timing explanation for Data Detective (WP12) / the "How we remembered" page.
-    expl = {e["id"]: e["_review"]["timing_rule"] for e in approved}
+    # Merge with earlier runs (bug found by Data Detective: each apply used to overwrite the file).
+    tpath = DATA / "future_timing.json"
+    expl = json.loads(tpath.read_text(encoding="utf-8")) if tpath.exists() else {}
+    expl.update({e["id"]: e["_review"]["timing_rule"] for e in approved})
     (DATA / "future_timing.json").write_text(json.dumps(expl, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"✓ added {len(clean)} future events + {len(new_edges)} links to src/data (timing rules → src/data/future_timing.json)")
     return 0

@@ -6,6 +6,8 @@ import { useMuseum } from '../../state/store.js'
 import { t, field } from '../../i18n/index.js'
 import BranchView from './BranchView.jsx'
 import DevExhibitPicker from './DevExhibitPicker.jsx'
+import DataDetective from '../DataDetective/DataDetective.jsx'
+import { displayedResult } from '../DataDetective/detective.js'
 import './ExhibitPanel.css'
 
 const hostOf = (url) => { try { return new URL(url).hostname.replace(/^www\./, '') } catch { return url } }
@@ -20,6 +22,9 @@ export default function ExhibitPanel({ lang: langProp }) {
   const headingRef = useRef(null)
   const returnFocusRef = useRef(null)
   const [announce, setAnnounce] = useState('')
+  const [detective, setDetective] = useState(false)
+  const decisionLog = useMuseum((s) => s.decisionLog)
+  const detectiveBtnRef = useRef(null)
 
   // Remember who had focus when the panel opened; focus the title on every new exhibit.
   useEffect(() => {
@@ -37,8 +42,10 @@ export default function ExhibitPanel({ lang: langProp }) {
     if (back && document.contains(back)) back.focus()
   }
 
+  useEffect(() => { setDetective(false) }, [selectedId])
+
   useEffect(() => {
-    if (!selectedId) return
+    if (!selectedId || detective) return
     const onKey = (e) => { if (e.key === 'Escape') close() }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
@@ -47,6 +54,8 @@ export default function ExhibitPanel({ lang: langProp }) {
   if (!ev) return <DevExhibitPicker lang={lang} />
 
   const range = Array.isArray(ev.year_range) ? ev.year_range : null
+  const shown = ev.fictional ? displayedResult(ev.id, decisionLog) : null
+  const closeDetective = () => { setDetective(false); requestAnimationFrame(() => detectiveBtnRef.current?.focus()) }
 
   return (
     <aside className="exhibit-panel" role="dialog" aria-modal="false" aria-labelledby="exhibit-title">
@@ -62,8 +71,13 @@ export default function ExhibitPanel({ lang: langProp }) {
         <p className="exhibit-fiction">
           <span className="fiction-badge">{t('panel.fiction', lang)}</span>
           {range && <span className="fiction-range">{t('panel.estimated', lang, { min: range[0], max: range[1] })}</span>}
+          {shown?.year !== ev.year && shown && <span className="dd-corrected">{t('dd.corrected', lang, { year: shown.year })}</span>}
         </p>
       )}
+      {ev.fictional && (
+        <button type="button" className="dd-open" ref={detectiveBtnRef} onClick={() => setDetective(true)}>{t('dd.open', lang)}</button>
+      )}
+      {detective && <DataDetective eventId={ev.id} lang={lang} onClose={closeDetective} />}
 
       <p className="exhibit-summary">{field(ev, 'summary', lang)}</p>
 
