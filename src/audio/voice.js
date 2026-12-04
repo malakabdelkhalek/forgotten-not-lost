@@ -18,7 +18,7 @@ const PREFS = {
   ai: { fr: [/Paul/i, /Henri/i, /Claude/i, /Thomas/i, /Google fran/i], en: [/Guy/i, /Ryan/i, /David/i, /Daniel/i, /George/i, /UK English Male/i] },
   mascot: { fr: [/Denise/i, /Julie/i, /Hortense/i, /Amelie/i, /Audrey/i, /Eloise/i], en: [/Aria/i, /Jenny/i, /Libby/i, /Zira/i, /Hazel/i, /Samantha/i, /UK English Female/i] },
 }
-export const ROLES = { ai: { pitch: 0.55, rate: 0.82 }, mascot: { pitch: 1.3, rate: 1.06 } }
+export const ROLES = { ai: { pitch: 0.7, rate: 1.05 }, mascot: { pitch: 1.25, rate: 1.18 } }
 
 /** The voice for a role: a preferred name first, else any voice in the language (Minute takes another one than the AI). */
 export function pickVoice(lang, role, list = load()) {

@@ -18,8 +18,8 @@ import { LINE_KEYS, STORY_YEAR, RUMBLE_MS, RUMBLE_WORDS, corrupt, glitchedYear, 
 import './Intro.css'
 import { MemoryMeshIntro } from '../ui/MemoryMesh/MemoryMesh.jsx' // WP20 (Malak): the memory plan drifting behind the AI; remove with the line below to drop it
 
-const FADE_OUT = 700
-const FLASH_MS = 6000
+const FADE_OUT = 500
+const FLASH_MS = 4500
 const SUGGESTIONS = ['intro.suggest1', 'intro.suggest2', 'intro.suggest3']
 const rand = (a, b) => a + Math.random() * (b - a)
 const pick = (arr) => arr[Math.floor(Math.random() * arr.length)]
@@ -61,11 +61,11 @@ export default function Intro({ lang, onDone }) {
     const full = t('intro.reply', lang)
     const timers = []
     timers.push(setTimeout(() => setReply(''), 300))
-    const start = reduced ? 600 : 1400
+    const start = reduced ? 400 : 800
     timers.push(setTimeout(() => { if (voiceRef.current) speak(full, { lang, role: 'ai' }) }, start))
     if (reduced) timers.push(setTimeout(() => setReply(full), start))
-    else for (let i = 1; i <= full.length; i++) timers.push(setTimeout(() => setReply(full.slice(0, i)), start + i * 55))
-    timers.push(setTimeout(() => setPhase('rumble'), start + full.length * (reduced ? 0 : 55) + 1500))
+    else for (let i = 1; i <= full.length; i++) timers.push(setTimeout(() => setReply(full.slice(0, i)), start + i * 32))
+    timers.push(setTimeout(() => setPhase('rumble'), start + full.length * (reduced ? 0 : 32) + 900))
     return () => timers.forEach(clearTimeout)
   }, [asked]) // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -122,32 +122,32 @@ export default function Intro({ lang, onDone }) {
     const after = (ms, f) => timers.push(setTimeout(() => { if (alive) f() }, ms))
     const spoken = voiceRef.current
     const { perWord, hold } = lineTiming(text, reduced)
-    const beat = spoken ? Math.max(perWord, 300) : perWord // with a voice, words follow the voice (boundary events)
-    const readEnd = reduced ? 0 : 500 + words.length * beat
+    const beat = perWord // with a voice, the words follow the voice itself (boundary events); this is only the floor
+    const readEnd = reduced ? 0 : 300 + words.length * beat
     let voiceDone = !spoken
     let readDone = false
     const end = () => {
       if (ended || !voiceDone || !readDone) return
       ended = true
-      const wait = spoken ? 900 : hold
+      const wait = spoken ? 350 : hold
       after(wait, () => setOut(true))
       after(wait + FADE_OUT, next)
     }
     if (reduced) setShown(words.length)
-    else words.forEach((_, i) => after(500 + i * beat, () => setShown((s) => Math.max(s, i + 1))))
+    else words.forEach((_, i) => after(300 + i * beat, () => setShown((s) => Math.max(s, i + 1))))
     after(readEnd, () => { readDone = true; end() })
     if (spoken) {
-      after(350, () => speak(text, {
+      after(150, () => speak(text, {
         lang, role: 'ai',
         onboundary: (e) => { if (alive && (!e.name || e.name === 'word')) setShown((s) => Math.max(s, wordAt(text, e.charIndex) + 1)) },
         onend: () => { if (!alive) return; voiceDone = true; setShown(words.length); end() },
       }))
-      after(readEnd + 9000, () => { voiceDone = true; end() }) // never get stuck on a silent voice
+      after(readEnd + 1500 + 90 * text.length, () => { voiceDone = true; end() }) // never get stuck on a silent voice (~90 ms per character is slower than any voice at rate 1.05)
     }
     const yearAt = words.findIndex((w) => w.includes(String(STORY_YEAR)))
     if (yearAt >= 0 && glitchedYear() && !glitched.current) {
       glitched.current = true
-      const at = 500 + yearAt * beat + 700
+      const at = 300 + yearAt * beat + 500
       after(at, () => setGlitch(true))
       after(at + 260, () => setGlitch(false))
     }
@@ -156,7 +156,7 @@ export default function Intro({ lang, onDone }) {
 
   useEffect(() => {
     if (phase !== 'leave') return
-    const id = setTimeout(finish, reduced ? 200 : 900)
+    const id = setTimeout(finish, reduced ? 200 : 600)
     return () => clearTimeout(id)
   }, [phase, finish, reduced])
 

@@ -10,7 +10,7 @@ export const STORY_YEAR = 2046
 export const glitchedYear = (list = GLITCHES) => list.find((g) => g.type === 'introYear')?.shownYear ?? null
 
 // The time-travel rumble: the AI mumbles broken words while the years run to 2046.
-export const RUMBLE_MS = 6500
+export const RUMBLE_MS = 4800
 export const RUMBLE_WORDS = {
   fr: ['souvenir', 'mémoire', 'oublié', 'avenir', 'retour', 'signal perdu', 'qui êtes-vous', 'archive', 'effacement',
     'vingt ans', 'tout noter', 'ne pas oublier', 'erreur', 'boucle', 'lumière', 'trop tard', 'encore', 'vous étiez là',
@@ -32,8 +32,8 @@ export const rumbleYear = (t) => Math.min(2046, 2026 + Math.floor(20 * Math.pow(
 /** How long a sentence takes when there is no voice: one beat per word, then a hold. */
 export function lineTiming(text, reduced = false) {
   const words = text.trim().split(/\s+/).length
-  if (reduced) return { words, perWord: 0, hold: 2400 + 35 * text.length }
-  return { words, perWord: 190, hold: 1200 + 28 * text.length }
+  if (reduced) return { words, perWord: 0, hold: 1800 + 30 * text.length }
+  return { words, perWord: 150, hold: 700 + 22 * text.length }
 }
 
 /** Index of the word that contains character `charIndex` (for the voice's word-boundary events). */
