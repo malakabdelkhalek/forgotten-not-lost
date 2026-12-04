@@ -8,7 +8,11 @@ import BranchView from './BranchView.jsx'
 import DevExhibitPicker from './DevExhibitPicker.jsx'
 import DataDetective from '../DataDetective/DataDetective.jsx'
 import { displayedResult } from '../DataDetective/detective.js'
+import { askCopilot, eventTitle } from '../../copilot/ask.js'
 import './ExhibitPanel.css'
+
+// WP9c: answers already given in this visit (same exhibit + language + what is revealed) → 0 new AI call.
+const whyCache = new Map()
 
 const hostOf = (url) => { try { return new URL(url).hostname.replace(/^www\./, '') } catch { return url } }
 
@@ -23,6 +27,7 @@ export default function ExhibitPanel({ lang: langProp }) {
   const returnFocusRef = useRef(null)
   const [announce, setAnnounce] = useState('')
   const [detective, setDetective] = useState(false)
+  const [why, setWhy] = useState({ busy: false, reply: null })   // WP9c: copilot answer for this exhibit
   const decisionLog = useMuseum((s) => s.decisionLog)
   const detectiveBtnRef = useRef(null)
 
@@ -42,7 +47,7 @@ export default function ExhibitPanel({ lang: langProp }) {
     if (back && document.contains(back)) back.focus()
   }
 
-  useEffect(() => { setDetective(false) }, [selectedId])
+  useEffect(() => { setDetective(false); setWhy({ busy: false, reply: null }) }, [selectedId])
 
   useEffect(() => {
     if (!selectedId || detective) return
@@ -80,6 +85,41 @@ export default function ExhibitPanel({ lang: langProp }) {
       {detective && <DataDetective eventId={ev.id} lang={lang} onClose={closeDetective} />}
 
       <p className="exhibit-summary">{field(ev, 'summary', lang)}</p>
+
+      {/* WP9c: the copilot's one need, right on the exhibit */}
+      <div className="exhibit-why">
+        <button type="button" className="why-btn" disabled={why.busy} onClick={async () => {
+          const id = ev.id
+          const key = `${id}|${lang}|${[...useMuseum.getState().revealed].sort().join(',')}`
+          if (whyCache.has(key)) { setWhy({ busy: false, reply: { ...whyCache.get(key), cached: true } }); return }
+          setWhy({ busy: true, reply: null })
+          const reply = await askCopilot({ question: t('copilot.panelQuestion', lang, { title: field(ev, 'title', lang) }), lang, currentId: id })
+          if (reply && reply.reason !== 'rate-limit') whyCache.set(key, reply)
+          if (useMuseum.getState().selectedEventId === id) setWhy({ busy: false, reply })
+        }}>{t('copilot.panelAsk', lang)}</button>
+        <div className="why-answer" aria-live="polite" aria-busy={why.busy}>
+          {why.busy && <p className="why-muted">{t('copilot.try.thinking', lang)}</p>}
+          {why.reply && (
+            <>
+              <p className="why-badges">
+                <span className="why-badge">{t(why.reply.degraded ? 'copilot.badge.simple' : why.reply.aiCalls > 0 ? 'copilot.badge.ai' : 'copilot.badge.guard', lang)}</span>
+                {why.reply.uncertain && <span className="why-badge why-unsure">{t('copilot.badge.unsure', lang)}</span>}
+                <span className="why-badge why-calls">{why.reply.cached ? t('copilot.panelCached', lang) : t('copilot.badge.calls', lang, { n: why.reply.aiCalls ?? 0 })}</span>
+              </p>
+              <p>{why.reply.answer}</p>
+              {why.reply.sources?.filter((s) => s !== ev.id).length > 0 && (
+                <div className="why-sources">
+                  <span className="why-muted">{t('copilot.panelGoTo', lang)}</span>
+                  {why.reply.sources.filter((s) => s !== ev.id).map((s) => (
+                    <button key={s} type="button" className="why-link" onClick={() => { const st = useMuseum.getState(); const e2 = st.getEvent(s); if (e2) st.setYear(e2.year); selectEvent(s) }}>{eventTitle(s, lang)}</button>
+                  ))}
+                </div>
+              )}
+              <button type="button" className="why-how" onClick={() => window.dispatchEvent(new CustomEvent('museum:open-page', { detail: 'copilot' }))}>{t('copilot.panelHow', lang)}</button>
+            </>
+          )}
+        </div>
+      </div>
 
       {ev.sources?.length > 0 && (
         <p className="exhibit-sources">

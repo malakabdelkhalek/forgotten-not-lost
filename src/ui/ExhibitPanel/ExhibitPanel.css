@@ -124,3 +124,17 @@
   .exhibit-panel { top: auto; left: 0.5rem; right: 0.5rem; bottom: 0.5rem; width: auto; max-height: 78vh; }
   @keyframes panel-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
 }
+
+/* WP9c: « Pourquoi ça compte ? » (copilot on the exhibit) */
+.exhibit-why { margin: 0.6rem 0 0.8rem; }
+.why-btn { padding: 0.45rem 0.85rem; border-color: #c48bff; font-weight: 600; }
+.why-answer > p { margin: 0.4rem 0; }
+.why-answer { font-size: 0.95rem; }
+.why-muted { color: var(--muted); font-size: 0.85rem; }
+.why-badges { display: flex; gap: 0.35rem; flex-wrap: wrap; }
+.why-badge { padding: 0 0.5rem; border-radius: 999px; border: 1px solid #c48bff; color: #d9b8ff; font-size: 0.78rem; }
+.why-unsure { border-color: #ff9f7a; color: #ffbfa6; }
+.why-calls { border-color: #525866; color: var(--muted); }
+.why-sources { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; margin: 0.3rem 0; }
+.why-link { padding: 0.2rem 0.55rem; font-size: 0.82rem; border-color: #3a3f4d; }
+.why-how { margin-top: 0.3rem; padding: 0; border: 0; background: none; color: #a9d8ff; text-decoration: underline; font-size: 0.85rem; cursor: pointer; }

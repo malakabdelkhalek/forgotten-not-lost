@@ -158,7 +158,7 @@
   "copilot.facts.calls.k": "Appels IA par question",
   "copilot.facts.calls.v": "1 au maximum. 0 quand le copilote refuse (année hors mémoire, tentative de manipulation) ou en mode simple.",
   "copilot.facts.data.k": "Données envoyées au modèle",
-  "copilot.facts.data.v": "Votre question (300 caractères max), la langue, l'exposition ouverte, et au plus 8 souvenirs du musée (titre, année, résumé, marque « imaginé ») avec les liens entre eux.",
+  "copilot.facts.data.v": "Votre question (300 caractères max), la langue, l'exposition ouverte, et au plus 8 souvenirs du musée (titre, année, résumé, marque « imaginé ») avec les liens entre eux. Seulement le passé et les souvenirs du futur que vous avez déjà retrouvés : jamais de spoiler.",
   "copilot.facts.notSent.k": "Ce qui n'est pas envoyé",
   "copilot.facts.notSent.v": "Pas de compte, pas de nom, pas de cookie, pas d'historique de visite. Votre adresse IP sert seulement à compter vos questions pendant 1 minute (anti-abus), en mémoire, jamais enregistrée.",
   "copilot.facts.size.k": "Limites techniques",
@@ -335,5 +335,10 @@
   "mascot.clippy.exhibit": "On dirait que vous regardez une exposition. Voulez-vous que je la regarde aussi ?",
   "mascot.clippy.reveal": "On dirait que vous vous souvenez de quelque chose ! Voulez-vous l'écrire dans une lettre ?",
   "mascot.clippy.idle": "On dirait que vous ne faites rien. Voulez-vous de l'aide pour ne rien faire ?",
-  "credits.type.illustration": "Illustration"
+  "credits.type.illustration": "Illustration",
+  "copilot.panelAsk": "🤖 Pourquoi ça compte ?",
+  "copilot.panelQuestion": "Pourquoi « {title} » compte-t-il, et à quoi cela a-t-il mené ?",
+  "copilot.panelCached": "Déjà demandé : 0 nouvel appel IA",
+  "copilot.panelGoTo": "Aller voir :",
+  "copilot.panelHow": "Comment marche le copilote ?"
 }

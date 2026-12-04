@@ -158,7 +158,7 @@
   "copilot.facts.calls.k": "AI calls per question",
   "copilot.facts.calls.v": "1 at most. 0 when the copilot refuses (year outside its memory, manipulation attempt) or in simple mode.",
   "copilot.facts.data.k": "Data sent to the model",
-  "copilot.facts.data.v": "Your question (300 characters max), the language, the open exhibit, and at most 8 museum memories (title, year, summary, \"imagined\" flag) with the links between them.",
+  "copilot.facts.data.v": "Your question (300 characters max), the language, the open exhibit, and at most 8 museum memories (title, year, summary, \"imagined\" flag) with the links between them. Only the past and the future memories you have already found: never a spoiler.",
   "copilot.facts.notSent.k": "What is not sent",
   "copilot.facts.notSent.v": "No account, no name, no cookie, no visit history. Your IP address is only used to count your questions for 1 minute (anti-abuse), in memory, never stored.",
   "copilot.facts.size.k": "Technical limits",
@@ -335,5 +335,10 @@
   "mascot.clippy.exhibit": "It looks like you're looking at an exhibit. Would you like me to look at it too?",
   "mascot.clippy.reveal": "It looks like you remembered something! Would you like to write it in a letter?",
   "mascot.clippy.idle": "It looks like you're doing nothing. Would you like help doing nothing?",
-  "credits.type.illustration": "Illustration"
+  "credits.type.illustration": "Illustration",
+  "copilot.panelAsk": "🤖 Why does it matter?",
+  "copilot.panelQuestion": "Why does \"{title}\" matter, and what did it lead to?",
+  "copilot.panelCached": "Already asked: 0 new AI call",
+  "copilot.panelGoTo": "Go and see:",
+  "copilot.panelHow": "How does the copilot work?"
 }

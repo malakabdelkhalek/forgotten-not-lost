@@ -32,7 +32,7 @@ export default function App() {
     if (/^\/futur/.test(window.location.pathname)) window.history.replaceState(null, '', '/')
   }
   useEffect(() => {
-    const open = (e) => { if (e.detail === 'future') setFutureOpen(true) }
+    const open = (e) => { if (e.detail === 'future') setFutureOpen(true); if (e.detail === 'copilot') setCopilotOpen(true) }
     window.addEventListener('museum:open-page', open)
     return () => window.removeEventListener('museum:open-page', open)
   }, [])
