@@ -9,6 +9,8 @@
 //   • inside the band: highest on the predicted year, lower towards the edges (triangle)
 //   • the rest is spread evenly over the other future years 2027–2046 (surprises happen)
 // Payout = fair odds × 0.9 (the house always forgets 10 %). No real money, ever: chips only.
+// Outcome: when the memory resurfaces, its year is DRAWN from this same distribution (drawYear), so the
+// favourite usually wins but not always: a real bet, and the odds are exactly the chances of winning.
 import allEvents from '../../data/events.json'
 
 export const FUTURE_START = 2027
@@ -79,31 +81,47 @@ export function oddsFor(eventId, events = allEvents) {
     buckets,
     explain: {
       fr: `Notre pipeline place ce souvenir vers ${e.year}, probablement entre ${range[0]} et ${range[1]} (confiance ${pct(e.confidence)} %). `
-        + `${pct(share)} % des chances sont dans cet intervalle, le reste est réparti sur les autres années. Gains = cote juste × 0,9.`,
+        + `${pct(share)} % des chances sont dans cet intervalle, le reste est réparti sur les autres années. Au dévoilement, l'année est tirée selon ces chances. Gains = cote juste × 0,9.`,
       en: `Our pipeline places this memory around ${e.year}, probably between ${range[0]} and ${range[1]} (confidence ${pct(e.confidence)}%). `
-        + `${pct(share)}% of the chances are in that range, the rest is spread over the other years. Payout = fair odds × 0.9.`,
+        + `${pct(share)}% of the chances are in that range, the rest is spread over the other years. On reveal, the year is drawn with these chances. Payout = fair odds × 0.9.`,
     },
   }
 }
 
-/** The bucket that wins once the memory is revealed (its year as placed by the pipeline). */
-export function winningBucket(eventId, events = allEvents) {
+/** The bucket a year falls in (default: the year placed by the pipeline). */
+export function winningBucket(eventId, events = allEvents, year = null) {
   const e = events.find((x) => x.id === eventId)
   if (!e) return null
-  const b = BUCKETS.find(([a, z]) => e.year >= a && e.year <= z)
+  const y = year ?? e.year
+  const b = BUCKETS.find(([a, z]) => y >= a && y <= z)
   return b ? bucketId(b) : null
+}
+
+/** The year a future memory resurfaces at, drawn from its odds. rng() in [0, 1) (injectable for tests). */
+export function drawYear(event, rng = Math.random) {
+  const years = yearDistribution(event)
+  let r = rng()
+  for (const y of years) {
+    r -= y.p
+    if (r < 0) return y.year
+  }
+  return years[years.length - 1].year // rounding guard
 }
 
 /**
  * Settle a bet. stake = whole chips (already spent with spendChips by the UI).
- * Returns { won, winningBucket, multiplier, payout } — payout = chips to give back with addChips (0 if lost).
+ * The memory's year is drawn from its odds (drawYear), so the favourite can lose.
+ * Returns { won, resolvedYear, winningBucket, multiplier, payout } — payout = chips to give back with
+ * addChips (0 if lost). Show resolvedYear to the player ("this memory resurfaced in …").
  */
-export function settleBet(eventId, chosenBucketId, stake, events = allEvents) {
+export function settleBet(eventId, chosenBucketId, stake, events = allEvents, rng = Math.random) {
   const odds = oddsFor(eventId, events)
   if (!odds) return null
+  const event = events.find((x) => x.id === eventId)
+  const resolvedYear = drawYear(event, rng)
   const chosen = odds.buckets.find((b) => b.id === chosenBucketId)
-  const win = winningBucket(eventId, events)
+  const win = winningBucket(eventId, events, resolvedYear)
   const s = Math.max(0, Math.floor(Number(stake) || 0))
   const won = Boolean(chosen) && chosen.id === win
-  return { won, winningBucket: win, multiplier: chosen?.multiplier ?? null, payout: won ? Math.floor(s * chosen.multiplier) : 0 }
+  return { won, resolvedYear, winningBucket: win, multiplier: chosen?.multiplier ?? null, payout: won ? Math.floor(s * chosen.multiplier) : 0 }
 }
