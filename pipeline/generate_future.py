@@ -15,7 +15,7 @@ Usage (from the repo root):
   python pipeline/generate_future.py generate --mode offline --answers pipeline/out/answers.json
   python pipeline/generate_future.py apply                         # adds approved candidates to src/data + validates
 
-Options: --target 22 (number of future events) · --seed 7 · --max-rounds 6
+Options: --target 22 (number of future events) · --per-round 6 (smaller = longer chains) · --max-rounds 8 · --seed 7
 """
 import argparse
 import json
@@ -37,6 +37,7 @@ KINDS = ["discovery", "invention", "human", "crisis"]
 DOMAINS = ["health", "energy", "climate", "computing", "space", "society", "biology", "transport", "culture"]
 EDGE_TYPES = ["led_to", "solved_by", "caused"]
 MODEL = "claude-haiku-5-5"
+MAX_TOKENS = 1500  # room for the JSON even if the model writes a little before it
 DEFAULT_GAP = 4.0  # years, used when a domain has no linked examples yet
 
 for stream in (sys.stdout, sys.stderr):  # Windows terminals: print ✓ ✗ correctly
@@ -177,7 +178,9 @@ Real history stops in 2026. You imagine ONE plausible, hopeful-but-honest NEXT a
 follows directly from the given branch of real events. Rules:
 - Ground it only in the given events. Small, concrete, believable step — not magic, no dystopia.
 - Never name real companies, brands or living people as the future actors. Use generic actors
-  ("an open-source collective", "a team of nurses in Dakar", "a public research lab").
+  ("an open-source collective", "a rural nursing team", "a public research lab", "a farmers' cooperative").
+- Vary places and themes across the museum: do NOT reuse a city, region or topic already used (list below).
+- Keep the parent's domain unless the next step clearly belongs to another one.
 - It may be a 'crisis' that a later event solves, but keep the overall tone hopeful.
 - Do not give a year; the dating is done by our statistical model.
 - French first (natural French, not a literal translation), then English. Summaries: 2–3 short sentences.
@@ -194,7 +197,7 @@ def describe(e):
     return f'- {e["year"]} [{tag}] [{e["kind"]}/{e["domain"]}] {e["title_en"]}: {e["summary_en"]}'
 
 
-def build_prompt(job, by_id, parents):
+def build_prompt(job, by_id, parents, avoid=()):
     lines = []
     if job["type"] == "merge":
         lines.append("Two branches seem related. Imagine ONE achievement that combines them.")
@@ -203,6 +206,9 @@ def build_prompt(job, by_id, parents):
         lines.append(describe(p))
         for a in ancestors(p["id"], parents, by_id, limit=4):
             lines.append("  " + describe(a))
+    if avoid:
+        lines.append("\nAlready imagined elsewhere in the museum (do not repeat their places or themes):")
+        lines.extend(f"- {t}" for t in list(avoid)[-15:])
     lines.append("\nWhat came next? JSON only.")
     return "\n".join(lines)
 
@@ -223,7 +229,7 @@ def parse_answer(text):
 def load_dotenv():
     env = ROOT / ".env"
     if env.exists():
-        for line in env.read_text(encoding="utf-8").splitlines():
+        for line in env.read_text(encoding="utf-8-sig").splitlines():
             if "=" in line and not line.lstrip().startswith("#"):
                 k, v = line.split("=", 1)
                 os.environ.setdefault(k.strip(), v.strip().strip('"').strip("'"))
@@ -246,14 +252,18 @@ class LLM:
         for attempt in range(2):
             self.calls += 1
             msg = self.client.messages.create(
-                model=MODEL, max_tokens=500, temperature=0.8, system=SYSTEM,
+                model=MODEL, max_tokens=MAX_TOKENS, system=SYSTEM,
                 messages=[{"role": "user", "content": prompt}],
             )
-            text = "".join(b.text for b in msg.content if getattr(b, "type", "") == "text")
+            text = "".join(getattr(b, "text", "") or "" for b in msg.content if getattr(b, "type", "") == "text")
             try:
                 return parse_answer(text)
             except (ValueError, json.JSONDecodeError) as err:
-                print(f"  ⚠ unusable answer ({err}), retrying…" if attempt == 0 else f"  ✗ skipped ({err})")
+                kinds = ",".join(getattr(b, "type", "?") for b in msg.content)
+                print(f"  ⚠ unusable answer ({err}) · stop_reason={getattr(msg, 'stop_reason', '?')} · blocks=[{kinds}] "
+                      f"· text starts: {text[:120]!r}")
+                if attempt == 1:
+                    print("  ✗ skipped")
         return None
 
 
@@ -299,6 +309,39 @@ class Offline:
 
 
 # --------------------------------------------------------------------------- generation
+def short_note(text, limit=220):
+    """One readable line: whole sentence if it fits, else cut at a word and add an ellipsis."""
+    text = " ".join(str(text).split())
+    if len(text) <= limit and (not text or text[-1] in ".!?…»)\""):
+        return text
+    if len(text) <= limit:  # already cut mid-sentence (older candidates files): end it cleanly
+        return text[: text.rfind(" ")].rstrip(",;:") + "…" if " " in text else text
+    cut = text[:limit]
+    end = cut.rfind(". ")
+    return cut[: end + 1] if end > 80 else cut[: cut.rfind(" ")] + "…"
+
+
+def pick_tips(tips, budget, prefer=()):
+    """Choose which open tips to extend this round, so the future grows in CHAINS up to 2046
+    instead of 20 one-step branches stuck in the early 2030s:
+    1. future tips first (extend what we just imagined → deeper branches),
+    2. then past tips, round-robin across domains (variety), most recent first."""
+    future = sorted([t for t in tips if t["year"] > LAST_PAST], key=lambda t: t["year"])
+    past = [t for t in tips if t["year"] <= LAST_PAST]
+    by_dom = defaultdict(list)
+    for t in sorted(past, key=lambda t: -t["year"]):
+        by_dom[t["domain"]].append(t)
+    mixed = []
+    while any(by_dom.values()):
+        for d in sorted(by_dom, key=lambda d: -len(by_dom[d])):
+            if by_dom[d]:
+                mixed.append(by_dom[d].pop(0))
+    if prefer:  # e.g. --prefer-domains climate,energy: start with past tips of those domains
+        mixed.sort(key=lambda t: t["domain"] not in prefer)
+        future.sort(key=lambda t: t["domain"] not in prefer)
+    return (future + mixed)[:budget]
+
+
 def slug(text):
     s = re.sub(r"[^a-z0-9]+", "_", text.lower().replace("[mock]", "")).strip("_")
     return "_".join(s.split("_")[:4]) or "memory"
@@ -321,6 +364,7 @@ def generate(args):
         tips = [e for e in pool if not children[e["id"]] and e["year"] < LAST_YEAR - 1]
         if not tips:
             break
+        tips = pick_tips(tips, args.per_round, args.prefer_domains)
         jobs = []
         for m in merge_candidates(tips):
             jobs.append({"type": "merge", "parents": m["parents"], "similarity": m["similarity"]})
@@ -333,7 +377,7 @@ def generate(args):
         for job in jobs:
             if len(new_events) >= args.target:
                 break
-            ans = engine.ask(build_prompt(job, by_id, parents))
+            ans = engine.ask(build_prompt(job, by_id, parents, avoid=[e["title_en"] for e in pool if e["year"] > LAST_PAST]))
             if ans is None:
                 continue
             gen = 1 + max(gen_of[p["id"]] for p in job["parents"])
@@ -353,7 +397,7 @@ def generate(args):
             gen_of[eid] = gen
             for p in job["parents"]:
                 etype = ans["edge_type"] if (ans["edge_type"] != "solved_by" or p["kind"] == "crisis") else "led_to"
-                new_edges.append({"from": p["id"], "to": eid, "type": etype, "note": ans.get("note", "")[:160]})
+                new_edges.append({"from": p["id"], "to": eid, "type": etype, "note": short_note(ans.get("note", ""))})
             ev["_review"] = {"approved": None, "job": job["type"], "generation": gen,
                              "similarity": job.get("similarity"), "timing_rule": rule,
                              "parents": [p["id"] for p in job["parents"]]}
@@ -389,7 +433,14 @@ def apply(args):
     review = json.loads(path.read_text(encoding="utf-8"))
     events, edges = load_graph()
     have = {e["id"] for e in events}
-    approved = [e for e in review["events"] if (e.get("_review") or {}).get("approved") is True or args.all]
+    rejected = set(args.reject or [])
+    unknown = rejected - {e["id"] for e in review["events"]}
+    if unknown:
+        sys.exit(f"✗ unknown ids in --reject: {', '.join(sorted(unknown))}")
+    if args.reject is not None:   # --reject id1,id2 → approve every other candidate
+        approved = [e for e in review["events"] if e["id"] not in rejected]
+    else:
+        approved = [e for e in review["events"] if (e.get("_review") or {}).get("approved") is True or args.all]
     approved = [e for e in approved if e["id"] not in have]
     ok_ids = have | {e["id"] for e in approved}
     # Keep an edge only if both ends exist (an unapproved parent drops its link).
@@ -404,6 +455,8 @@ def apply(args):
         approved = [e for e in approved if e["id"] not in orphans]
         keep = have | {e["id"] for e in approved}
         new_edges = [ed for ed in new_edges if ed["from"] in keep and ed["to"] in keep]
+    for ed in new_edges:
+        ed["note"] = short_note(ed.get("note", ""))
     clean = [{k: v for k, v in e.items() if not k.startswith("_")} for e in approved]
     if not clean:
         sys.exit("✗ nothing approved")
@@ -429,11 +482,16 @@ def main():
     g = sub.add_parser("generate")
     g.add_argument("--mode", choices=["mock", "llm", "offline"], default="mock")
     g.add_argument("--target", type=int, default=22)
-    g.add_argument("--max-rounds", type=int, default=6)
+    g.add_argument("--max-rounds", type=int, default=8)
+    g.add_argument("--per-round", type=int, default=6, help="tips extended per round (smaller = deeper chains)")
     g.add_argument("--seed", type=int, default=7)
     g.add_argument("--answers", default=None, help="offline mode: JSON list of answers")
+    g.add_argument("--prefer-domains", default="", type=lambda s: [d for d in s.split(",") if d],
+                   help="comma list, e.g. climate,energy,transport,culture: extend those branches first")
     a = sub.add_parser("apply")
     a.add_argument("--all", action="store_true", help="approve every candidate (testing only)")
+    a.add_argument("--reject", default=None, type=lambda s: [x for x in s.split(",") if x],
+                   help="comma list of candidate ids to reject; every other candidate is approved")
     args = ap.parse_args()
     return generate(args) if args.cmd == "generate" else apply(args)
 

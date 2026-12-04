@@ -1034,5 +1034,445 @@
       2034
     ],
     "confidence": 0.55
+  },
+  {
+    "id": "e2036_school_textbooks_are_written",
+    "year": 2036,
+    "era": "future",
+    "kind": "human",
+    "domain": "culture",
+    "title_fr": "Les manuels scolaires s'écrivent dans toutes les langues",
+    "title_en": "School textbooks are written in every language",
+    "summary_fr": "Des enseignants et des élèves de plusieurs pays utilisent l'assistant hors ligne pour traduire et adapter leurs manuels dans des dizaines de langues locales. Les versions produites sont publiées librement, relues par des professeurs et partagées entre écoles. Des enfants apprennent ainsi dans la langue de leur famille, sans attendre qu'un éditeur s'y intéresse.",
+    "summary_en": "Teachers and students in several countries use the offline assistant to translate and adapt their textbooks into dozens of local languages. The versions are reviewed by teachers, published freely and shared between schools. Children can learn in their family's language without waiting for a publisher to take an interest.",
+    "sources": [],
+    "image": null,
+    "model": null,
+    "fictional": true,
+    "year_range": [
+      2034,
+      2038
+    ],
+    "confidence": 0.47
+  },
+  {
+    "id": "e2036_astronauts_return_to_the",
+    "year": 2036,
+    "era": "future",
+    "kind": "human",
+    "domain": "space",
+    "title_fr": "Retour des astronautes sur le sol lunaire, au pôle Sud",
+    "title_en": "Astronauts return to the lunar surface at the south pole",
+    "summary_fr": "Un équipage international de quatre personnes se pose près du pôle Sud de la Lune, une région restée inexplorée par l'humanité. Pendant quelques jours, il y installe des instruments scientifiques et rapporte des échantillons de roche et de glace. Ces données aident à mieux comprendre l'eau gelée présente dans les cratères sombres.",
+    "summary_en": "An international crew of four lands near the Moon's south pole, a region humans have never explored. Over several days they set up scientific instruments and bring back rock and ice samples. The data helps scientists understand the frozen water hidden in the permanently shadowed craters.",
+    "sources": [],
+    "image": null,
+    "model": null,
+    "fictional": true,
+    "year_range": [
+      2031,
+      2041
+    ],
+    "confidence": 0.45
+  },
+  {
+    "id": "e2030_a_sickle_cell_gene",
+    "year": 2030,
+    "era": "future",
+    "kind": "human",
+    "domain": "health",
+    "title_fr": "Une thérapie génique contre la drépanocytose devient accessible dans un hôpital public africain",
+    "title_en": "A sickle-cell gene therapy becomes affordable in a public African hospital",
+    "summary_fr": "Une équipe de médecins et d'infirmiers à Dakar adapte le protocole de correction génique des cellules souches à des moyens locaux, avec des prélèvements et une fabrication réalisés sur place. Le coût du traitement baisse assez pour que des centres publics d'Afrique de l'Ouest puissent le proposer à leurs patients. Des milliers d'enfants atteints de drépanocytose y ont désormais accès.",
+    "summary_en": "A team of doctors and nurses in Dakar adapts the stem-cell gene-correction protocol to local resources, with collection and manufacturing done on site. The cost falls enough for public hospitals in West Africa to offer the treatment to their patients. Thousands of children with sickle-cell disease can now access it.",
+    "sources": [],
+    "image": null,
+    "model": null,
+    "fictional": true,
+    "year_range": [
+      2027,
+      2034
+    ],
+    "confidence": 0.47
+  },
+  {
+    "id": "e2033_an_open_conjecture_proved",
+    "year": 2033,
+    "era": "future",
+    "kind": "discovery",
+    "domain": "computing",
+    "title_fr": "Une conjecture ouverte démontrée avec l'aide d'une IA, vérifiée par machine",
+    "title_en": "An open conjecture proved with AI help, verified by machine",
+    "summary_fr": "Une équipe de recherche publique utilise un système d'IA pour explorer des pistes de démonstration sur un problème de mathématiques resté ouvert pendant des décennies. La preuve trouvée est ensuite traduite dans un assistant de preuve informatique, qui vérifie chaque étape. Les mathématiciens peuvent ainsi se fier au résultat sans relire des centaines de pages.",
+    "summary_en": "A public research team uses an AI system to explore proof strategies for a math problem that had stayed open for decades. The proof is then translated into a computer proof assistant, which checks every step. Mathematicians can trust the result without rereading hundreds of pages.",
+    "sources": [],
+    "image": null,
+    "model": null,
+    "fictional": true,
+    "year_range": [
+      2029,
+      2037
+    ],
+    "confidence": 0.51
+  },
+  {
+    "id": "e2032_a_snakebite_antivenom_designed",
+    "year": 2032,
+    "era": "future",
+    "kind": "invention",
+    "domain": "health",
+    "title_fr": "Un antivenin conçu par ordinateur contre les morsures de serpent",
+    "title_en": "A snakebite antivenom designed by computer",
+    "summary_fr": "Une équipe de recherche publique, associant des chercheurs de plusieurs pays, utilise la conception de protéines assistée par IA pour créer des anticorps capables de neutraliser les venins de serpent les plus meurtriers. Produit par fermentation dans des levures, ce traitement pourrait coûter une fraction du prix des antivenins actuels, dans des régions où les morsures tuent chaque année des dizaines de milliers de personnes. Les premiers essais cliniques sont lancés.",
+    "summary_en": "A public research team across several countries uses AI-assisted protein design to create antibodies that neutralize the most lethal snake venoms. Produced by yeast fermentation, the treatment could cost a fraction of current antivenoms in regions where snakebites kill tens of thousands each year. The first clinical trials begin.",
+    "sources": [],
+    "image": null,
+    "model": null,
+    "fictional": true,
+    "year_range": [
+      2028,
+      2036
+    ],
+    "confidence": 0.47
+  },
+  {
+    "id": "e2027_a_public_toolkit_for",
+    "year": 2027,
+    "era": "future",
+    "kind": "invention",
+    "domain": "society",
+    "title_fr": "Une boîte à outils publique pour auditer les IA",
+    "title_en": "A public toolkit for auditing AI systems",
+    "summary_fr": "Une communauté de développeurs libres et des laboratoires publics créent une boîte à outils ouverte pour tester les grands modèles d'IA selon les niveaux de risque définis par la loi européenne. Régulateurs, hôpitaux et écoles peuvent désormais vérifier eux-mêmes les biais et les erreurs d'un système avant de l'utiliser. Le contrôle ne dépend plus seulement des entreprises qui conçoivent ces outils.",
+    "summary_en": "An open-source collective and public research labs build an open toolkit for testing large AI models against the risk levels set by European law. Regulators, hospitals and schools can now check a system's biases and errors themselves before using it. Oversight no longer depends only on the companies that build these tools.",
+    "sources": [],
+    "image": null,
+    "model": null,
+    "fictional": true,
+    "year_range": [
+      2027,
+      2030
+    ],
+    "confidence": 0.55
+  },
+  {
+    "id": "e2034_a_public_registry_of",
+    "year": 2034,
+    "era": "future",
+    "kind": "human",
+    "domain": "health",
+    "title_fr": "Un registre public des audits d'IA en santé",
+    "title_en": "A public registry of health AI audits",
+    "summary_fr": "Des équipes soignantes d'Afrique de l'Ouest et d'Europe publient leurs résultats d'audit d'outils d'aide au diagnostic dans une base ouverte. Les hôpitaux peuvent comparer les performances de ces logiciels avant de les adopter, y compris pour les patients qui ne parlent pas anglais. Les erreurs repérées sont signalées aux éditeurs et, si elles persistent, ces outils sont retirés des parcours de soins.",
+    "summary_en": "Care teams in West Africa and Europe publish their audit results for diagnostic support tools in a shared open database. Hospitals can compare how these systems perform before adopting them, including for patients who do not speak English. Errors that are found are reported to the developers, and tools that keep failing are removed from care pathways.",
+    "sources": [],
+    "image": null,
+    "model": null,
+    "fictional": true,
+    "year_range": [
+      2030,
+      2038
+    ],
+    "confidence": 0.4
+  },
+  {
+    "id": "e2038_a_west_african_hospital",
+    "year": 2038,
+    "era": "future",
+    "kind": "human",
+    "domain": "health",
+    "title_fr": "Un réseau d'hôpitaux ouest-africains forme ses propres équipes de thérapie génique",
+    "title_en": "A West African hospital network trains its own gene-therapy teams",
+    "summary_fr": "Des équipes de soignants de plusieurs pays d'Afrique de l'Ouest, formées à Dakar, reproduisent le protocole dans leurs propres hôpitaux publics. Un réseau régional partage procédures, contrôles qualité et suivi des patients. Les enfants drépanocytaires n'ont plus besoin de partir à l'étranger pour être soignés.",
+    "summary_en": "Care teams from several West African countries, trained in Dakar, reproduce the protocol in their own public hospitals. A regional network shares procedures, quality controls and patient follow-up data. Children with sickle-cell disease no longer need to travel abroad for treatment.",
+    "sources": [],
+    "image": null,
+    "model": null,
+    "fictional": true,
+    "year_range": [
+      2034,
+      2042
+    ],
+    "confidence": 0.4
+  },
+  {
+    "id": "e2040_medical_ventilators_with_mathematically",
+    "year": 2040,
+    "era": "future",
+    "kind": "invention",
+    "domain": "health",
+    "title_fr": "Des respirateurs médicaux au logiciel vérifié mathématiquement",
+    "title_en": "Medical ventilators with mathematically verified software",
+    "summary_fr": "Un collectif open source reprend la méthode de preuve formelle pour écrire le logiciel de respirateurs artificiels peu coûteux, dont chaque comportement critique est vérifié par machine. Des hôpitaux de Dakar et d'autres villes d'Afrique de l'Ouest adoptent ces appareils, sans craindre les bugs qui coûtaient parfois des vies lors des pannes. La méthode devient un standard pour le matériel médical à bas coût.",
+    "summary_en": "An open-source collective applies the same formal-proof method to the control software of low-cost ventilators, with every critical behaviour checked by machine. Hospitals in Dakar and other West African cities adopt the devices, reducing the software failures that had sometimes cost lives during shortages. The approach becomes a reference standard for affordable medical equipment.",
+    "sources": [],
+    "image": null,
+    "model": null,
+    "fictional": true,
+    "year_range": [
+      2036,
+      2044
+    ],
+    "confidence": 0.4
+  },
+  {
+    "id": "e2039_first_national_exam_taken",
+    "year": 2039,
+    "era": "future",
+    "kind": "human",
+    "domain": "society",
+    "title_fr": "Un premier examen national passé dans la langue maternelle",
+    "title_en": "First national exam taken in the student's mother tongue",
+    "summary_fr": "Après plusieurs années de manuels traduits et relus par des enseignants, un ministère de l'Éducation d'un pays africain accepte pour la première fois que les élèves passent leur examen de fin de collège dans leur langue familiale. Les sujets sont préparés et validés par un collectif pédagogique multilingue. Des milliers d'enfants qui auraient jusque-là échoué à cause de la langue peuvent enfin montrer ce qu'ils savent.",
+    "summary_en": "After several years of textbooks translated and reviewed by teachers, an education ministry in an African country allows students to sit their end-of-middle-school exam in their family language for the first time. The papers are prepared and validated by a multilingual teaching collective. Thousands of children who might previously have failed because of language can finally show what they know.",
+    "sources": [],
+    "image": null,
+    "model": null,
+    "fictional": true,
+    "year_range": [
+      2036,
+      2042
+    ],
+    "confidence": 0.46
+  },
+  {
+    "id": "e2046_first_prototype_for_extracting",
+    "year": 2046,
+    "era": "future",
+    "kind": "invention",
+    "domain": "space",
+    "title_fr": "Premier prototype d'extraction de glace lunaire",
+    "title_en": "First prototype for extracting lunar ice",
+    "summary_fr": "Une équipe internationale de chercheurs met au point un petit système alimenté par le soleil, capable de chauffer le régolithe des cratères d'ombre pour en récupérer l'eau. Installé près du site de l'alunissage du pôle Sud, il produit quelques litres par jour, de quoi alimenter des expériences sur place. Le prototype montre que l'eau lunaire peut devenir une ressource locale plutôt qu'un objet de livraisons depuis la Terre.",
+    "summary_en": "An international team of researchers builds a small solar-powered system that heats the regolith of shadowed craters to recover their water. Installed near the south pole landing site, it yields a few litres a day, enough to supply on-site experiments. The prototype shows that lunar water can become a local resource rather than something shipped from Earth.",
+    "sources": [],
+    "image": null,
+    "model": null,
+    "fictional": true,
+    "year_range": [
+      2041,
+      2046
+    ],
+    "confidence": 0.38
+  },
+  {
+    "id": "e2042_first_university_teacher_training",
+    "year": 2042,
+    "era": "future",
+    "kind": "human",
+    "domain": "society",
+    "title_fr": "Premier cursus universitaire de formation des enseignants en langues nationales",
+    "title_en": "First university teacher-training programme taught in national languages",
+    "summary_fr": "Forte de ces premiers examens, une université publique d'un pays africain ouvre une licence de formation des enseignants dispensée en plusieurs langues nationales. Les premiers diplômés retournent enseigner dans les écoles de leur région, où les enfants apprennent pour la première fois avec des maîtres qui parlent leur langue. Le collectif multilingue fournit les supports pédagogiques, que les enseignants révisent chaque année.",
+    "summary_en": "Building on these first exams, a public university in an African country opens a teacher-training degree taught in several national languages. Its first graduates return to schools in their region, where children learn for the first time from teachers who speak their language. The multilingual collective supplies the teaching materials, which teachers review every year.",
+    "sources": [],
+    "image": null,
+    "model": null,
+    "fictional": true,
+    "year_range": [
+      2039,
+      2045
+    ],
+    "confidence": 0.39
+  },
+  {
+    "id": "e2032_first_atmospheric_spectrum_of",
+    "year": 2032,
+    "era": "future",
+    "kind": "discovery",
+    "domain": "space",
+    "title_fr": "Premier spectre atmosphérique d'une exoplanète rocheuse tempérée",
+    "title_en": "First atmospheric spectrum of a temperate rocky exoplanet",
+    "summary_fr": "Un laboratoire public d'astronomie analyse, grâce à un télescope spatial de nouvelle génération, la lumière filtrée par l'atmosphère d'une petite planète rocheuse située dans la zone habitable de son étoile. Les données révèlent de la vapeur d'eau et du dioxyde de carbone, mais aucune trace certaine de vie : la question reste ouverte, mais la méthode est validée. Les chercheurs publient l'ensemble de leurs données pour que d'autres équipes puissent les vérifier.",
+    "summary_en": "A public astronomy lab uses a next-generation space telescope to analyse the starlight filtered through the atmosphere of a small rocky planet in its star's habitable zone. The data show water vapour and carbon dioxide, but no certain sign of life: the question stays open, yet the method is validated. The researchers publish all their data so other teams can verify it.",
+    "sources": [],
+    "image": null,
+    "model": null,
+    "fictional": true,
+    "year_range": [
+      2027,
+      2037
+    ],
+    "confidence": 0.45
+  },
+  {
+    "id": "e2042_repeated_observations_confirm_water",
+    "year": 2042,
+    "era": "future",
+    "kind": "discovery",
+    "domain": "space",
+    "title_fr": "Des observations répétées confirment la vapeur d'eau d'une exoplanète rocheuse",
+    "title_en": "Repeated observations confirm water vapour on a rocky exoplanet",
+    "summary_fr": "Plusieurs laboratoires de différents pays observent la même planète pendant des années, à chaque transit devant son étoile. Leurs mesures indépendantes confirment la présence de vapeur d'eau et montrent des variations entre le jour et la nuit. La signature de vie reste introuvable, mais la méthode est désormais reproductible par d'autres équipes.",
+    "summary_en": "Several laboratories from different countries observe the same planet over years, during each transit in front of its star. Their independent measurements confirm water vapour and reveal day-night variations. No sign of life has been found, but the method is now reproducible by other teams.",
+    "sources": [],
+    "image": null,
+    "model": null,
+    "fictional": true,
+    "year_range": [
+      2037,
+      2046
+    ],
+    "confidence": 0.38
+  },
+  {
+    "id": "e2045_a_teacher_network_that",
+    "year": 2045,
+    "era": "future",
+    "kind": "human",
+    "domain": "society",
+    "title_fr": "Un réseau d'enseignants qui partagent leurs leçons d'un pays à l'autre",
+    "title_en": "A teacher network that shares lessons across borders",
+    "summary_fr": "Les premiers diplômés de la formation en langues nationales créent un réseau qui échange leçons, exercices et corrigés entre écoles de plusieurs pays, à partir de téléphones anciens et sans connexion permanente. Chaque année, des milliers de leçons circulent ainsi, relues et améliorées par les enseignants eux-mêmes. Les élèves profitent des meilleures idées de leurs collègues, quelle que soit la région où ils vivent.",
+    "summary_en": "The first graduates of the national-language teacher training create a network that exchanges lessons, exercises and answer keys between schools in several countries, running on old phones without a permanent connection. Each year, thousands of lessons circulate this way, reviewed and improved by the teachers themselves. Students benefit from the best ideas of their colleagues, wherever they live.",
+    "sources": [],
+    "image": null,
+    "model": null,
+    "fictional": true,
+    "year_range": [
+      2042,
+      2046
+    ],
+    "confidence": 0.33
+  },
+  {
+    "id": "e2030_solar_cold_rooms_without",
+    "year": 2030,
+    "era": "future",
+    "kind": "invention",
+    "domain": "health",
+    "title_fr": "Des chambres froides solaires sans gaz fluorés pour les dispensaires",
+    "title_en": "Solar cold rooms without fluorinated gases for rural clinics",
+    "summary_fr": "Un collectif de techniciens bénévoles publie en accès libre des plans de chambres froides solaires qui utilisent du propane ou du CO2 comme fluide frigorigène, sans gaz fluorés. Installées dans des dispensaires d'Afrique de l'Ouest et d'Asie du Sud, elles conservent vaccins et médicaments à bonne température même sans réseau électrique fiable.",
+    "summary_en": "A volunteer collective of technicians publishes open-access designs for solar cold rooms that use propane or CO2 as refrigerant instead of fluorinated gases. Installed in clinics in West Africa and South Asia, they keep vaccines and medicines at safe temperatures even without a reliable power grid.",
+    "sources": [],
+    "image": null,
+    "model": null,
+    "fictional": true,
+    "year_range": [
+      2027,
+      2034
+    ],
+    "confidence": 0.47
+  },
+  {
+    "id": "e2033_solar_cold_rooms_spread",
+    "year": 2033,
+    "era": "future",
+    "kind": "invention",
+    "domain": "climate",
+    "title_fr": "Les chambres froides solaires gagnent les coopératives agricoles des Andes",
+    "title_en": "Solar cold rooms spread to Andean farmers' cooperatives",
+    "summary_fr": "Une coopérative agricole de hauts plateaux andins adapte les plans ouverts de chambres froides solaires au propane et au CO2 pour conserver pommes de terre, quinoa et légumes après la récolte. Les pertes de produits chutent nettement, et les familles vendent à meilleur prix sans dépendre d'un réseau électrique stable. Le projet montre que la technique sans gaz fluorés peut aussi protéger les revenus des petits producteurs.",
+    "summary_en": "A farmers' cooperative in the high Andes adapts the open solar cold-room designs, using propane or CO2 refrigerant, to store potatoes, quinoa and vegetables after harvest. Post-harvest losses drop sharply, and families can sell at better prices without relying on a stable power grid. The project shows that fluorinated-gas-free cooling can also protect the incomes of small producers.",
+    "sources": [],
+    "image": null,
+    "model": null,
+    "fictional": true,
+    "year_range": [
+      2030,
+      2036
+    ],
+    "confidence": 0.49
+  },
+  {
+    "id": "e2040_an_open_antibody_platform",
+    "year": 2040,
+    "era": "future",
+    "kind": "invention",
+    "domain": "health",
+    "title_fr": "Une plateforme ouverte d'anticorps contre les piqûres de scorpion",
+    "title_en": "An open antibody platform for scorpion stings",
+    "summary_fr": "Une équipe de recherche publique d'Asie du Sud-Est reprend la méthode de conception d'anticorps assistée par IA et la plateforme de production par levure, mises en commun en open source. Elle l'adapte aux venins de scorpion, qui tuent chaque année des enfants dans plusieurs régions rurales. Les premiers lots de traitement sont testés dans des dispensaires de province.",
+    "summary_en": "A public research team in Southeast Asia takes the open AI-assisted antibody design method and yeast production platform and adapts them to scorpion venoms, which kill children every year in several rural regions. The first treatment batches are tested in provincial clinics. The approach is shared openly so that other labs can reuse it.",
+    "sources": [],
+    "image": null,
+    "model": null,
+    "fictional": true,
+    "year_range": [
+      2036,
+      2044
+    ],
+    "confidence": 0.47
+  },
+  {
+    "id": "e2042_rural_maternity_wards_give",
+    "year": 2042,
+    "era": "future",
+    "kind": "human",
+    "domain": "health",
+    "title_fr": "Des maternités rurales donnent aux patientes le droit de contester un diagnostic assisté par IA",
+    "title_en": "Rural maternity wards give patients the right to contest an AI-assisted diagnosis",
+    "summary_fr": "Un réseau de maternités rurales d'Asie du Sud met en place une fiche lisible pour chaque patiente, indiquant quel outil d'IA a participé à son suivi et comment le contester. Les sages-femmes forment les familles à utiliser ce droit, et chaque contestation alimente le registre public des audits. Les outils qui se trompent souvent sur certains groupes de patientes sont ainsi signalés plus vite.",
+    "summary_en": "A network of rural maternity wards in South Asia gives each patient a plain-language card stating which AI tool was involved in her care and how to challenge it. Midwives train families to use this right, and each challenge feeds the public audit registry. Tools that repeatedly err for certain groups of patients are flagged far sooner.",
+    "sources": [],
+    "image": null,
+    "model": null,
+    "fictional": true,
+    "year_range": [
+      2038,
+      2046
+    ],
+    "confidence": 0.47
+  },
+  {
+    "id": "e2046_a_gene_therapy_protocol",
+    "year": 2046,
+    "era": "future",
+    "kind": "human",
+    "domain": "health",
+    "title_fr": "Un protocole de thérapie génique diffusé vers le delta du Mékong",
+    "title_en": "A gene-therapy protocol spreads to the Mekong Delta",
+    "summary_fr": "Une équipe de médecins et d'infirmiers d'un hôpital public du delta du Mékong adapte le protocole de correction génétique des cellules souches à la thalassémie bêta, une maladie fréquente dans la région. Le protocole, ses contrôles qualité et son suivi des patients sont partagés par le réseau régional de santé publique. Des enfants qui devaient auparavant se rendre à l'étranger peuvent désormais être soignés sur place.",
+    "summary_en": "A team of doctors and nurses at a public hospital in the Mekong Delta adapts the stem-cell gene-correction protocol to beta-thalassaemia, a disease common in the region. The protocol, its quality controls and patient follow-up are shared through a regional public health network. Children who once had to travel abroad can now be treated locally.",
+    "sources": [],
+    "image": null,
+    "model": null,
+    "fictional": true,
+    "year_range": [
+      2042,
+      2046
+    ],
+    "confidence": 0.47
+  },
+  {
+    "id": "e2046_amateur_astronomers_track_planetary",
+    "year": 2046,
+    "era": "future",
+    "kind": "human",
+    "domain": "space",
+    "title_fr": "Des astronomes amateurs suivent les transits depuis le désert de Gobi",
+    "title_en": "Amateur astronomers track planetary transits from the Gobi desert",
+    "summary_fr": "Un réseau d'observateurs amateurs installés dans une zone au ciel très sombre, équipés de petits télescopes, relève à son tour le passage des planètes devant leur étoile. Leurs mesures de dates, peu coûteuses, complètent celles des grands laboratoires et permettent de suivre sur le long terme les variations de transit. Les données sont publiées en accès libre et vérifiées par des équipes professionnelles.",
+    "summary_en": "A network of amateur observers under very dark skies uses small, low-cost telescopes to time planetary transits in front of their stars. Their long-term timing measurements complement those of professional laboratories and help track changes in transit over years. All data are published openly and checked by professional teams.",
+    "sources": [],
+    "image": null,
+    "model": null,
+    "fictional": true,
+    "year_range": [
+      2041,
+      2046
+    ],
+    "confidence": 0.45
+  },
+  {
+    "id": "e2036_solar_cold_rooms_reach",
+    "year": 2036,
+    "era": "future",
+    "kind": "invention",
+    "domain": "climate",
+    "title_fr": "Chambres froides solaires pour les pêcheurs de Tunisie",
+    "title_en": "Solar cold rooms reach Tunisian fishing ports",
+    "summary_fr": "Une coopérative de pêcheurs de la côte tunisienne adapte les plans libres de chambres froides solaires au propane ou au CO2, pour conserver le poisson entre la pêche et la vente. Les pertes après capture diminuent nettement, et les petites familles de pêcheurs peuvent vendre plus tard, à meilleur prix. Le projet montre que le froid sans gaz fluorés sert aussi les métiers de la mer.",
+    "summary_en": "A fishers' cooperative on the Tunisian coast adapts the open solar cold-room designs, running on propane or CO2, to keep fish fresh between landing and sale. Post-catch losses fall sharply, and small fishing families can sell later at better prices. The project shows that fluorinated-gas-free cooling also serves coastal livelihoods.",
+    "sources": [],
+    "image": null,
+    "model": null,
+    "fictional": true,
+    "year_range": [
+      2033,
+      2039
+    ],
+    "confidence": 0.41
   }
 ]

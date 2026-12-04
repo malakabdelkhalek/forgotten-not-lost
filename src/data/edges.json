@@ -1,40 +1,362 @@
 [
-  {"from": "e2007_iphone", "to": "e2031_offline_assistant", "type": "led_to", "note": "A computer in every pocket: the device the offline assistant runs on."},
-  {"from": "e2012_alexnet", "to": "e2031_offline_assistant", "type": "led_to", "note": "Deep learning is the technique behind today's AI assistants."},
-  {"from": "e2026_nuit20", "to": "e2031_offline_assistant", "type": "led_to", "note": "Fiction: Nuitudiants of 2026 among the builders."},
-  {"from": "e2006_grameen", "to": "e2007_mpesa", "type": "led_to", "note": "M-Pesa began in 2005 as a pilot to let microfinance borrowers (Faulu Kenya) repay small loans by phone: microcredit's bet on the unbanked, moved onto the phone."},
-  {"from": "e2007_iphone", "to": "e2021_ingenuity", "type": "led_to", "note": "Ingenuity's flight computer is a Qualcomm Snapdragon 801, a smartphone chip: the smartphone boom made light, powerful processors cheap enough to fly on Mars."},
-  {"from": "e2006_aws_cloud", "to": "e2022_chatgpt", "type": "led_to", "note": "ChatGPT is served to millions from rented cloud data centres (Microsoft Azure): the on-demand cloud model that AWS opened in 2006."},
-  {"from": "e2008_lehman_crisis", "to": "e2009_bitcoin", "type": "led_to", "note": "Bitcoin's first block embeds The Times headline of 3 Jan 2009, \"Chancellor on brink of second bailout for banks\": a response to the 2008 banking crisis."},
-  {"from": "e2009_bitcoin", "to": "e2017_wannacry", "type": "caused", "note": "WannaCry demanded its ransom in bitcoin (about $300 each): cryptocurrency made hard-to-trace ransom payments possible at scale."},
-  {"from": "e2009_kepler", "to": "e2022_jwst", "type": "led_to", "note": "Kepler showed that planets around other stars are common; reading their atmospheres became a Webb goal, and its first release included exoplanet WASP-96 b's atmosphere."},
-  {"from": "e2015_falcon9_landing", "to": "e2022_dart", "type": "led_to", "note": "DART was launched on a Falcon 9, the rocket family whose first stage learned to land back for reuse in 2015."},
-  {"from": "e2022_artemis1", "to": "e2026_artemis2", "type": "led_to", "note": "Artemis I flew the SLS rocket and Orion capsule around the Moon without crew; Artemis II flies the same system with four astronauts on board."},
-  {"from": "e2010_nissan_leaf", "to": "e2023_electric_cars", "type": "led_to", "note": "The LEAF, sold from December 2010 as a mass-market electric car, opened the market that reached about 14 million electric car sales in 2023."},
-  {"from": "e2011_tunisian_revolution", "to": "e2015_tunisia_quartet", "type": "led_to", "note": "The Nobel committee honours the Quartet for building a pluralistic democracy in Tunisia after the 2011 revolution."},
-  {"from": "e2012_crispr", "to": "e2013_crispr_human_cells", "type": "led_to", "note": "The 2012 programmable Cas9 'scissors' were adapted within months to edit the genome of human cells."},
-  {"from": "e2006_ips_cells", "to": "e2013_crispr_human_cells", "type": "led_to", "note": "Among the first human cells edited with CRISPR were iPS cells (Mali et al., 2013): Yamanaka's reprogrammed cells became a test bed for gene editing."},
-  {"from": "e2013_crispr_human_cells", "to": "e2023_casgevy", "type": "led_to", "note": "Casgevy edits the patient's own blood stem cells with CRISPR-Cas9 in the lab: the human-cell editing first shown in 2013."},
-  {"from": "e2012_crispr", "to": "e2023_casgevy", "type": "led_to", "note": "UK regulator MHRA: Casgevy is the first licensed medicine that uses CRISPR, whose inventors won the 2020 Nobel Prize."},
-  {"from": "e2012_alexnet", "to": "e2016_alphago", "type": "led_to", "note": "AlphaGo's policy and value networks are deep convolutional networks; its Nature paper cites AlexNet."},
-  {"from": "e2012_alexnet", "to": "e2024_nobel_physics", "type": "led_to", "note": "Geoffrey Hinton, 2024 physics laureate, co-authored AlexNet, the 2012 result that proved his neural-network ideas at scale."},
-  {"from": "e2016_alphago", "to": "e2020_alphafold", "type": "led_to", "note": "DeepMind started its protein-folding project in 2016, right after the AlphaGo match, with the same leadership."},
-  {"from": "e2016_alphago", "to": "e2025_imo_gold", "type": "led_to", "note": "DeepMind's maths line grew from AlphaGo: AlphaProof (built on AlphaZero, AlphaGo's successor) reached IMO silver in 2024 before Gemini Deep Think reached gold in 2025."},
-  {"from": "e2017_transformer", "to": "e2020_alphafold", "type": "led_to", "note": "AlphaFold 2's core 'Evoformer' blocks are built largely on attention, the mechanism the Transformer introduced."},
-  {"from": "e2017_transformer", "to": "e2022_chatgpt", "type": "led_to", "note": "GPT stands for Generative Pre-trained Transformer: ChatGPT is built on the 2017 architecture."},
-  {"from": "e2017_transformer", "to": "e2025_imo_gold", "type": "led_to", "note": "Gemini models 'build on top of Transformer decoders' (Gemini technical report, citing Vaswani et al. 2017)."},
-  {"from": "e2020_alphafold", "to": "e2024_nobel_chemistry", "type": "led_to", "note": "Hassabis and Jumper share the 2024 chemistry Nobel for AlphaFold 2, presented in 2020."},
-  {"from": "e2022_chatgpt", "to": "e2024_eu_ai_act", "type": "led_to", "note": "After ChatGPT, the European Parliament added rules for general-purpose AI models (June 2023 position), which are in the final AI Act."},
-  {"from": "e2018_gdpr", "to": "e2024_eu_ai_act", "type": "led_to", "note": "The AI Act follows the GDPR model of EU-wide rules with fines, and is designed to apply alongside it."},
-  {"from": "e2014_ebola", "to": "e2019_ervebo", "type": "solved_by", "note": "Ervebo was tested during the 2014–2016 West African outbreak (notably in Guinea) and recommended in 2019 (EMA)."},
-  {"from": "e2020_covid19", "to": "e2020_mrna_vaccine", "type": "solved_by", "note": "The first mRNA vaccine was authorised less than a year after the pandemic was declared."},
-  {"from": "e2021_malaria_vaccine", "to": "e2023_r21_malaria", "type": "led_to", "note": "WHO: R21 is the second malaria vaccine it recommends, following RTS,S (2021), to meet demand that far exceeds RTS,S supply."},
-  {"from": "e2019_notre_dame_fire", "to": "e2024_notre_dame_reopen", "type": "solved_by", "note": "Five years of work by craftspeople, funded by donations from all over the world, reopened the cathedral on 7 Dec 2024."},
-  {"from": "e2015_paris_agreement", "to": "e2016_kigali", "type": "led_to", "note": "UNEP called Kigali the largest climate breakthrough since Paris: the single biggest step towards the well-below-2 °C target agreed there."},
-  {"from": "e2015_paris_agreement", "to": "e2018_school_strike", "type": "led_to", "note": "Greta Thunberg's school strike demanded that Sweden cut its emissions in line with the Paris Agreement."},
-  {"from": "e2016_kigali", "to": "e2023_ozone", "type": "led_to", "note": "Kigali amended the Montreal Protocol; the 2023 UN assessment of that protocol confirms the ozone recovery and counts Kigali's expected 0.3–0.5 °C of avoided warming."},
-  {"from": "e2020_solar_cheapest", "to": "e2025_renewables", "type": "led_to", "note": "Science credits falling prices that made solar and wind the cheapest power in much of the world for the 2025 renewables surge."},
-  {"from": "e2007_mpesa", "to": "e2031_offline_assistant", "type": "led_to", "note": "Fiction: M-Pesa proved basic phones can deliver services to people with no infrastructure; the offline assistant does the same for school."},
-  {"from": "e2014_malala", "to": "e2031_offline_assistant", "type": "led_to", "note": "Fiction: Malala's fight for girls' education is the goal the offline school assistant serves."},
-  {"from": "e2022_chatgpt", "to": "e2031_offline_assistant", "type": "led_to", "note": "Fiction: ChatGPT made talking with an AI assistant ordinary; the 2031 assistant is a small one that needs no Internet."}
+  {
+    "from": "e2007_iphone",
+    "to": "e2031_offline_assistant",
+    "type": "led_to",
+    "note": "A computer in every pocket: the device the offline assistant runs on."
+  },
+  {
+    "from": "e2012_alexnet",
+    "to": "e2031_offline_assistant",
+    "type": "led_to",
+    "note": "Deep learning is the technique behind today's AI assistants."
+  },
+  {
+    "from": "e2026_nuit20",
+    "to": "e2031_offline_assistant",
+    "type": "led_to",
+    "note": "Fiction: Nuitudiants of 2026 among the builders."
+  },
+  {
+    "from": "e2006_grameen",
+    "to": "e2007_mpesa",
+    "type": "led_to",
+    "note": "M-Pesa began in 2005 as a pilot to let microfinance borrowers (Faulu Kenya) repay small loans by phone: microcredit's bet on the unbanked, moved onto the phone."
+  },
+  {
+    "from": "e2007_iphone",
+    "to": "e2021_ingenuity",
+    "type": "led_to",
+    "note": "Ingenuity's flight computer is a Qualcomm Snapdragon 801, a smartphone chip: the smartphone boom made light, powerful processors cheap enough to fly on Mars."
+  },
+  {
+    "from": "e2006_aws_cloud",
+    "to": "e2022_chatgpt",
+    "type": "led_to",
+    "note": "ChatGPT is served to millions from rented cloud data centres (Microsoft Azure): the on-demand cloud model that AWS opened in 2006."
+  },
+  {
+    "from": "e2008_lehman_crisis",
+    "to": "e2009_bitcoin",
+    "type": "led_to",
+    "note": "Bitcoin's first block embeds The Times headline of 3 Jan 2009, \"Chancellor on brink of second bailout for banks\": a response to the 2008 banking crisis."
+  },
+  {
+    "from": "e2009_bitcoin",
+    "to": "e2017_wannacry",
+    "type": "caused",
+    "note": "WannaCry demanded its ransom in bitcoin (about $300 each): cryptocurrency made hard-to-trace ransom payments possible at scale."
+  },
+  {
+    "from": "e2009_kepler",
+    "to": "e2022_jwst",
+    "type": "led_to",
+    "note": "Kepler showed that planets around other stars are common; reading their atmospheres became a Webb goal, and its first release included exoplanet WASP-96 b's atmosphere."
+  },
+  {
+    "from": "e2015_falcon9_landing",
+    "to": "e2022_dart",
+    "type": "led_to",
+    "note": "DART was launched on a Falcon 9, the rocket family whose first stage learned to land back for reuse in 2015."
+  },
+  {
+    "from": "e2022_artemis1",
+    "to": "e2026_artemis2",
+    "type": "led_to",
+    "note": "Artemis I flew the SLS rocket and Orion capsule around the Moon without crew; Artemis II flies the same system with four astronauts on board."
+  },
+  {
+    "from": "e2010_nissan_leaf",
+    "to": "e2023_electric_cars",
+    "type": "led_to",
+    "note": "The LEAF, sold from December 2010 as a mass-market electric car, opened the market that reached about 14 million electric car sales in 2023."
+  },
+  {
+    "from": "e2011_tunisian_revolution",
+    "to": "e2015_tunisia_quartet",
+    "type": "led_to",
+    "note": "The Nobel committee honours the Quartet for building a pluralistic democracy in Tunisia after the 2011 revolution."
+  },
+  {
+    "from": "e2012_crispr",
+    "to": "e2013_crispr_human_cells",
+    "type": "led_to",
+    "note": "The 2012 programmable Cas9 'scissors' were adapted within months to edit the genome of human cells."
+  },
+  {
+    "from": "e2006_ips_cells",
+    "to": "e2013_crispr_human_cells",
+    "type": "led_to",
+    "note": "Among the first human cells edited with CRISPR were iPS cells (Mali et al., 2013): Yamanaka's reprogrammed cells became a test bed for gene editing."
+  },
+  {
+    "from": "e2013_crispr_human_cells",
+    "to": "e2023_casgevy",
+    "type": "led_to",
+    "note": "Casgevy edits the patient's own blood stem cells with CRISPR-Cas9 in the lab: the human-cell editing first shown in 2013."
+  },
+  {
+    "from": "e2012_crispr",
+    "to": "e2023_casgevy",
+    "type": "led_to",
+    "note": "UK regulator MHRA: Casgevy is the first licensed medicine that uses CRISPR, whose inventors won the 2020 Nobel Prize."
+  },
+  {
+    "from": "e2012_alexnet",
+    "to": "e2016_alphago",
+    "type": "led_to",
+    "note": "AlphaGo's policy and value networks are deep convolutional networks; its Nature paper cites AlexNet."
+  },
+  {
+    "from": "e2012_alexnet",
+    "to": "e2024_nobel_physics",
+    "type": "led_to",
+    "note": "Geoffrey Hinton, 2024 physics laureate, co-authored AlexNet, the 2012 result that proved his neural-network ideas at scale."
+  },
+  {
+    "from": "e2016_alphago",
+    "to": "e2020_alphafold",
+    "type": "led_to",
+    "note": "DeepMind started its protein-folding project in 2016, right after the AlphaGo match, with the same leadership."
+  },
+  {
+    "from": "e2016_alphago",
+    "to": "e2025_imo_gold",
+    "type": "led_to",
+    "note": "DeepMind's maths line grew from AlphaGo: AlphaProof (built on AlphaZero, AlphaGo's successor) reached IMO silver in 2024 before Gemini Deep Think reached gold in 2025."
+  },
+  {
+    "from": "e2017_transformer",
+    "to": "e2020_alphafold",
+    "type": "led_to",
+    "note": "AlphaFold 2's core 'Evoformer' blocks are built largely on attention, the mechanism the Transformer introduced."
+  },
+  {
+    "from": "e2017_transformer",
+    "to": "e2022_chatgpt",
+    "type": "led_to",
+    "note": "GPT stands for Generative Pre-trained Transformer: ChatGPT is built on the 2017 architecture."
+  },
+  {
+    "from": "e2017_transformer",
+    "to": "e2025_imo_gold",
+    "type": "led_to",
+    "note": "Gemini models 'build on top of Transformer decoders' (Gemini technical report, citing Vaswani et al. 2017)."
+  },
+  {
+    "from": "e2020_alphafold",
+    "to": "e2024_nobel_chemistry",
+    "type": "led_to",
+    "note": "Hassabis and Jumper share the 2024 chemistry Nobel for AlphaFold 2, presented in 2020."
+  },
+  {
+    "from": "e2022_chatgpt",
+    "to": "e2024_eu_ai_act",
+    "type": "led_to",
+    "note": "After ChatGPT, the European Parliament added rules for general-purpose AI models (June 2023 position), which are in the final AI Act."
+  },
+  {
+    "from": "e2018_gdpr",
+    "to": "e2024_eu_ai_act",
+    "type": "led_to",
+    "note": "The AI Act follows the GDPR model of EU-wide rules with fines, and is designed to apply alongside it."
+  },
+  {
+    "from": "e2014_ebola",
+    "to": "e2019_ervebo",
+    "type": "solved_by",
+    "note": "Ervebo was tested during the 2014–2016 West African outbreak (notably in Guinea) and recommended in 2019 (EMA)."
+  },
+  {
+    "from": "e2020_covid19",
+    "to": "e2020_mrna_vaccine",
+    "type": "solved_by",
+    "note": "The first mRNA vaccine was authorised less than a year after the pandemic was declared."
+  },
+  {
+    "from": "e2021_malaria_vaccine",
+    "to": "e2023_r21_malaria",
+    "type": "led_to",
+    "note": "WHO: R21 is the second malaria vaccine it recommends, following RTS,S (2021), to meet demand that far exceeds RTS,S supply."
+  },
+  {
+    "from": "e2019_notre_dame_fire",
+    "to": "e2024_notre_dame_reopen",
+    "type": "solved_by",
+    "note": "Five years of work by craftspeople, funded by donations from all over the world, reopened the cathedral on 7 Dec 2024."
+  },
+  {
+    "from": "e2015_paris_agreement",
+    "to": "e2016_kigali",
+    "type": "led_to",
+    "note": "UNEP called Kigali the largest climate breakthrough since Paris: the single biggest step towards the well-below-2 °C target agreed there."
+  },
+  {
+    "from": "e2015_paris_agreement",
+    "to": "e2018_school_strike",
+    "type": "led_to",
+    "note": "Greta Thunberg's school strike demanded that Sweden cut its emissions in line with the Paris Agreement."
+  },
+  {
+    "from": "e2016_kigali",
+    "to": "e2023_ozone",
+    "type": "led_to",
+    "note": "Kigali amended the Montreal Protocol; the 2023 UN assessment of that protocol confirms the ozone recovery and counts Kigali's expected 0.3–0.5 °C of avoided warming."
+  },
+  {
+    "from": "e2020_solar_cheapest",
+    "to": "e2025_renewables",
+    "type": "led_to",
+    "note": "Science credits falling prices that made solar and wind the cheapest power in much of the world for the 2025 renewables surge."
+  },
+  {
+    "from": "e2007_mpesa",
+    "to": "e2031_offline_assistant",
+    "type": "led_to",
+    "note": "Fiction: M-Pesa proved basic phones can deliver services to people with no infrastructure; the offline assistant does the same for school."
+  },
+  {
+    "from": "e2014_malala",
+    "to": "e2031_offline_assistant",
+    "type": "led_to",
+    "note": "Fiction: Malala's fight for girls' education is the goal the offline school assistant serves."
+  },
+  {
+    "from": "e2022_chatgpt",
+    "to": "e2031_offline_assistant",
+    "type": "led_to",
+    "note": "Fiction: ChatGPT made talking with an AI assistant ordinary; the 2031 assistant is a small one that needs no Internet."
+  },
+  {
+    "from": "e2031_offline_assistant",
+    "to": "e2036_school_textbooks_are_written",
+    "type": "led_to",
+    "note": "Once every school has an offline assistant that works in local languages, communities can adapt the curriculum themselves, which extends the school AI idea…"
+  },
+  {
+    "from": "e2026_artemis2",
+    "to": "e2036_astronauts_return_to_the",
+    "type": "led_to",
+    "note": "Building on Artemis II's crewed lunar flyby, a later mission can take the next step of a surface landing, using the same Orion-class crew capability."
+  },
+  {
+    "from": "e2023_casgevy",
+    "to": "e2030_a_sickle_cell_gene",
+    "type": "led_to",
+    "note": "Follows from the first CRISPR medicine for sickle-cell disease; its main barrier was cost and access, which this step begins to lower."
+  },
+  {
+    "from": "e2025_imo_gold",
+    "to": "e2033_an_open_conjecture_proved",
+    "type": "led_to",
+    "note": "The 2025 gold-level olympiad result showed AI can reason through hard proofs in natural language, and formal checking would be the natural next step to make…"
+  },
+  {
+    "from": "e2024_nobel_chemistry",
+    "to": "e2032_a_snakebite_antivenom_designed",
+    "type": "led_to",
+    "note": "Protein design tools built on AlphaFold-style structure prediction make it feasible to engineer antibodies against specific toxins quickly and cheaply."
+  },
+  {
+    "from": "e2024_eu_ai_act",
+    "to": "e2027_a_public_toolkit_for",
+    "type": "led_to",
+    "note": "The AI Act's four risk levels and testing duties create a need for shared, independent evaluation tools, which the open toolkit then makes possible."
+  },
+  {
+    "from": "e2027_a_public_toolkit_for",
+    "to": "e2034_a_public_registry_of",
+    "type": "led_to",
+    "note": "Builds directly on the public AI-audit toolkit: once anyone can test a system, the test results can be pooled and compared across hospitals."
+  },
+  {
+    "from": "e2030_a_sickle_cell_gene",
+    "to": "e2038_a_west_african_hospital",
+    "type": "led_to",
+    "note": "Once the Dakar team had adapted the gene-correction protocol to local resources, that know-how could be transferred to other public hospitals in the region."
+  },
+  {
+    "from": "e2033_an_open_conjecture_proved",
+    "to": "e2040_medical_ventilators_with_mathematically",
+    "type": "led_to",
+    "note": "Follows from the machine-verified proof: the same proof-assistant method is reused to guarantee safety-critical code, which the 2033 event makes practical and…"
+  },
+  {
+    "from": "e2036_school_textbooks_are_written",
+    "to": "e2039_first_national_exam_taken",
+    "type": "led_to",
+    "note": "Once textbooks exist in many local languages, the next logical step is to assess students in those same languages, which only works because the…"
+  },
+  {
+    "from": "e2036_astronauts_return_to_the",
+    "to": "e2046_first_prototype_for_extracting",
+    "type": "led_to",
+    "note": "The 2036 crew's samples and ice data reveal where and how much water exists, which makes a small local extraction test the logical next step."
+  },
+  {
+    "from": "e2039_first_national_exam_taken",
+    "to": "e2042_first_university_teacher_training",
+    "type": "led_to",
+    "note": "Once students can be examined in their mother tongue, the next bottleneck is having teachers trained to teach in it, so the university programme follows…"
+  },
+  {
+    "from": "e2022_jwst",
+    "to": "e2032_first_atmospheric_spectrum_of",
+    "type": "led_to",
+    "note": "JWST's 2022 exoplanet atmosphere measurements proved the technique works, and Kepler's count of common planets gives the targets to apply it to next."
+  },
+  {
+    "from": "e2032_first_atmospheric_spectrum_of",
+    "to": "e2042_repeated_observations_confirm_water",
+    "type": "led_to",
+    "note": "The 2032 spectrum was validated and its data published, so independent teams can now repeat and cross-check the same measurement on the same planet."
+  },
+  {
+    "from": "e2042_first_university_teacher_training",
+    "to": "e2045_a_teacher_network_that",
+    "type": "led_to",
+    "note": "Graduates trained in national languages, now working in many schools, naturally build a shared network to pool the materials they already review together."
+  },
+  {
+    "from": "e2023_ozone",
+    "to": "e2030_solar_cold_rooms_without",
+    "type": "led_to",
+    "note": "The Kigali HFC phase-down pushes the market toward natural refrigerants, and the confirmed ozone recovery shows that replacing harmful gases works, so cheap…"
+  },
+  {
+    "from": "e2030_solar_cold_rooms_without",
+    "to": "e2033_solar_cold_rooms_spread",
+    "type": "led_to",
+    "note": "Reuses the open, propane/CO2 solar cold-room designs from the 2030 clinic cold rooms, applied to agricultural cold storage, which cuts food losses and emissions."
+  },
+  {
+    "from": "e2032_a_snakebite_antivenom_designed",
+    "to": "e2040_an_open_antibody_platform",
+    "type": "led_to",
+    "note": "The 2032 antivenom's open, AI-designed, yeast-produced platform is reused by a regional lab for a neighbouring venom-related health problem."
+  },
+  {
+    "from": "e2034_a_public_registry_of",
+    "to": "e2042_rural_maternity_wards_give",
+    "type": "led_to",
+    "note": "Builds directly on the 2034 public registry of health AI audits: once errors are published, patients need a concrete way to contest them at the bedside."
+  },
+  {
+    "from": "e2038_a_west_african_hospital",
+    "to": "e2046_a_gene_therapy_protocol",
+    "type": "led_to",
+    "note": "Takes the 2038 model of a regional network sharing a locally adapted gene-therapy protocol and applies it to another blood disease in a different region."
+  },
+  {
+    "from": "e2042_repeated_observations_confirm_water",
+    "to": "e2046_amateur_astronomers_track_planetary",
+    "type": "led_to",
+    "note": "Once several labs can reproduce transit measurements, a low-cost, distributed follow-up becomes a natural next step for long-term monitoring of the same planets."
+  },
+  {
+    "from": "e2033_solar_cold_rooms_spread",
+    "to": "e2036_solar_cold_rooms_reach",
+    "type": "led_to",
+    "note": "Extends the Andean cooperative cold rooms, built on the same open, natural-refrigerant designs, to another food chain in a new region."
+  }
 ]

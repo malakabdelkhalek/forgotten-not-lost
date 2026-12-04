@@ -68,6 +68,7 @@ for bad in ("no json here", json.dumps({**good, "domain": "magic"}), json.dumps(
 class FakeMsg:
     def __init__(self, text):
         self.content = [type("B", (), {"type": "text", "text": text})()]
+        self.stop_reason = "end_turn"
 
 
 class FakeClient:
@@ -86,7 +87,8 @@ llm = gf.LLM.__new__(gf.LLM)
 llm.client, llm.calls = FakeClient(), 0
 ans = llm.ask("branch…")
 check(ans["title_en"] == "b" and llm.calls == 2, "retries once after a bad answer")
-check(llm.client.last["model"] == "claude-haiku-5-5" and llm.client.last["max_tokens"] <= 600, "model + token cap")
+check("temperature" not in llm.client.last, "no temperature (not accepted by the SDK)")
+check(llm.client.last["model"] == "claude-haiku-5-5" and llm.client.last["max_tokens"] <= 2000, "model + token cap")
 
 # --- end-to-end on a temp copy of the real data: mock generate → apply → validator
 repo_data = HERE.parent / "src" / "data"
@@ -117,5 +119,23 @@ with tempfile.TemporaryDirectory() as tmp:
     (Path(tmp) / "out" / "answers.json").write_text(json.dumps([good]), encoding="utf-8")
     r = run("generate", "--mode", "offline", "--answers", str(Path(tmp) / "out" / "answers.json"))
     check(r.returncode == 0 and "future candidates" in r.stdout, r.stdout + r.stderr)
+
+# --- --reject approves everything else; short notes
+with tempfile.TemporaryDirectory() as tmp:
+    for f in ("events.json", "edges.json"):
+        shutil.copy(repo_data / f, Path(tmp) / f)
+    env = {**os.environ, "MUSEUM_DATA_DIR": tmp, "MUSEUM_OUT_DIR": str(Path(tmp) / "out")}
+    run = lambda *a: subprocess.run([sys.executable, str(HERE / "generate_future.py"), *a], env=env,
+                                    capture_output=True, text=True, encoding="utf-8")
+    run("generate", "--mode", "mock", "--target", "5", "--prefer-domains", "climate,energy")
+    cand = json.loads((Path(tmp) / "out" / "candidates.json").read_text(encoding="utf-8"))
+    leaf = [e["id"] for e in cand["events"] if not any(ed["from"] == e["id"] for ed in cand["edges"])][0]
+    r = run("apply", "--reject", leaf)
+    check(r.returncode == 0 and f"added {len(cand['events']) - 1} future" in r.stdout, r.stdout + r.stderr)
+    r = run("apply", "--reject", "e2099_nope")
+    check(r.returncode != 0 and "unknown ids" in (r.stdout + r.stderr), "unknown reject id refused")
+check(gf.short_note("x" * 300).endswith("…") is False or len(gf.short_note("a " * 200)) <= 221, "short note")
+check(gf.short_note("First sentence is long enough to keep here for sure ok. " * 6).endswith("."), "cut at sentence")
+check("Dakar" not in gf.SYSTEM, "no fixed place in the prompt")
 
 print(f"✓ {ok} checks passed")

@@ -1,0 +1,62 @@
+{
+  "e2033_solar_cold_rooms_spread": {
+    "parent_years": [
+      2030
+    ],
+    "domain": "climate",
+    "median_gap": 3,
+    "spread": 3.0,
+    "examples": 3,
+    "gap_source": "climate"
+  },
+  "e2040_an_open_antibody_platform": {
+    "parent_years": [
+      2032
+    ],
+    "domain": "health",
+    "median_gap": 7.5,
+    "spread": 4.0,
+    "examples": 4,
+    "gap_source": "health"
+  },
+  "e2042_rural_maternity_wards_give": {
+    "parent_years": [
+      2034
+    ],
+    "domain": "health",
+    "median_gap": 7.5,
+    "spread": 4.0,
+    "examples": 4,
+    "gap_source": "health"
+  },
+  "e2046_a_gene_therapy_protocol": {
+    "parent_years": [
+      2038
+    ],
+    "domain": "health",
+    "median_gap": 7.5,
+    "spread": 4.0,
+    "examples": 4,
+    "gap_source": "health"
+  },
+  "e2046_amateur_astronomers_track_planetary": {
+    "parent_years": [
+      2042
+    ],
+    "domain": "space",
+    "median_gap": 10.0,
+    "spread": 4.5,
+    "examples": 4,
+    "gap_source": "space"
+  },
+  "e2036_solar_cold_rooms_reach": {
+    "parent_years": [
+      2033
+    ],
+    "domain": "climate",
+    "median_gap": 3,
+    "spread": 3.0,
+    "examples": 3,
+    "gap_source": "climate"
+  }
+}
