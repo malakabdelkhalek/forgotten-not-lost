@@ -59,6 +59,7 @@ export default function App() {
   }, [])
   const lang = useMuseum((s) => s.settings.lang)
   const setSetting = useMuseum((s) => s.setSetting)
+  const accessibleMode = useMuseum((s) => Boolean(s.settings.accessibleMode))
   useEffect(() => { document.documentElement.lang = lang }, [lang])
 
   return (
@@ -67,14 +68,25 @@ export default function App() {
       <header className="topbar">
         <span className="brand">{t('app.title', lang)}</span>
         <div className="topbar-actions">
+          {stage === 'museum' && (
+            <button type="button" className="topbar-plan" aria-label={t('mesh.open', lang)} onClick={() => window.dispatchEvent(new CustomEvent('museum:open-plan'))}>
+              {t('topbar.plan', lang)}
+            </button>
+          )}
           <button type="button" className="topbar-copilot" title={t('copilot.openHint', lang)} aria-label={t('copilot.open', lang)} onClick={() => setCopilotOpen(true)}>
             <span className="copilot-long">{t('copilot.open', lang)}</span><span className="copilot-short" aria-hidden="true">{t('copilot.openShort', lang)}</span>
           </button>
+          {stage === 'museum' && (
+            <button type="button" className="topbar-text" aria-pressed={accessibleMode} onClick={() => setSetting('accessibleMode', !accessibleMode)}
+              aria-label={t('topbar.textLabel', lang)}>
+              <span className="long">{t('topbar.text', lang)}</span><span className="short" aria-hidden="true">{t('topbar.textShort', lang)}</span>
+            </button>
+          )}
           <button type="button" className="topbar-about" aria-label={t('about.eyebrow', lang)} onClick={() => setPage('about')}>
             <span className="about-long">{t('about.eyebrow', lang)}</span><span className="about-short" aria-hidden="true">ⓘ</span>
           </button>
-          <button type="button" onClick={() => setSetting('lang', lang === 'fr' ? 'en' : 'fr')} lang={lang === 'fr' ? 'en' : 'fr'}>
-            {t('lang.switch', lang)}
+          <button type="button" onClick={() => setSetting('lang', lang === 'fr' ? 'en' : 'fr')} lang={lang === 'fr' ? 'en' : 'fr'} aria-label={t('lang.switch', lang)}>
+            <span className="long">{t('lang.switch', lang)}</span><span className="short" aria-hidden="true">{lang === 'fr' ? 'EN' : 'FR'}</span>
           </button>
         </div>
       </header>
@@ -90,7 +102,7 @@ export default function App() {
             <AccessibleView />
             <Casino />
             <Mascot />
-            <MemoryMeshCorner lang={lang} />
+            <MemoryMeshCorner lang={lang} showButton={false} />
             {hiddenRoomOpen && <HiddenRoom lang={lang} onClose={() => setHiddenRoomOpen(false)} />}
           </Suspense>
         )}

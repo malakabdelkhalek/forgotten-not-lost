@@ -2,6 +2,7 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import App from './App.jsx'
 import './styles.css'
+import './theme-paper.css' // WP23: the « museum labels » look — delete this line to go back
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

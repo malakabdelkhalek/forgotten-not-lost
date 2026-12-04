@@ -416,5 +416,9 @@
   "mesh.openHere": "Open in the memory plan",
   "pages.tabs": "Information pages",
   "pages.credits": "Credits",
-  "pages.close": "Close"
+  "pages.close": "Close",
+  "topbar.plan": "Map",
+  "topbar.text": "Text version",
+  "topbar.textShort": "Text",
+  "topbar.textLabel": "Text version of the museum (accessible)"
 }

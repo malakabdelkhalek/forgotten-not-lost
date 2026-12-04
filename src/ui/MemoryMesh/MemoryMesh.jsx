@@ -87,7 +87,7 @@ function Ruler({ rooms, activeYear, onPick, lang }) {
   )
 }
 
-export function MemoryMeshCorner({ lang = 'fr' }) {
+export function MemoryMeshCorner({ lang = 'fr', showButton = true }) {
   const [open, setOpen] = useState(false)
   const [openYear, setOpenYear] = useState(null)
   const [selectedId, setSelectedId] = useState(null)
@@ -114,7 +114,7 @@ export function MemoryMeshCorner({ lang = 'fr' }) {
   const fly = (points, distance) => { shotN.current += 1; setShot({ key: `s${shotN.current}`, points, distance }) }
   const close = () => {
     setOpen(false); setOpenYear(null); setSelectedId(null); setShot(null); setListOpen(false)
-    requestAnimationFrame(() => (btnRef.current || document.querySelector('.mm-branch-open'))?.focus())
+    requestAnimationFrame(() => (btnRef.current || document.querySelector('.mm-branch-open') || document.querySelector('.topbar-plan'))?.focus())
   }
   const pickRoom = (y) => {
     if (y === openYear) { setOpenYear(null); return }
@@ -168,7 +168,7 @@ export function MemoryMeshCorner({ lang = 'fr' }) {
 
   return (
     <>
-      {!inspected && (
+      {!inspected && showButton && (
       <button type="button" ref={btnRef} className={`mm-plan${phone ? ' is-pill' : ''}`} onClick={() => setOpen(true)} aria-label={t('mesh.open', lang)}>
         {!phone && (
         <span className="mm-plan-view">

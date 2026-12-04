@@ -42,6 +42,8 @@ export default function YearCorridor() {
                 ref={(element) => { buttonRefs.current[index] = element }}
                 type="button"
                 className="year-corridor__button"
+                data-era={year > 2026 ? 'future' : 'past'}
+                data-decade={year % 10 === 6 ? '' : undefined}
                 aria-label={t('yearCorridor.yearLabel', lang, { year })}
                 aria-current={year === currentYear ? 'true' : undefined}
                 onClick={() => setYear(year)}
