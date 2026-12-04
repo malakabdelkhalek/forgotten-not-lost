@@ -7,7 +7,7 @@ export const GRADE = {
     key: '#fff5ea', // daylight from the windows and the laylight
     sky: '#fffaf4', // hemisphere (from above)
     ground: '#e4dbd0', // hemisphere (bounce from the oak floor, lights the ceiling)
-    spot: '#ffeedb', // track spots on the exhibits
+    spot: '#ffe4c4', // track spots on the exhibits (~2800 K, warm gallery light)
     window: '#fff4e4', // emissive windows / laylight glass
     glow: '#ffd9a6', // light behind the doors
     fog: '#f1e8de',
