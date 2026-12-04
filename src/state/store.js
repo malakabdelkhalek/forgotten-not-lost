@@ -24,6 +24,7 @@ const DEFAULT_SETTINGS = {
   reducedMotion: prefersReducedMotion(),
   mascotLevel: 2, // 0 = silent … 4 = chatty (Ahmed's slider)
   muted: true,
+  voice: true, // WP4/WP10: the intro AI and Minute speak out loud (Web Speech API); off → text only
   introSeen: false,
   lang: 'fr',
 };

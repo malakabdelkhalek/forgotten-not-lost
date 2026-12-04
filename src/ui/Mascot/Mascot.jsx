@@ -5,6 +5,7 @@
 // keyboard-only use) and hosts a copilot chat. Rules: mascotLogic.js. Every choice is a store
 // setting, so it is remembered in localStorage with the rest of the settings.
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { speak, stopSpeaking, canSpeak } from '../../audio/voice.js' // Minute speaks its bubbles out loud
 import { useMuseum } from '../../state/store.js'
 import { t } from '../../i18n/index.js'
 import { askCopilot, eventTitle } from '../../copilot/ask.js'
@@ -45,6 +46,7 @@ export default function Mascot() {
   const lang = useMuseum((s) => s.settings.lang)
   const level = clampLevel(useMuseum((s) => s.settings.mascotLevel))
   const muted = useMuseum((s) => s.settings.muted !== false)
+  const voice = useMuseum((s) => s.settings.voice !== false) && canSpeak()
   const clippy = useMuseum((s) => Boolean(s.settings.mascotClippy))
   const minimised = useMuseum((s) => Boolean(s.settings.mascotMinimised))
   const reducedMotion = useMuseum((s) => Boolean(s.settings.reducedMotion))
@@ -97,6 +99,7 @@ export default function Mascot() {
     showBubble({ kind, text, useful: d.useful, action })
     setLive(text)
     if (st.muted === false) ticTac()
+    if (st.voice !== false && !st.accessibleMode) speak(text, { lang: l, role: 'mascot' }) // no double voice with a screen reader
   }, [setSetting, showBubble])
 
   // 1. Arrival in the museum: hello.
@@ -201,9 +204,9 @@ export default function Mascot() {
           <MinuteFigure mood={mood} year={year} />
         </button>
         <div className="mascot-quick">
-          <button type="button" className="mascot-icon" onClick={() => setSetting('muted', !muted)} aria-pressed={!muted}
-            aria-label={t(muted ? 'mascot.soundOn' : 'mascot.soundOff', lang)} title={t(muted ? 'mascot.soundOn' : 'mascot.soundOff', lang)}>
-            <span aria-hidden="true">{muted ? '🔇' : '🔔'}</span>
+          <button type="button" className="mascot-icon" onClick={() => { if (voice) stopSpeaking(); setSetting('voice', !voice) }} aria-pressed={voice}
+            aria-label={t(voice ? 'mascot.voiceOff' : 'mascot.voiceOn', lang, { name })} title={t(voice ? 'mascot.voiceOff' : 'mascot.voiceOn', lang, { name })}>
+            <span aria-hidden="true">{voice ? '🔊' : '🔇'}</span>
           </button>
           <button type="button" className="mascot-icon" onClick={() => { setPanelOpen(false); setSetting('mascotMinimised', true); focusSoon('.mascot-mini') }}
             aria-label={t('mascot.minimise', lang, { name })} title={t('mascot.minimise', lang, { name })}>
@@ -235,6 +238,7 @@ const LEVEL_KEYS = ['mascot.level.0', 'mascot.level.1', 'mascot.level.2', 'masco
 function MascotPanel({ lang, name, onClose, react, level, clippy, muted }) {
   const currentId = useMuseum((s) => s.selectedEventId)
   const setSetting = useMuseum((s) => s.setSetting)
+  const voiceOn = useMuseum((s) => s.settings.voice !== false)
   const [question, setQuestion] = useState('')
   const [busy, setBusy] = useState(false)
   const [reply, setReply] = useState(null)
@@ -258,6 +262,8 @@ function MascotPanel({ lang, name, onClose, react, level, clippy, muted }) {
     setReply(r)
     setBusy(false)
     if (r) react(r.degraded ? 'degraded' : r.uncertain ? 'uncertain' : 'answered')
+    const st = useMuseum.getState().settings // the answer is read after the reaction, so it is not cut off
+    if (r?.answer && st.voice !== false && !st.accessibleMode) speak(r.answer, { lang, role: 'mascot' })
   }
 
   const kind = reply ? (reply.degraded ? 'simple' : reply.aiCalls > 0 ? 'ai' : 'guard') : null
@@ -308,6 +314,13 @@ function MascotPanel({ lang, name, onClose, react, level, clippy, muted }) {
             onChange={(e) => setSetting('mascotLevel', Number(e.target.value))} />
           <span aria-hidden="true">{t('mascot.level.max', lang)}</span>
         </div>
+        {canSpeak() && (
+          <label className="mascot-check">
+            <input type="checkbox" checked={voiceOn}
+              onChange={(e) => { if (!e.target.checked) stopSpeaking(); setSetting('voice', e.target.checked) }} />
+            {t('mascot.voice', lang, { name })}
+          </label>
+        )}
         <label className="mascot-check">
           <input type="checkbox" checked={!muted} onChange={(e) => setSetting('muted', !e.target.checked)} />
           {t('mascot.sound', lang)}

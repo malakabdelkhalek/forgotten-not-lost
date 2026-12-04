@@ -26,5 +26,12 @@
     "type": "sandUp",
     "year": 2020,
     "note": "In 2020, the year time stood still, Minute's sand flows upwards."
+  },
+  {
+    "id": "g5_intro_year",
+    "type": "introYear",
+    "year": 2046,
+    "shownYear": 2064,
+    "note": "In the intro, while the obscure AI reads 'You travelled all the way to 2046', the year flickers once to 2064, then corrects itself."
   }
 ]
