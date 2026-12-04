@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import events from '../../data/events.json'
-import { oddsFor, yearDistribution, settleBet, winningBucket, insideShare, multiplierFor, BUCKETS } from './odds.js'
+import { oddsFor, yearDistribution, settleBet, winningBucket, drawYear, insideShare, multiplierFor, BUCKETS } from './odds.js'
 
 const future = events.filter((e) => e.fictional)
 const sum = (xs) => xs.reduce((a, b) => a + b, 0)
@@ -54,15 +54,47 @@ describe('oddsFor', () => {
   })
 })
 
+// Small seeded generator so the draws are reproducible.
+const seeded = (seed) => () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296 }
+
 describe('settleBet', () => {
-  it('win pays stake × multiplier, loss pays 0', () => {
-    const id = 'e2036_school_textbooks_are_written'
+  const id = 'e2036_school_textbooks_are_written'
+  it('win pays stake × multiplier, loss pays 0, past events have no bet', () => {
     expect(winningBucket(id)).toBe('2032-2036')
     const o = oddsFor(id)
-    const win = settleBet(id, '2032-2036', 10)
-    expect(win).toMatchObject({ won: true, winningBucket: '2032-2036' })
-    expect(win.payout).toBe(Math.floor(10 * o.buckets.find((b) => b.id === '2032-2036').multiplier))
-    expect(settleBet(id, '2042-2046', 10)).toMatchObject({ won: false, payout: 0 })
+    const always2035 = () => 0.5   // lands inside the 2034–2038 band
+    const win = settleBet(id, winningBucket(id, events, drawYear(events.find((e) => e.id === id), always2035)), 10, events, always2035)
+    expect(win.won).toBe(true)
+    expect(win.payout).toBe(Math.floor(10 * o.buckets.find((b) => b.id === win.winningBucket).multiplier))
+    const lose = settleBet(id, '2027-2031', 10, events, always2035)
+    expect(lose).toMatchObject({ won: false, payout: 0 })
     expect(settleBet('e2012_crispr', '2027-2031', 10)).toBeNull()
+  })
+  it('the favourite does not always win: outcomes follow the odds', () => {
+    const rng = seeded(42)
+    const o = oddsFor(id)
+    const fav = o.buckets.find((b) => b.favourite)
+    const N = 20000
+    const wins = Object.fromEntries(o.buckets.map((b) => [b.id, 0]))
+    for (let i = 0; i < N; i++) wins[settleBet(id, fav.id, 1, events, rng).winningBucket]++
+    for (const b of o.buckets) expect(wins[b.id] / N).toBeCloseTo(b.p, 1)   // within ±0.05
+    expect(wins[fav.id]).toBeLessThan(N)                                     // the favourite loses sometimes
+  })
+  it('every bet loses chips on average (house edge), even on the favourite', () => {
+    const rng = seeded(7)
+    for (const b of oddsFor(id).buckets) {
+      let back = 0
+      for (let i = 0; i < 20000; i++) back += settleBet(id, b.id, 10, events, rng).payout
+      expect(back / 20000).toBeLessThan(10)
+    }
+  })
+  it('drawYear stays in 2027–2046 and reports the resolved year', () => {
+    const rng = seeded(1)
+    for (const e of future) for (let i = 0; i < 50; i++) {
+      const y = drawYear(e, rng)
+      expect(y).toBeGreaterThanOrEqual(2027)
+      expect(y).toBeLessThanOrEqual(2046)
+    }
+    expect(settleBet(id, '2032-2036', 1, events, () => 0.5).resolvedYear).toBeTypeOf('number')
   })
 })
