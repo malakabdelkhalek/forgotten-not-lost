@@ -117,5 +117,6 @@
 }
 @media (prefers-reduced-motion: reduce) { .mm-plan, .mm-stop-dot, .mm-card { transition: none; animation: none; } .mm-plan:hover { transform: none; } }
 
-.mm-intro { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
-.intro { position: relative; z-index: 1; }
+/* inside the intro's AI screen (.ai): a dim backdrop under the chat, never above it */
+.mm-intro { position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 0.45; }
+.ai > .ai-top, .ai > .ai-center, .ai > .ai-bottom { position: relative; z-index: 1; }

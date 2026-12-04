@@ -149,6 +149,40 @@ def floor_tex(name, seed, n=1024, planks=16, base=(0.75, 0.53, 0.35), seams=True
     return save_image(name, col.astype(np.float32)), height
 
 
+def chevron_tex(name, seed, n=1024, cols=8, boards=25, base=(0.70, 0.50, 0.32)):
+    """Chevron oak parquet ("point de Hongrie"): columns of 45-degree boards that meet in V lines along v.
+    One repeat = `cols` columns across u and `boards` boards along v. Returns (colour image, height). Tileable."""
+    rng = np.random.default_rng(seed)
+    yy, xx = np.mgrid[0:n, 0:n].astype(np.float32)
+    cw = n / cols                                   # column width (px)
+    pitch = n / boards                              # board pitch measured along v (px) = width * sqrt(2)
+    c = (xx // cw).astype(int)
+    xl = xx - c * cw
+    s = np.where(c % 2 == 0, 1.0, -1.0)
+    t = yy - s * xl + np.where(s < 0, -cw, 0.0)     # odd columns shifted so the joints meet in Vs
+    b = np.floor(t / pitch).astype(int) % boards    # board index inside its column
+    fb = (t / pitch) - np.floor(t / pitch)          # 0..1 across the board
+    tone = rng.normal(1.0, 0.07, (cols, boards)).clip(0.82, 1.16)[c, b]
+    warm = rng.normal(0.0, 0.035, (cols, boards))[c, b]
+    freq = rng.uniform(1.5, 3.5, (cols, boards))[c, b]
+    phase = rng.uniform(0, 1, (cols, boards))[c, b]
+    warp = fbm(n, 4, seed + 1, base=4)
+    fine = fbm(n, 4, seed + 2, base=64)
+    grain = (0.5 + 0.5 * np.sin(2 * np.pi * (fb * freq + phase + warp * 1.5))) ** 4
+    shade = tone * (1 - 0.15 * grain - 0.10 * (fine - 0.5))
+    col = np.array(base, np.float32)[None, None, :] * shade[..., None]
+    col[..., 0] *= 1 + warm
+    col[..., 2] *= 1 - warm
+    # seams: along each board (fb ~ 0/1) and the straight column joints (xl ~ 0)
+    d_board = np.minimum(fb, 1 - fb) * pitch / np.sqrt(2)
+    d_col = np.minimum(xl, cw - 1 - xl)
+    d = np.minimum(d_board, d_col)
+    seam = np.where(d < 0.8, 0.55, np.where(d < 1.6, 0.85, 1.0))
+    col *= seam[..., None]
+    height = (1 - 0.3 * grain - 0.2 * (fine - 0.5)) * np.clip(d / 1.6, 0, 1)
+    return col.astype(np.float32), height.astype(np.float32)
+
+
 # ----------------------------------------------------------------------------- materials
 MATS = {}
 
@@ -187,15 +221,24 @@ def make_mat(name, color=(1, 1, 1), rough=0.5, metal=0.0, img=None, emit=None, s
 
 
 def build_materials():
-    img, h = floor_tex("wood_floor", 5, tone_sd=0.045)
-    make_mat("WoodFloor", rough=0.42, img=img, normal=save_normal("wood_floor_n", h, 0.004, n_out=512))
-    # walls: warm greige limewash on the exhibit walls, a lighter warm off-white on the door walls
-    img, h = plaster_tex("plaster_feature", (0.80, 0.755, 0.69), 41)
+    # floor: chevron oak field, a darker straight-board border (boards along the walls), a walnut inlay line
+    col, h = chevron_tex("wood_floor", 5)
+    make_mat("WoodFloor", rough=0.4, img=save_image("wood_floor", col),
+             normal=save_normal("wood_floor_n", h, 0.0015, n_out=256))
+    img, h = floor_tex("wood_border", 9, n=512, planks=8, base=(0.56, 0.39, 0.26), tone_sd=0.04)
+    make_mat("WoodBorderZ", rough=0.4, img=img, normal=save_normal("wood_border_n", h, 0.003))
+    tcol = np.transpose(np.array(img.pixels[:], np.float32).reshape(512, 512, 4)[..., :3], (1, 0, 2))
+    make_mat("WoodBorderX", rough=0.4, img=save_image("wood_border_x", tcol),
+             normal=save_normal("wood_border_x_n", h.T.copy(), 0.003))
+    make_mat("Walnut", color=(0.30, 0.20, 0.14), rough=0.4)
+    # walls: muted warm stone on the exhibit walls (mid-tone, so frames and white trim stand out),
+    # a lighter warm off-white on the door walls
+    img, h = plaster_tex("plaster_feature", (0.73, 0.68, 0.615), 41)
     make_mat("WallFeature", rough=0.95, img=img, normal=save_normal("plaster_feature_n", h, 0.0045, n_out=256))
-    img, h = plaster_tex("plaster", (0.885, 0.86, 0.815), 43)
+    img, h = plaster_tex("plaster", (0.86, 0.83, 0.78), 43)
     make_mat("Plaster", rough=0.95, img=img, normal=save_normal("plaster_n", h, 0.0045, n_out=256))
-    make_mat("PanelPaint", color=(0.885, 0.87, 0.84), rough=0.7)
-    make_mat("Trim", color=(0.95, 0.945, 0.925), rough=0.45)
+    make_mat("PanelPaint", color=(0.915, 0.905, 0.885), rough=0.6)
+    make_mat("Trim", color=(0.965, 0.96, 0.945), rough=0.4)
     make_mat("Ceiling", color=(0.965, 0.96, 0.95), rough=0.9)
     img, h = floor_tex("oak", 53, n=256, planks=4, base=(0.64, 0.47, 0.32), seams=False, warp_k=0.5)
     make_mat("Oak", rough=0.5, img=img, normal=save_normal("oak_n", h, 0.004))
@@ -211,10 +254,15 @@ def build_materials():
     make_mat("Glow", color=(1.0, 0.94, 0.84), rough=1.0, emit=(1.0, 0.94, 0.84), strength=2.0)
     make_mat("Skylight", color=(1.0, 0.99, 0.96), rough=1.0, emit=(1.0, 0.99, 0.96), strength=2.0)
     make_mat("Window", color=(0.96, 0.97, 0.98), rough=1.0, emit=(0.97, 0.98, 1.0), strength=1.8)
+    # the exhibit stands get their own copies, so the room's baked-AO setup never leaks into the props
+    for src in ("Oak", "Brass"):
+        MATS["Prop" + src] = MATS[src].copy()
+        MATS["Prop" + src].name = "Prop" + src
 
 
 # ----------------------------------------------------------------------------- geometry helpers
-UV_SCALE = {"WoodFloor": 1.0 / FLOOR_TILE_M, "Plaster": 0.3, "WallFeature": 0.3, "Oak": 1.0}
+UV_SCALE = {"WoodFloor": 1.0 / FLOOR_TILE_M, "WoodBorderZ": 1.0 / 1.6, "WoodBorderX": 1.0 / 1.6,
+            "Plaster": 0.3, "WallFeature": 0.3, "Oak": 1.0}
 
 
 class Group:
@@ -506,9 +554,23 @@ def build_ceiling(arch):
     return sky
 
 
+def floor_rect(g, x0, x1, z0, z1, mat):
+    g.quad([(x0, 0, z1), (x1, 0, z1), (x1, 0, z0), (x0, 0, z0)], mat)
+
+
 def build_floor(arch):
-    # one big oak plank floor (texture repeats every FLOOR_TILE_M metres, boards run along z)
-    arch.quad([(-7, 0, 6), (7, 0, 6), (7, 0, -6), (-7, 0, -6)], "WoodFloor")
+    """Chevron parquet field, walnut inlay line, straight-board border running along the walls."""
+    B, I = 0.45, 0.035                     # border width, inlay width
+    fx, fz = W / 2 - B - I, D / 2 - B - I  # half size of the chevron field
+    floor_rect(arch, -fx, fx, -fz, fz, "WoodFloor")
+    floor_rect(arch, -fx - I, fx + I, -fz - I, -fz, "Walnut")          # inlay ring
+    floor_rect(arch, -fx - I, fx + I, fz, fz + I, "Walnut")
+    floor_rect(arch, -fx - I, -fx, -fz, fz, "Walnut")
+    floor_rect(arch, fx, fx + I, -fz, fz, "Walnut")
+    floor_rect(arch, -W / 2, -fx - I, -D / 2, D / 2, "WoodBorderZ")      # left / right borders (boards along z)
+    floor_rect(arch, fx + I, W / 2, -D / 2, D / 2, "WoodBorderZ")
+    floor_rect(arch, -fx - I, fx + I, -D / 2, -fz - I, "WoodBorderX")     # front / back borders (boards along x)
+    floor_rect(arch, -fx - I, fx + I, fz + I, D / 2, "WoodBorderX")
 
 
 def build_bench(arch, c=(0, 0, 0)):
@@ -567,23 +629,96 @@ def build_props(coll):
     g.prism([(x, y, 0.0) for x, y in left[::-1]], (0, 0, 0.06), "Bronze")
     g.prism([(x, y, 0.0) for x, y in right[::-1]], (0, 0, 0.06), "Bronze")
     for x, y in ((-0.56, 0.36), (-0.56, -0.36), (0.56, 0.34), (0.56, -0.38)):
-        g.box((x, y, 0.07), (0.04, 0.04, 0.02), "Brass")  # rivets
+        g.box((x, y, 0.07), (0.04, 0.04, 0.02), "PropBrass")  # rivets
     objs.append(g.build(coll))
 
     # Square gallery plinth (invention). Base on the floor at the origin; top surface at y = 1.10.
     g = Group("Pedestal")
     g.box((0, 0.03, 0), (0.62, 0.06, 0.62), "Shadow")          # recessed shadow-gap base
     g.box((0, 0.56, 0), (0.7, 1.0, 0.7), "PlinthWhite")
-    g.box((0, 1.08, 0), (0.72, 0.04, 0.72), "Oak")             # oak top
+    g.box((0, 1.08, 0), (0.72, 0.04, 0.72), "PropOak")         # oak top
     objs.append(g.build(coll))
 
     # Round gallery plinth (human). Base on the floor; top at y = 0.98.
     g = Group("Plinth")
     g.cyl((0, 0, 0), 0.43, 0.05, "Shadow", seg=48)
     g.cyl((0, 0.05, 0), 0.48, 0.9, "PlinthWhite", seg=48)
-    g.cyl((0, 0.95, 0), 0.5, 0.03, "Oak", seg=48)
+    g.cyl((0, 0.95, 0), 0.5, 0.03, "PropOak", seg=48)
     objs.append(g.build(coll))
     return objs
+
+
+# ----------------------------------------------------------------------------- baked ambient occlusion
+def gltf_output_group():
+    """The node group the glTF exporter reads extra outputs from (here: Occlusion)."""
+    g = bpy.data.node_groups.get("glTF Material Output")
+    if g is None:
+        g = bpy.data.node_groups.new("glTF Material Output", "ShaderNodeTree")
+        g.interface.new_socket("Occlusion", in_out="INPUT", socket_type="NodeSocketFloat")
+    return g
+
+
+def bake_ao(objs, size=2048, distance=1.4, samples=48):
+    """Bake ambient occlusion of the whole room into one atlas (2nd UV set "AO_UV") and wire it to the glTF
+    occlusion slot. three.js applies it to the indirect light: soft shading in corners, under mouldings,
+    around pilasters, frames and the bench."""
+    scene = bpy.context.scene
+    scene.render.engine = "CYCLES"
+    scene.cycles.samples = samples
+    scene.cycles.device = "CPU"
+    if scene.world is None:
+        scene.world = bpy.data.worlds.new("BakeWorld")
+    scene.world.light_settings.distance = distance
+    for o in objs:
+        me = o.data
+        base = me.uv_layers[0]
+        ao = me.uv_layers.new(name="AO_UV")
+        me.uv_layers.active = ao
+        base.active_render = True
+    bpy.ops.object.select_all(action="DESELECT")
+    for o in objs:
+        o.select_set(True)
+    bpy.context.view_layer.objects.active = objs[0]
+    bpy.ops.object.mode_set(mode="EDIT")
+    bpy.ops.mesh.select_all(action="SELECT")
+    bpy.ops.uv.smart_project(angle_limit=math.radians(66), island_margin=0.003, scale_to_bounds=False)
+    bpy.ops.object.mode_set(mode="OBJECT")
+    img = bpy.data.images.new("room_ao", size, size, alpha=False, float_buffer=False)
+    img.colorspace_settings.name = "Non-Color"
+    group = gltf_output_group()
+    for m in {m for o in objs for m in o.data.materials}:
+        nt = m.node_tree
+        uvn = nt.nodes.new("ShaderNodeUVMap")
+        uvn.uv_map = "AO_UV"
+        tex = nt.nodes.new("ShaderNodeTexImage")
+        tex.image = img
+        nt.links.new(uvn.outputs["UV"], tex.inputs["Vector"])
+        out = nt.nodes.new("ShaderNodeGroup")
+        out.node_tree = group
+        nt.links.new(tex.outputs["Color"], out.inputs["Occlusion"])
+        for n in nt.nodes:
+            n.select = False
+        tex.select = True
+        nt.nodes.active = tex
+    bpy.ops.object.bake(type="AO", margin=8, use_clear=True)
+    # denoise (small box blur) and halve: AO is soft, and the noise is what makes the JPEG heavy
+    ao = np.array(img.pixels[:], np.float32).reshape(size, size, 4)[..., 0]
+    for _ in range(2):
+        ao = sum(np.roll(np.roll(ao, dy, 0), dx, 1) for dy in (-1, 0, 1) for dx in (-1, 0, 1)) / 9.0
+    half = size // 2
+    ao = ao.reshape(half, 2, half, 2).mean(axis=(1, 3))
+    small = bpy.data.images.new("room_ao_1k", half, half, alpha=False)
+    small.colorspace_settings.name = "Non-Color"
+    small.pixels.foreach_set(np.dstack([ao, ao, ao, np.ones_like(ao)]).astype(np.float32).ravel())
+    os.makedirs(TEX_DIR, exist_ok=True)
+    small.filepath_raw = os.path.join(TEX_DIR, "room_ao.jpg")
+    small.file_format = "JPEG"
+    small.save()
+    for m in {m for o in objs for m in o.data.materials}:
+        for n in m.node_tree.nodes:
+            if n.type == "TEX_IMAGE" and n.image == img:
+                n.image = small
+    print("baked AO", size, "px ->", half, "px")
 
 
 # ----------------------------------------------------------------------------- export + preview
@@ -687,6 +822,8 @@ def main():
     scene.collection.children.link(room_coll)
     scene.collection.children.link(props_coll)
     room = build_room(room_coll)
+    if "--no-ao" not in ARGS:
+        bake_ao(room)
     props = build_props(props_coll)
     os.makedirs(OUT_DIR, exist_ok=True)
     export(room, os.path.join(OUT_DIR, "museum_room.glb"))

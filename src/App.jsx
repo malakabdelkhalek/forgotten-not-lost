@@ -2,6 +2,7 @@
 // Shared state comes from Malak's store (src/state/store.js): language, current year, selection.
 import { lazy, Suspense, useEffect, useState } from 'react'
 import Intro from './intro/Intro.jsx'
+import { shouldShowIntro } from './intro/script.js'
 import { t } from './i18n/index.js'
 import { useMuseum } from './state/store.js'
 import ExhibitPanel from './ui/ExhibitPanel/ExhibitPanel.jsx'
@@ -18,7 +19,8 @@ import HowWeRemembered from './pages/HowWeRemembered.jsx' // WP17 (Malak): how t
 const MuseumCanvas = lazy(() => import('./world/MuseumCanvas.jsx'))
 
 export default function App() {
-  const [stage, setStage] = useState('intro') // 'intro' | 'museum'  (WP4 will remember "skip" via settings.introSeen)
+  // WP4: the intro plays on the first visit; skipped or finished → remembered (settings.introSeen). ?intro replays it.
+  const [stage, setStage] = useState(() => (shouldShowIntro(useMuseum.getState().settings.introSeen, window.location.search) ? 'intro' : 'museum'))
   const [hiddenRoomOpen, setHiddenRoomOpen] = useState(false)
   // WP9: the copilot page opens over the museum (visit kept). Direct link: /copilote
   const [copilotOpen, setCopilotOpen] = useState(() => /^\/copilo/.test(window.location.pathname))

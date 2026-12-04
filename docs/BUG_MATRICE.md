@@ -5,7 +5,7 @@
 ## Le projet en bref
 « Oublié mais pas perdu » est un musée 3D des réussites de l'humanité, de 2006 à 2046 : une salle par année, 53 événements réels sourcés puis 23 souvenirs du futur imaginés. **Le récit :** en 2046, une IA reconstruit la mémoire de l'humanité, qui s'efface. Le musée est sa reconstruction. **Une reconstruction n'est jamais parfaite** : quelques souvenirs sont revenus corrompus. Ce sont nos « bugs dans la matrice ».
 
-## Nombre d'incohérences : **4**
+## Nombre d'incohérences : **5**
 
 Toutes sont décrites dans `src/data/glitches.json` (une ligne par anomalie) et lues par `src/world/glitches.js`. Aucune ne clignote, aucune ne bloque la visite, et le parcours au clavier / lecteur d'écran fonctionne toujours.
 
@@ -33,6 +33,12 @@ Toutes sont décrites dans `src/data/glitches.json` (une ligne par anomalie) et 
 - **Intention :** 2020, l'année où **le temps s'est arrêté** (confinements, pandémie). Minute dit que chaque grain qui tombe est un souvenir. En 2020, les souvenirs remontent au lieu de s'écouler. En « mouvement réduit », il n'y a pas d'animation, mais le sable reste visiblement en haut.
 - **Mécanisme :** `sandUp` → `MinuteFigure.jsx` ajoute la classe `mn-glitch-up` (CSS : `animation-direction: reverse` et les quantités de sable inversées).
 
+### 5. L'année qui hésite — l'intro
+- **Où :** dans l'**intro**, quand l'IA obscure lit (et dit à voix haute) « Je vous ai envoyé jusqu'en 2046. » (rejouable avec `?intro` dans l'adresse).
+- **Ce qu'on voit :** juste après avoir été lue, l'année **2046** se change une fois en **2064**, avec un léger dédoublement de couleur, pendant un quart de seconde, puis se corrige. Une seule fois par visite.
+- **Intention :** c'est la première phrase où l'IA donne une date, et sa mémoire hésite déjà : elle inverse les deux derniers chiffres, comme en 2019. Le visiteur est prévenu dès l'entrée que cette reconstruction n'est pas fiable.
+- **Mécanisme :** `introYear` → `src/intro/Intro.jsx` (`glitchedYear()` dans `src/intro/script.js`). La voix et le texte lu par les lecteurs d'écran restent « 2046 » ; en mouvement réduit, l'anomalie reste (un seul changement, aucun clignotement).
+
 ## Pourquoi ces choix
 - **Discrètes mais identifiables :** chaque anomalie se compare à une référence visible juste à côté. Les autres statues sont à l'endroit, le bouton dit 2013, le titre dit 2019, et Minute coule normalement dans les autres salles.
 - **Naturelles dans l'univers :** ce sont des souvenirs corrompus, ce qui est exactement le récit du musée. Chacune est liée à l'histoire de son année (crise, fin du monde, pandémie).
@@ -43,10 +49,11 @@ Toutes sont décrites dans `src/data/glitches.json` (une ligne par anomalie) et 
 
 ---
 
-**English summary.** 4 anomalies, framed as memories that came back corrupted while a 2046 AI rebuilds humanity's memory:
+**English summary.** 5 anomalies, framed as memories that came back corrupted while a 2046 AI rebuilds humanity's memory:
 1. **2008:** the seed-vault statue stands on its head (the year finance turned upside down).
 2. **2012:** the next door's hover label says "Forward to 2012" (the "end of the world" year loops), while the button says 2013.
 3. **2019:** the Ebola-vaccine close-up caption reads 2091 (swapped digits).
 4. **2020:** Minute's sand flows upwards (the year time stood still).
+5. **Intro:** while the obscure AI reads "2046", the year flickers once to 2064, then corrects itself.
 
 Each one can be checked against a visible reference, has no flashing, and keeps keyboard and screen-reader use intact.

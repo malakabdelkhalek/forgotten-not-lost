@@ -77,7 +77,7 @@ export default function Room({ future, nextFuture, hasPrev, hasNext, hasSecret, 
     setEmissive(parts.prevGlow, g.glow, hasPrev ? 1.6 * k('door-prev') : 0)
     setEmissive(parts.sky, g.window, 1.25)
     for (const w of parts.windows) setEmissive(w, g.window, 1.35)
-    for (const c of parts.ceiling) setEmissive(c, g.sky, 0.22) // stand-in for light bounced off the floor and walls
+    for (const c of parts.ceiling) setEmissive(c, g.sky, 0.32) // stand-in for light bounced off the floor and walls
     setEmissive(parts.secret, SECRET, hasSecret && hoveredId === 'door-secret' ? 0.3 : 0)
   }, [parts, g, nextFuture, hasNext, hasPrev, hasSecret, hoveredId])
 

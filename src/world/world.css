@@ -1,4 +1,10 @@
 /* 3D world HUD (owner: Youssef, WP3) */
+
+/* soft photographic vignette over the 3D room: draws the eye to the centre, adds depth */
+.canvas-wrap::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(28, 20, 12, 0.32) 100%);
+}
 /* Height of Ahmed's year corridor (fixed bar at the bottom): the HUD sits above it. */
 :root { --corridor-h: 4.6rem; }
 .world-hud { position: fixed; inset: 0; pointer-events: none; z-index: 5; }
