@@ -1,0 +1,46 @@
+.year-corridor {
+  position: fixed;
+  z-index: 12;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 0.65rem 1rem calc(0.65rem + env(safe-area-inset-bottom, 0px));
+  background: rgba(13, 15, 20, 0.96);
+  border-top: 1px solid #3a3f4d;
+}
+
+.year-corridor__years {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  margin: 0;
+  padding: 0.15rem 0.15rem 0.35rem;
+  list-style: none;
+  overscroll-behavior-inline: contain;
+}
+
+.year-corridor__button {
+  min-width: 3.5rem;
+  min-height: 2.75rem;
+  padding-inline: 0.65rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.year-corridor__button[aria-current="true"] {
+  border-color: #f2c14e;
+  box-shadow: inset 0 -3px 0 #f2c14e;
+  color: #fff;
+  font-weight: 700;
+}
+
+.year-corridor__empty {
+  margin: 0;
+  color: var(--fg);
+}
+
+@media (max-width: 640px) {
+  .year-corridor {
+    padding-right: 0.5rem;
+    padding-left: 0.5rem;
+  }
+}
