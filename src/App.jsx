@@ -9,6 +9,7 @@ import ExhibitPanel from './ui/ExhibitPanel/ExhibitPanel.jsx'
 import YearCorridor from './ui/YearCorridor/YearCorridor.jsx' // WP6 (Ahmed): jump to any year
 import AccessibleView from './ui/AccessibleView/AccessibleView.jsx' // WP6 (Ahmed): text version of the museum (own toggle button)
 import Casino from './ui/Casino/Casino.jsx' // WP11: bet window (Ahmed) + odds (Malak), wired in Casino.jsx
+import { MemoryMeshCorner } from './ui/MemoryMesh/MemoryMesh.jsx' // WP20 (Malak): 3D memory map — remove this line + the <MemoryMeshCorner /> below to drop it
 import HiddenRoom from './ui/HiddenRoom/HiddenRoom.jsx' // WP15: « 20 Nuits », the secret panel in 2026
 import Mascot from './ui/Mascot/Mascot.jsx' // WP10 (Youssef): Minute, the hourglass mascot + copilot chat
 import HowCopilotWorks from './pages/HowCopilotWorks.jsx' // WP9 (Malak): copilot + « Comment marche notre copilote ? »
@@ -69,6 +70,7 @@ export default function App() {
             <AccessibleView />
             <Casino />
             <Mascot />
+            <MemoryMeshCorner lang={lang} />
             {hiddenRoomOpen && <HiddenRoom lang={lang} onClose={() => setHiddenRoomOpen(false)} />}
           </Suspense>
         )}

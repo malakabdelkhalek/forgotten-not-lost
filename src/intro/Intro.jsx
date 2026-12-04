@@ -16,6 +16,7 @@ import { canSpeak, speak, stopSpeaking } from '../audio/voice.js'
 import { flashbang, rumble } from '../audio/sfx.js'
 import { LINE_KEYS, STORY_YEAR, RUMBLE_MS, RUMBLE_WORDS, corrupt, glitchedYear, lineTiming, rumbleYear, wordAt } from './script.js'
 import './Intro.css'
+import { MemoryMeshIntro } from '../ui/MemoryMesh/MemoryMesh.jsx' // WP20 (Malak): the memory plan drifting behind the AI; remove with the line below to drop it
 
 const FADE_OUT = 700
 const FLASH_MS = 6000
@@ -183,6 +184,7 @@ export default function Intro({ lang, onDone }) {
 
       {(phase === 'chat' || phase === 'rumble') && (
         <div className="ai">
+          <MemoryMeshIntro />
           <div className="ai-top">
             <span className="ai-model"><span className="ai-dot" aria-hidden="true" />{t('intro.model', lang)}</span>
             <button type="button" className="ai-lang" onClick={() => setSetting('lang', lang === 'fr' ? 'en' : 'fr')}
