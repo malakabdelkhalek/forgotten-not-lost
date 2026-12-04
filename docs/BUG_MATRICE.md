@@ -34,10 +34,10 @@ Toutes sont décrites dans `src/data/glitches.json` (une ligne par anomalie) et 
 - **Mécanisme :** `sandUp` → `MinuteFigure.jsx` ajoute la classe `mn-glitch-up` (CSS : `animation-direction: reverse` et les quantités de sable inversées).
 
 ### 5. L'année qui hésite — l'intro
-- **Où :** dans l'**intro**, quand l'IA obscure lit « Vous avez voyagé jusqu'en 2046. Vous avez tout vu. » (rejouable avec `?intro` dans l'adresse).
+- **Où :** dans l'**intro**, quand l'IA obscure lit (et dit à voix haute) « Je vous ai envoyé jusqu'en 2046. » (rejouable avec `?intro` dans l'adresse).
 - **Ce qu'on voit :** juste après avoir été lue, l'année **2046** se change une fois en **2064**, avec un léger dédoublement de couleur, pendant un quart de seconde, puis se corrige. Une seule fois par visite.
 - **Intention :** c'est la première phrase où l'IA donne une date, et sa mémoire hésite déjà : elle inverse les deux derniers chiffres, comme en 2019. Le visiteur est prévenu dès l'entrée que cette reconstruction n'est pas fiable.
-- **Mécanisme :** `introYear` → `src/intro/Intro.jsx` (`glitchedYear()` dans `src/intro/script.js`). Le texte lu par les lecteurs d'écran reste « 2046 » ; en mouvement réduit, l'anomalie reste (un seul changement, aucun clignotement).
+- **Mécanisme :** `introYear` → `src/intro/Intro.jsx` (`glitchedYear()` dans `src/intro/script.js`). La voix et le texte lu par les lecteurs d'écran restent « 2046 » ; en mouvement réduit, l'anomalie reste (un seul changement, aucun clignotement).
 
 ## Pourquoi ces choix
 - **Discrètes mais identifiables :** chaque anomalie se compare à une référence visible juste à côté. Les autres statues sont à l'endroit, le bouton dit 2013, le titre dit 2019, et Minute coule normalement dans les autres salles.
