@@ -10,7 +10,8 @@ export const STORY_YEAR = 2046
 export const glitchedYear = (list = GLITCHES) => list.find((g) => g.type === 'introYear')?.shownYear ?? null
 
 // The time-travel rumble: the AI mumbles broken words while the years run to 2046.
-export const RUMBLE_MS = 4000
+export const RUMBLE_MS = 4400
+export const INHALE_MS = 380 // the last moment of the jump: silence, everything sucked into one point
 export const RUMBLE_WORDS = {
   fr: ['souvenir', 'mémoire', 'oublié', 'avenir', 'retour', 'signal perdu', 'qui êtes-vous', 'archive', 'effacement',
     'vingt ans', 'tout noter', 'ne pas oublier', 'erreur', 'boucle', 'lumière', 'trop tard', 'encore', 'vous étiez là',
@@ -41,3 +42,14 @@ export const wordAt = (text, charIndex) => text.slice(0, charIndex).trim().split
 
 /** Show the intro unless it was already seen/skipped; `?intro` in the URL always replays it. */
 export const shouldShowIntro = (introSeen, search = '') => /[?&]intro(=|&|$)/.test(search) || !introSeen
+
+/** Per-sentence prosody, so the AI does not read every line on the same flat tone: very short lines
+ *  land a bit slower (weight), the closing "Entrez. Souvenez-vous." is the slowest, the P.S. lighter. */
+export function prosody(key, text) {
+  if (key === 'intro.ps') return { rate: 1.06, pitch: 1.1 }
+  if (key === 'intro.line9') return { rate: 0.9, pitch: 0.96 }
+  const words = text.trim().split(/\s+/).length
+  if (words <= 4) return { rate: 0.95, pitch: 1 }
+  if (words >= 7) return { rate: 1.04, pitch: 1 }
+  return { rate: 1, pitch: 1 }
+}

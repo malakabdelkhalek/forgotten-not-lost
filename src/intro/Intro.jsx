@@ -13,8 +13,8 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { t } from '../i18n/index.js'
 import { useMuseum } from '../state/store.js'
 import { canSpeak, speak, stopSpeaking } from '../audio/voice.js'
-import { flashbang, rumble } from '../audio/sfx.js'
-import { LINE_KEYS, STORY_YEAR, RUMBLE_MS, RUMBLE_WORDS, corrupt, glitchedYear, lineTiming, rumbleYear, wordAt } from './script.js'
+import { flashbang, hum, riser } from '../audio/sfx.js'
+import { LINE_KEYS, STORY_YEAR, RUMBLE_MS, INHALE_MS, RUMBLE_WORDS, corrupt, glitchedYear, lineTiming, prosody, rumbleYear, wordAt } from './script.js'
 import './Intro.css'
 import { MemoryMeshIntro } from '../ui/MemoryMesh/MemoryMesh.jsx' // WP20 (Malak): the memory plan drifting behind the AI; remove with the line below to drop it
 
@@ -38,6 +38,10 @@ export default function Intro({ lang, onDone }) {
   const [shown, setShown] = useState(0)
   const [out, setOut] = useState(false)
   const [glitch, setGlitch] = useState(false)
+  const [progress, setProgress] = useState(0) // 0 → 1 through the jump: drives shake, tunnel, tears
+  const [inhale, setInhale] = useState(false)
+  const [tears, setTears] = useState([]) // screen tears during the jump
+  const humStop = useRef(() => {})
   const glitched = useRef(false)
   const storyRef = useRef(null)
   const voiceRef = useRef(voice)
@@ -48,11 +52,12 @@ export default function Intro({ lang, onDone }) {
     setSetting('introSeen', true)
     onDone()
   }, [onDone, setSetting])
-  useEffect(() => () => stopSpeaking(), [])
+  useEffect(() => () => { stopSpeaking(); humStop.current() }, [])
 
   // 1 → the AI "thinks", types its reply (and says it), then the rumble.
   const ask = (text) => {
     if (asked !== null) return
+    if (voiceRef.current && !reduced) humStop.current = hum() // it heard you
     setAsked(text.trim() || '…')
     setValue('')
   }
@@ -63,9 +68,14 @@ export default function Intro({ lang, onDone }) {
     timers.push(setTimeout(() => setReply(''), 300))
     const start = reduced ? 300 : 500
     timers.push(setTimeout(() => { if (voiceRef.current) speak(full, { lang, role: 'ai' }) }, start))
+    let at = start // types like someone hesitating: a beat after the "…"
     if (reduced) timers.push(setTimeout(() => setReply(full), start))
-    else for (let i = 1; i <= full.length; i++) timers.push(setTimeout(() => setReply(full.slice(0, i)), start + i * 32))
-    timers.push(setTimeout(() => setPhase('rumble'), start + full.length * (reduced ? 0 : 32) + 500))
+    else for (let i = 1; i <= full.length; i++) {
+      at += full[i - 1] === '…' ? 520 : 34
+      const shown = full.slice(0, i)
+      timers.push(setTimeout(() => setReply(shown), at))
+    }
+    timers.push(setTimeout(() => setPhase('rumble'), at + (reduced ? 900 : 650)))
     return () => timers.forEach(clearTimeout)
   }, [asked]) // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -82,18 +92,34 @@ export default function Intro({ lang, onDone }) {
         size: rand(0.8, 1.6 + 2.6 * p), rot: rand(-14, 14), dur: rand(0.8, 1.7),
       }])
     }, reduced ? 450 : 105)
-    const years = setInterval(() => setYear(rumbleYear((performance.now() - t0) / RUMBLE_MS)), 60)
-    let stopDrone = () => {}
+    const years = setInterval(() => {
+      const p = Math.min(1, (performance.now() - t0) / RUMBLE_MS)
+      setYear(rumbleYear(p)); setProgress(p)
+    }, 60)
+    // screen tears: thin bands of the screen that invert and slip sideways, more and more often
+    let tearId = 0
+    const tearTimers = []
+    const tear = () => {
+      const p = (performance.now() - t0) / RUMBLE_MS
+      if (p > 1) return
+      setTears((ts) => [...ts.slice(-5), { id: tearId++, top: rand(0, 95), h: rand(0.3, 1.2 + 4 * p), dx: rand(-40, 40) * (0.3 + p) }])
+      tearTimers.push(setTimeout(tear, rand(60, 420) * (1 - 0.8 * p)))
+    }
+    if (!reduced) tearTimers.push(setTimeout(tear, 350))
+    humStop.current()
+    let stopRiser = () => {}
     const timers = []
     if (voiceRef.current) {
-      stopDrone = rumble(RUMBLE_MS)
+      stopRiser = riser(RUMBLE_MS, INHALE_MS)
       for (let k = 0; k < 6; k++) {
         const words = Array.from({ length: 2 + Math.floor(Math.random() * 3) }, () => pick(pool)).join(', ')
         speak(words, { lang, role: 'ai', queue: k > 0, rate: rand(1.3, 2.1), pitch: rand(0.1, 1.9), volume: 0.85 })
       }
     }
-    timers.push(setTimeout(() => { stopSpeaking(); stopDrone(); setPhase('flash') }, RUMBLE_MS))
-    return () => { clearInterval(spawn); clearInterval(years); timers.forEach(clearTimeout); stopDrone() }
+    // the inhale: voices cut, everything is sucked into one point, a breath of silence... then the flash
+    timers.push(setTimeout(() => { stopSpeaking(); setInhale(true); setTears([]) }, RUMBLE_MS - INHALE_MS))
+    timers.push(setTimeout(() => { setPhase('flash') }, RUMBLE_MS))
+    return () => { clearInterval(spawn); clearInterval(years); timers.forEach(clearTimeout); tearTimers.forEach(clearTimeout); stopRiser() }
   }, [phase]) // eslint-disable-line react-hooks/exhaustive-deps
 
   // 3 → the flashbang, then black.
@@ -138,7 +164,7 @@ export default function Intro({ lang, onDone }) {
     after(readEnd, () => { readDone = true; end() })
     if (spoken) {
       after(60, () => speak(text, {
-        lang, role: 'ai',
+        lang, role: 'ai', scale: prosody(LINE_KEYS[line], text),
         onboundary: (e) => { if (alive && (!e.name || e.name === 'word')) setShown((s) => Math.max(s, wordAt(text, e.charIndex) + 1)) },
         onend: () => { if (!alive) return; voiceDone = true; setShown(words.length); end() },
       }))
@@ -179,11 +205,12 @@ export default function Intro({ lang, onDone }) {
   const isPS = LINE_KEYS[line] === 'intro.ps'
 
   return (
-    <section className={`intro intro-${phase}${reduced ? ' is-reduced' : ''}`} aria-labelledby="intro-title">
+    <section className={`intro intro-${phase}${reduced ? ' is-reduced' : ''}${inhale ? ' is-inhale' : ''}`} aria-labelledby="intro-title"
+      style={{ '--p': progress, '--amp': 0.4 + 3.2 * progress }}>
       <h1 id="intro-title" className="visually-hidden">{t('app.title', lang)}</h1>
 
       {(phase === 'chat' || phase === 'rumble') && (
-        <div className="ai">
+        <div className={`ai${asked !== null ? ' is-heard' : ''}`}>
           <MemoryMeshIntro />
           <div className="ai-top">
             <span className="ai-model"><span className="ai-dot" aria-hidden="true" />{t('intro.model', lang)}</span>
@@ -229,7 +256,11 @@ export default function Intro({ lang, onDone }) {
 
           {phase === 'rumble' && (
             <div className="rumble" aria-hidden="true">
-              <div className="rumble-year">{year}</div>
+              <div className="rumble-tunnel" />
+              <div key={year} className="rumble-year">{year}</div>
+              {tears.map((x) => (
+                <span key={x.id} className="rumble-tear" style={{ top: `${x.top}%`, height: `${x.h}%`, '--dx': `${x.dx}px` }} />
+              ))}
               {flying.map((w) => (
                 <span key={w.id} className="rumble-word"
                   style={{ left: `${w.x}%`, top: `${w.y}%`, fontSize: `${w.size}rem`, '--rot': `${w.rot}deg`, animationDuration: `${w.dur}s` }}>
@@ -237,7 +268,8 @@ export default function Intro({ lang, onDone }) {
                 </span>
               ))}
               <div className="rumble-scan" />
-              <div className="rumble-light" style={{ animationDuration: `${RUMBLE_MS}ms` }} />
+              <div className="rumble-light" style={{ animationDuration: `${RUMBLE_MS - INHALE_MS}ms` }} />
+              <div className="rumble-point" />
             </div>
           )}
         </div>
