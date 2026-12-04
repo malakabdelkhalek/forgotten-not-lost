@@ -112,6 +112,8 @@ export default function HowCopilotWorks({ lang = 'fr', onClose }) {
           <ul>{[1, 2, 3, 4, 5].map((n) => <li key={n}>{t(`copilot.limits.${n}`, lang)}</li>)}</ul>
         </section>
 
+        <p><button type="button" className="copilot-close" onClick={() => window.dispatchEvent(new CustomEvent('museum:open-page', { detail: 'future' }))}>{t('hwr.open', lang)}</button></p>
+
         <section aria-labelledby="cw-degraded"><h2 id="cw-degraded">{t('copilot.degraded.heading', lang)}</h2><p>{t('copilot.degraded.text', lang)}</p></section>
       </div>
     </div>
