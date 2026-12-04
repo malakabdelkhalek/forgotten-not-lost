@@ -46,3 +46,10 @@
 
 .topbar-copilot { border-color: #c48bff; }
 .hwr-page { z-index: 80; }
+
+/* Phones: short label in the top bar */
+.copilot-short { display: none; }
+@media (max-width: 640px) {
+  .copilot-long { display: none; }
+  .copilot-short { display: inline; }
+}
