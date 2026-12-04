@@ -32,8 +32,9 @@ function Room({ room, theme, dim, hovered, opened, selectedYear, onHover, onPick
     const float = still ? 0 : Math.sin(clock.elapsedTime * 0.6 + phase) * 0.04
     target.set(room.pos[0], room.pos[1] + float + (hovered ? 0.12 : 0), room.pos[2])
     g.current.position.lerp(target, damp(6, dt))
-    const s = opened ? 1.85 : hovered ? 1.1 : 1
-    g.current.scale.lerp(target.set(s, opened ? 1.2 : s, s), damp(7, dt))
+    const base = mode === 'branch' ? 1.6 : 1   // WP24: bigger glass rooms in the panel's branch, so it reads as 3D
+    const s = (opened ? 1.85 : hovered ? 1.1 : 1) * base
+    g.current.scale.lerp(target.set(s, opened ? 1.2 * base : s, s), damp(7, dt))
     const spin = still ? 0 : hovered || opened ? 0.35 : 0.06
     g.current.rotation.y += dt * spin
   })
@@ -127,13 +128,13 @@ function Link({ l, theme, dim, bright, still }) {
  * points. Grabbing the view (OrbitControls 'start') ends the flight at once: the visitor stays in control.
  * In drift mode (intro, corner) the camera slowly orbits the framed centre.
  */
-function Director({ shot, still, drift = 0 }) {
+function Director({ shot, still, drift = 0, lift = 0.45 }) {
   const { camera, controls, size } = useThree()
   const goal = useRef(null)
   const flying = useRef(false)
   const angle = useRef(0)
   const tmp = useMemo(() => new THREE.Vector3(), [])
-  const offset = (a, d) => new THREE.Vector3(Math.sin(a) * 0.87 + 0.2 * Math.cos(a), 0.45, Math.cos(a) * 0.87 - 0.2 * Math.sin(a)).multiplyScalar(d)
+  const offset = (a, d) => new THREE.Vector3(Math.sin(a) * 0.87 + 0.2 * Math.cos(a), lift, Math.cos(a) * 0.87 - 0.2 * Math.sin(a)).multiplyScalar(d)
   useEffect(() => {
     const { center, size: s } = frame(shot.points)
     const aspect = Math.max(0.6, size.width / Math.max(1, size.height))
@@ -196,10 +197,11 @@ export default function MeshScene({ mesh, focus = null, mode = 'full', theme = '
 
   const defaultShot = useMemo(() => {
     const pts = focus && mode !== 'intro' ? mesh.memories.filter((m) => focus.has(m.id)).map((m) => m.pos) : mesh.memories.map((m) => m.pos)
-    return { key: `${mode}:${[...(focus || [])].sort().join(',')}`, points: pts, distance: mode === 'intro' ? 0.82 : mode === 'mini' ? 0.7 : mode === 'branch' ? 1.2 : 1.1 }
+    return { key: `${mode}:${[...(focus || [])].sort().join(',')}`, points: pts, distance: mode === 'intro' ? 0.82 : mode === 'mini' ? 0.7 : mode === 'branch' ? 0.85 : 1.1 }
   }, [mesh, focus, mode])
-  const minY = Math.min(...mesh.memories.map((m) => m.pos[1])) - 0.9
-  const center = frame(mesh.memories.map((m) => m.pos)).center
+  const ground = (mode === 'branch' && memories.length ? memories : mesh.memories).map((m) => m.pos)
+  const minY = Math.min(...ground.map((p) => p[1])) - 0.9
+  const center = frame(ground).center
 
   return (
     <div ref={wrap} style={{ position: 'absolute', inset: 0 }}>
@@ -222,8 +224,8 @@ export default function MeshScene({ mesh, focus = null, mode = 'full', theme = '
         <Memory key={m.id} m={m} theme={theme} dim={isDim(m.id)} hovered={hoverMem === m.id} selected={selectedId === m.id}
           onHover={labels ? setHoverMem : () => {}} onPick={(x) => onPickMemory?.(x)} labels={labels} still={still} title={title} big={mode === 'branch'} portal={wrap} />
       ))}
-      {(mode === 'full' || mode === 'intro') && (
-        <ContactShadows position={[center[0], minY, center[2]]} scale={44} blur={2.8} far={8}
+      {(mode === 'full' || mode === 'intro' || mode === 'branch') && (
+        <ContactShadows position={[center[0], minY, center[2]]} scale={mode === 'branch' ? 18 : 44} blur={2.8} far={8}
           opacity={theme === 'light' ? 0.22 : 0.35} color={theme === 'light' ? '#8f7bd6' : '#000000'} />
       )}
       {mode === 'full' && (
@@ -232,9 +234,9 @@ export default function MeshScene({ mesh, focus = null, mode = 'full', theme = '
       )}
       {mode === 'branch' && (
         <OrbitControls makeDefault enablePan={false} enableZoom={false} enableDamping dampingFactor={0.08} rotateSpeed={0.4}
-          minPolarAngle={0.5} maxPolarAngle={1.35} />
+          minPolarAngle={0.5} maxPolarAngle={1.35} autoRotate={!still} autoRotateSpeed={0.7} />
       )}
-      <Director shot={shot || defaultShot} still={still} drift={mode === 'intro' ? 0.045 : mode === 'mini' ? 0.025 : 0} />
+      <Director shot={shot || defaultShot} still={still} drift={mode === 'intro' ? 0.045 : mode === 'mini' ? 0.025 : 0} lift={mode === 'branch' ? 0.8 : 0.45} />
     </Canvas>
     </div>
   )

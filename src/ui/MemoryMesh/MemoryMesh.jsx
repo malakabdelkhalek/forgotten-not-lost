@@ -130,6 +130,12 @@ export function MemoryMeshCorner({ lang = 'fr', showButton = true }) {
     const near = mesh.links.filter((l) => l.from === m.id || l.to === m.id).map((l) => (l.from === m.id ? l.b : l.a))
     fly([m.pos, ...near], near.length ? 0.85 : 2.4)
   }
+  // WP24: « spawn » in a room of the branch you are looking at (only rooms with a discovered memory of it)
+  const enterRoom = (y) => {
+    const st = useMuseum.getState()
+    close()
+    st.selectEvent(null); st.setYear(y)
+  }
   const go = (m) => {
     const st = useMuseum.getState()
     close()
@@ -221,6 +227,30 @@ export function MemoryMeshCorner({ lang = 'fr', showButton = true }) {
               </ul>
             </nav>
           )}
+
+          {openYear && !selected && (() => {
+            const known = mesh.memories.filter((m) => m.year === openYear && focus.has(m.id) && m.state !== 'blur')
+            const lost = mesh.memories.filter((m) => m.year === openYear && focus.has(m.id) && m.state === 'blur').length
+            return (
+              <article className="mm-card mm-room-card" aria-live="polite">
+                <p className="mm-card-meta"><span className="mm-card-year">{openYear}</span><span>{t('mesh.roomCard', lang)}</span></p>
+                <h3>{t('mesh.roomTitle', lang, { year: openYear })}</h3>
+                {known.length > 0 ? (
+                  <>
+                    <p>{t('mesh.roomKnown', lang, { n: known.length })}</p>
+                    <ul className="mm-room-known">{known.map((m) => <li key={m.id}>{field(m.event, 'title', lang)}</li>)}</ul>
+                  </>
+                ) : <p>{t(lost ? 'mesh.roomOnlyLost' : 'mesh.roomOffBranch', lang)}</p>}
+                <div className="mm-card-actions">
+                  {known.length > 0 && openYear !== year && (
+                    <button type="button" className="mm-go" onClick={() => enterRoom(openYear)}>{t('mesh.enterRoom', lang, { year: openYear })}</button>
+                  )}
+                  {openYear === year && <span className="mm-here">{t('mesh.roomHere', lang)}</span>}
+                  <button type="button" onClick={() => setOpenYear(null)}>{t('mesh.cardClose', lang)}</button>
+                </div>
+              </article>
+            )
+          })()}
 
           {selected && (
             <article className={`mm-card is-${selected.state}`} aria-live="polite">

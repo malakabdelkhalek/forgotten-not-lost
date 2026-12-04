@@ -21,7 +21,7 @@ const MuseumCanvas = lazy(() => import('./world/MuseumCanvas.jsx'))
 
 export default function App() {
   // WP4: the intro plays on the first visit; skipped or finished → remembered (settings.introSeen). ?intro replays it.
-  const [stage, setStage] = useState(() => (shouldShowIntro(useMuseum.getState().settings.introSeen, window.location.search) ? 'intro' : 'museum'))
+  const [stage, setStage] = useState(() => (shouldShowIntro(useMuseum.getState().settings.introSeen, window.location.search) || /^\/intro\/?$/.test(window.location.pathname) ? 'intro' : 'museum'))
   const [hiddenRoomOpen, setHiddenRoomOpen] = useState(false)
   // WP9: the copilot page opens over the museum (visit kept). Direct link: /copilote
   const [copilotOpen, setCopilotOpen] = useState(() => /^\/copilo/.test(window.location.pathname))
@@ -41,7 +41,7 @@ export default function App() {
     const p = window.location.pathname.replace(/\/+$/, '') || '/'
     if (/^\/(a-propos|about)$/.test(p)) return 'about'
     if (/^\/credits$/.test(p)) return 'credits'
-    if (p === '/' || /^\/(copilote?|copilot|futur|index\.html)$/.test(p)) return null
+    if (p === '/' || /^\/(copilote?|copilot|futur|intro|index\.html)$/.test(p)) return null
     return 'notfound'
   })
   const closePage = () => {

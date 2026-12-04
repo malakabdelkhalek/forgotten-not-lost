@@ -189,7 +189,8 @@ body .copilot-facts div { background: var(--paper-3); border-color: var(--rule);
 body .copilot-jury button, body .copilot-page button { background: var(--paper-3); color: var(--ink); border-color: var(--rule-2); }
 
 /* ───────── About · Credits ───────── */
-body .page-overlay-bar { background: rgba(246, 240, 230, 0.94); border-bottom-color: var(--rule); }
+body .page-overlay:not(.is-notfound) .page-overlay-bar { background: rgba(246, 240, 230, 0.94); border-bottom-color: var(--rule); }
+body .page-overlay.is-notfound .page-overlay-bar { background: transparent; border-bottom: 0; }
 body .page-overlay button { background: var(--paper-3); color: var(--ink); border-color: var(--rule-2); }
 body .page-overlay-tabs button[aria-current='page'] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 body .about-eyebrow, body .credits-eyebrow { color: var(--brass); }
