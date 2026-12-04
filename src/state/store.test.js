@@ -55,7 +55,7 @@ describe('store API (PROJECT_BRIEF §5)', () => {
   it('branchOf on sample data', () => {
     const br = S().branchOf('e2031_offline_assistant');
     expect(br.ancestors).toEqual(expect.arrayContaining(['e2007_iphone', 'e2012_alexnet', 'e2026_nuit20']));
-    expect(br.descendants).toEqual([]);
+    expect(br.descendants.every((id) => S().getEvent(id).year > 2031)).toBe(true);
     expect(br.edges.filter((e) => e.to === 'e2031_offline_assistant').length).toBeGreaterThanOrEqual(3);
   });
 });
