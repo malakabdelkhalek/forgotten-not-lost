@@ -14,7 +14,8 @@ const EVENTS = require('../src/data/events.json')
 const EDGES = require('../src/data/edges.json')
 
 export const MODEL = 'claude-haiku-5-5'
-export const MAX_TOKENS = 400
+// Room for the model's hidden reasoning + a short JSON answer (400 was cut off in real runs).
+export const MAX_TOKENS = 1500
 const RATE = { windowMs: 60_000, max: 8 }   // per IP, per server instance (best effort)
 
 export function createHandler({ client = null, events = EVENTS, edges = EDGES, now = () => Date.now() } = {}) {
@@ -68,7 +69,10 @@ export function createHandler({ client = null, events = EVENTS, edges = EDGES, n
       })
       const textOut = (msg.content || []).filter((b) => b.type === 'text').map((b) => b.text).join('')
       const reply = parseReply(textOut, ctx)
-      if (!reply) return degraded('empty-reply')
+      if (!reply || msg.stop_reason === 'max_tokens') {
+        console.error('copilot: unusable reply', msg.stop_reason, (msg.content || []).map((b) => b.type).join(','))
+        return degraded(msg.stop_reason === 'max_tokens' ? 'cut-off' : 'empty-reply')
+      }
       return res.status(200).json({ ...reply, degraded: false, aiCalls: 1 })
     } catch (err) {
       console.error('copilot: AI call failed', err?.status || '', err?.name || '')   // never log the key or the question

@@ -162,7 +162,7 @@
   "copilot.facts.notSent.k": "Ce qui n'est pas envoyé",
   "copilot.facts.notSent.v": "Pas de compte, pas de nom, pas de cookie, pas d'historique de visite. Votre adresse IP sert seulement à compter vos questions pendant 1 minute (anti-abus), en mémoire, jamais enregistrée.",
   "copilot.facts.size.k": "Limites techniques",
-  "copilot.facts.size.v": "Réponse de 400 tokens maximum (2 à 4 phrases). 8 questions par minute et par visiteur.",
+  "copilot.facts.size.v": "Réponse de 2 à 4 phrases (sortie plafonnée à 1 500 tokens). 8 questions par minute et par visiteur.",
   "copilot.facts.security.k": "Sécurité",
   "copilot.facts.security.v": "La clé de l'API reste sur le serveur (variable d'environnement). Le navigateur ne la voit jamais.",
   "copilot.limits.heading": "Limites connues",

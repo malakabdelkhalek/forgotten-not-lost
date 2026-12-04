@@ -78,6 +78,12 @@ describe('api/copilot', () => {
     expect(res.body.answer).toMatch(/AlphaGo/)
     if (old) process.env.ANTHROPIC_API_KEY = old
   })
+  it('cut-off reply → degraded mode, not half a sentence', async () => {
+    const client = { messages: { create: vi.fn(async () => ({ stop_reason: 'max_tokens', content: [{ type: 'text', text: '{"answer": "CRISPR matters because' }] })) } }
+    const res = fakeRes()
+    await createHandler({ client })(post({ question: 'CRISPR' }), res)
+    expect(res.body).toMatchObject({ degraded: true, reason: 'cut-off' })
+  })
   it('AI error → degraded mode', async () => {
     const client = { messages: { create: vi.fn(async () => { throw new Error('boom') }) } }
     const res = fakeRes()
