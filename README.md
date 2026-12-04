@@ -92,11 +92,11 @@ Copilot (optional locally): create `.env.local` with `ANTHROPIC_API_KEY=...` (as
 - [ ] Complete product: content, visual identity, working engine, presentation (About page)
 
 ### C. Défi « Data Detective : peut-on faire confiance à ce résultat ? » — BGH Experts & Conseils
-From the chosen result (predicted year of a future event), the user can:
-- [ ] View the **source data or calculation rule** behind the result
-- [ ] **Replay an inconsistency** (missing / inconsistent / duplicate data) and **compare** initial vs. corrected result
-- [ ] **Accept** the correction **or leave it flagged** — choice **and reason** stay viewable (decision log)
-- [ ] Integrated in the national project (one result + one control is enough)
+Result: the **predicted year of a future memory**. Open a future memory → exhibit panel → « 🔎 Comment le sait-on ? ». Details and test path: [docs/DATA_DETECTIVE.md](docs/DATA_DETECTIVE.md).
+- [x] View the **source data or calculation rule** behind the result (parents, real 2006–2026 links of the domain, median gap, computation, confidence; recomputed live from our data)
+- [x] **Replay an inconsistency** (missing / inconsistent / duplicate data) and **compare** initial vs. corrected result (3 real anomalies found in our data, e.g. 2031 → 2034, + a duplicate replay)
+- [x] **Accept** the correction **or leave it flagged** — choice **and reason** stay viewable (decision log, saved in the browser)
+- [x] Integrated in the national project (on every future exhibit)
 - Judged on: integration, clarity of proof, correctness of the shown effect, user decision & traceability.
 
 ### D. Défi « Copilote Responsable » — École Polytechnique de Sousse

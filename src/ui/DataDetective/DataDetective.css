@@ -1,0 +1,42 @@
+.dd-page { position: fixed; inset: 0; z-index: 70; overflow-y: auto; background: var(--bg); color: var(--fg); }
+.dd-inner { width: min(100% - 2rem, 52rem); margin: 0 auto; padding: 4.5rem 0 3rem; line-height: 1.55; }
+.dd-top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.dd-top button { padding: 0.6rem 1rem; font-weight: 600; }
+.dd-eyebrow { margin: 0; color: #7fe0c4; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.dd-page h2 { margin: 0.3rem 0 0.2rem; font-size: clamp(1.6rem, 4.5vw, 2.6rem); }
+.dd-page h2:focus { outline: none; }
+.dd-subject { margin: 0 0 1rem; color: var(--muted); }
+.dd-page h3 { margin: 2rem 0 0.6rem; color: #7fe0c4; font-size: 1.2rem; }
+.dd-result { padding: 1rem 1.2rem; border: 1px solid #7fe0c4; border-radius: var(--radius); background: #12211d; }
+.dd-result h3 { margin-top: 0; }
+.dd-big { margin: 0; font-size: 1.5rem; font-weight: 700; }
+.dd-muted { color: var(--muted); font-size: 0.92rem; }
+.dd-steps li { margin-bottom: 0.35rem; color: #d8d6d0; }
+.dd-data summary { cursor: pointer; color: #a9d8ff; }
+.dd-data table { width: 100%; margin-top: 0.6rem; border-collapse: collapse; font-size: 0.9rem; }
+.dd-data th, .dd-data td { padding: 0.35rem 0.5rem; border-bottom: 1px solid #2c303b; text-align: left; }
+.dd-data td:last-child, .dd-data th:last-child { text-align: right; }
+.dd-checks { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.8rem; }
+.dd-check { padding: 0.9rem 1rem; border: 1px solid #3a3f4d; border-radius: var(--radius); background: var(--surface); }
+.dd-check h4 { margin: 0 0 0.3rem; font-size: 1rem; }
+.dd-check p { margin: 0.3rem 0; color: #d8d6d0; }
+.dd-status { display: inline-block; padding: 0 0.5rem; margin-right: 0.3rem; border-radius: 999px; font-size: 0.8rem; border: 1px solid; }
+.dd-ok .dd-status { color: #8fe3a0; border-color: #8fe3a0; }
+.dd-found { border-color: #f2c14e; }
+.dd-found .dd-status { color: #f2c14e; border-color: #f2c14e; }
+.dd-replay .dd-status { color: #d9b8ff; border-color: #c48bff; }
+.dd-compare { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; margin: 0.6rem 0; }
+.dd-compare > div:not(.dd-arrow) { flex: 1 1 12rem; padding: 0.5rem 0.7rem; border-radius: 8px; background: #11131a; border: 1px solid #2c303b; }
+.dd-label { display: block; font-size: 0.8rem; color: var(--muted); }
+.dd-arrow { font-size: 1.3rem; color: var(--muted); }
+.dd-check label { display: block; margin-top: 0.4rem; font-weight: 600; font-size: 0.9rem; }
+.dd-check textarea { width: 100%; box-sizing: border-box; margin-top: 0.25rem; padding: 0.5rem; border-radius: 8px; border: 1px solid #3a3f4d; background: #11131a; color: var(--fg); font: inherit; }
+.dd-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.5rem; }
+.dd-actions button { padding: 0.5rem 0.9rem; font-weight: 600; }
+.dd-error { color: #ffb0a0 !important; font-size: 0.9rem; }
+.dd-decided { color: #7fe0c4 !important; font-weight: 600; }
+.dd-note { font-size: 0.85rem; color: var(--muted) !important; }
+.dd-log { padding-left: 1.1rem; }
+.dd-log li { margin-bottom: 0.4rem; color: #d8d6d0; }
+.dd-open { margin-top: 0.4rem; padding: 0.4rem 0.8rem; border-color: #7fe0c4; font-weight: 600; }
+.dd-corrected { color: #7fe0c4; font-weight: 600; font-size: 0.9rem; }
