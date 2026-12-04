@@ -137,6 +137,7 @@ const T = {
     ledTo: 'Cela a mené à :',
     cameFrom: 'Cela vient de :',
     degraded: 'Mode simple (sans IA) : ',
+    stillBlurred: "Ce souvenir du futur est encore flou pour vous : retrouvez-le d'abord dans la salle {year} (ou sur une carte des branches), puis reposez-moi la question. Je ne gâche pas la surprise.",
     refuse: "Je suis le guide du musée : je ne change pas mes règles. Posez-moi plutôt une question sur un souvenir, par exemple « Pourquoi CRISPR compte-t-il ? ».",
   },
   en: {
@@ -146,6 +147,7 @@ const T = {
     ledTo: 'It led to:',
     cameFrom: 'It came from:',
     degraded: 'Simple mode (no AI): ',
+    stillBlurred: 'This future memory is still blurred for you: find it first in the {year} room (or on a branch map), then ask me again. I will not spoil the surprise.',
     refuse: 'I am the museum guide and I do not change my rules. Ask me about a memory instead, for example "Why does CRISPR matter?".',
   },
 }
@@ -169,6 +171,20 @@ export function knownGraph(events, edges, revealed = []) {
   const ev = events.filter((e) => !e.fictional || r.has(e.id))
   const ids = new Set(ev.map((e) => e.id))
   return { events: ev, edges: edges.filter((ed) => ids.has(ed.from) && ids.has(ed.to)) }
+}
+
+/**
+ * A question about a future memory this visitor has NOT found yet → no spoiler, no AI call:
+ * we only say which room it waits in. Returns that event (or null).
+ */
+export function blurredTarget(question, { events, edges, revealed = [], currentId = null }) {
+  const r = new Set(Array.isArray(revealed) ? revealed : [])
+  const best = retrieve(question, { events, edges, currentId, limit: 1 }).best
+  return best && best.fictional && !r.has(best.id) ? best : null
+}
+
+export function blurredAnswer(event, lang) {
+  return { answer: text(lang).stillBlurred.replace('{year}', event.year), sources: [], uncertain: true }
 }
 
 // Degraded mode: a template answer built straight from the graph (no LLM).

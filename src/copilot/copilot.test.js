@@ -120,6 +120,17 @@ describe('api/copilot', () => {
     expect(sent).toMatch(/e2030_a_sickle_cell_gene/)
     expect(knownGraph(events, edges, ['nope']).events.every((e) => !e.fictional)).toBe(true)
   })
+  it('a question about a memory not found yet → where to find it, no spoiler, 0 AI call', async () => {
+    const client = fakeClient('{"answer":"ok","sources":[],"uncertain":false}')
+    let res = fakeRes()
+    await createHandler({ client })(post({ question: "Qu'est-il arrivé après l'assistant hors ligne de 2031 ?" }, '6.6.6.1'), res)
+    expect(client.messages.create).not.toHaveBeenCalled()
+    expect(res.body.answer).toMatch(/salle 2031/)
+    expect(res.body.answer).not.toMatch(/assistant/i)
+    res = fakeRes()
+    await createHandler({ client })(post({ question: "Qu'est-il arrivé après l'assistant hors ligne de 2031 ?", revealed: ['e2031_offline_assistant'] }, '6.6.6.2'), res)
+    expect(client.messages.create).toHaveBeenCalledTimes(1)
+  })
   it('rejects GET, empty and too long questions', async () => {
     const h = createHandler({ client: fakeClient('{}') })
     let res = fakeRes(); await h({ method: 'GET', headers: {} }, res); expect(res.code).toBe(405)
