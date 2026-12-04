@@ -11,6 +11,7 @@ import Casino from './ui/Casino/Casino.jsx' // WP11: bet window (Ahmed) + odds (
 import HiddenRoom from './ui/HiddenRoom/HiddenRoom.jsx' // WP15: « 20 Nuits », the secret panel in 2026
 import Mascot from './ui/Mascot/Mascot.jsx' // WP10 (Youssef): Minute, the hourglass mascot + copilot chat
 import HowCopilotWorks from './pages/HowCopilotWorks.jsx' // WP9 (Malak): copilot + « Comment marche notre copilote ? »
+import PageOverlay from './pages/PageOverlay.jsx' // WP21 (Malak): About / Credits / themed 404
 import HowWeRemembered from './pages/HowWeRemembered.jsx' // WP17 (Malak): how the future was made
 
 // Three.js is heavy: load the 3D world only after the intro (fast first paint, eco-friendlier).
@@ -32,8 +33,24 @@ export default function App() {
     setFutureOpen(false)
     if (/^\/futur/.test(window.location.pathname)) window.history.replaceState(null, '', '/')
   }
+  // WP21: About (/a-propos), Credits (/credits) and a themed 404 for any unknown address.
+  const [page, setPage] = useState(() => {
+    const p = window.location.pathname.replace(/\/+$/, '') || '/'
+    if (/^\/(a-propos|about)$/.test(p)) return 'about'
+    if (/^\/credits$/.test(p)) return 'credits'
+    if (p === '/' || /^\/(copilote?|copilot|futur|index\.html)$/.test(p)) return null
+    return 'notfound'
+  })
+  const closePage = () => {
+    setPage(null)
+    if (window.location.pathname !== '/' && !/^\/(copilo|futur)/.test(window.location.pathname)) window.history.replaceState(null, '', '/')
+  }
   useEffect(() => {
-    const open = (e) => { if (e.detail === 'future') setFutureOpen(true); if (e.detail === 'copilot') setCopilotOpen(true) }
+    const open = (e) => {
+      if (e.detail === 'future') setFutureOpen(true)
+      if (e.detail === 'copilot') setCopilotOpen(true)
+      if (e.detail === 'about' || e.detail === 'credits') setPage(e.detail)
+    }
     window.addEventListener('museum:open-page', open)
     return () => window.removeEventListener('museum:open-page', open)
   }, [])
@@ -49,6 +66,9 @@ export default function App() {
         <div className="topbar-actions">
           <button type="button" className="topbar-copilot" title={t('copilot.openHint', lang)} aria-label={t('copilot.open', lang)} onClick={() => setCopilotOpen(true)}>
             <span className="copilot-long">{t('copilot.open', lang)}</span><span className="copilot-short" aria-hidden="true">{t('copilot.openShort', lang)}</span>
+          </button>
+          <button type="button" className="topbar-about" aria-label={t('about.eyebrow', lang)} onClick={() => setPage('about')}>
+            <span className="about-long">{t('about.eyebrow', lang)}</span><span className="about-short" aria-hidden="true">ⓘ</span>
           </button>
           <button type="button" onClick={() => setSetting('lang', lang === 'fr' ? 'en' : 'fr')} lang={lang === 'fr' ? 'en' : 'fr'}>
             {t('lang.switch', lang)}
@@ -73,6 +93,7 @@ export default function App() {
       </main>
       {copilotOpen && <HowCopilotWorks lang={lang} onClose={closeCopilot} />}
       {futureOpen && <HowWeRemembered lang={lang} onClose={closeFuture} />}
+      {page && <PageOverlay page={page} lang={lang} onChange={setPage} onClose={closePage} />}
     </>
   )
 }

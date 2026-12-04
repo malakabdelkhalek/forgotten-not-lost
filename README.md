@@ -87,7 +87,7 @@ Copilot (optional locally): create `.env.local` with `ANTHROPIC_API_KEY=...` (as
 - [ ] The 5 défis registered by the team leader (done before 21:30)
 - [ ] Team contact details filled in (name, email, address) for prizes
 - [ ] Production under an **open licence** → `LICENSE` (MIT code) + content CC BY 4.0
-- [ ] **Royalty-free resources only**, all listed on the **Credits** page
+- [ ] **Royalty-free resources only**, all listed on the **Credits** page (top bar « À propos » → « Crédits », or `/credits`)
 - [ ] Any special tools used are reachable remotely (no local-only dependency)
 
 ### B. Sujet 2026 — the museum (main jury, no published grid)
@@ -96,7 +96,7 @@ Copilot (optional locally): create `.env.local` with `ANTHROPIC_API_KEY=...` (as
 - [ ] **Open to all, accessible to as many people as possible** (Accessible mode, keyboard, contrast, reduced motion, skip intro)
 - [ ] Inspiring, hopeful tone (crises shown with how they were overcome)
 - [ ] Uses the story: obscure AI → 2046 → fading memories
-- [ ] Complete product: content, visual identity, working engine, presentation (About page)
+- [ ] Complete product: content, visual identity, working engine, presentation (About page: top bar « À propos », or `/a-propos`; themed 404 « La maison oublie toujours » on any unknown address)
 
 ### C. Défi « Data Detective : peut-on faire confiance à ce résultat ? » — BGH Experts & Conseils
 Result: the **predicted year of a future memory**. Open a future memory → exhibit panel → « 🔎 Comment le sait-on ? ». Details and test path: [docs/DATA_DETECTIVE.md](docs/DATA_DETECTIVE.md).
