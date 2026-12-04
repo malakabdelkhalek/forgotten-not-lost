@@ -1,0 +1,47 @@
+.copilot-page {
+  position: fixed; inset: 0; z-index: 60; overflow-y: auto;
+  background: var(--bg); color: var(--fg);
+}
+.copilot-inner { width: min(100% - 2rem, 52rem); margin: 0 auto; padding: 5rem 0 3rem; line-height: 1.6; }
+.copilot-top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.copilot-eyebrow { margin: 0; color: var(--accent); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.copilot-page h1 { margin: 0.3rem 0 0.6rem; font-size: clamp(1.8rem, 5vw, 3rem); }
+.copilot-page h1:focus { outline: none; }
+.copilot-lead { font-size: 1.1rem; color: var(--fg); }
+.copilot-page h2 { margin: 2.2rem 0 0.6rem; font-size: 1.3rem; color: var(--accent); }
+.copilot-page section > p, .copilot-page li { color: #d8d6d0; }
+
+.copilot-try { margin-top: 1.5rem; padding: 1.2rem; border: 1px solid #c48bff; border-radius: var(--radius); background: #171425; }
+.copilot-try h2 { margin-top: 0; color: #d9b8ff; }
+.copilot-context { color: var(--muted); font-size: 0.95rem; }
+.copilot-try label { display: block; margin-bottom: 0.4rem; font-weight: 600; }
+.copilot-row { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.copilot-row input {
+  flex: 1 1 16rem; padding: 0.75rem 0.9rem; border-radius: var(--radius);
+  border: 1px solid #3a3f4d; background: var(--surface); color: var(--fg); font: inherit;
+}
+.copilot-row button, .copilot-close { padding: 0.75rem 1.1rem; font-weight: 600; }
+.copilot-jury-label { margin: 1rem 0 0.4rem; color: var(--muted); font-size: 0.95rem; }
+.copilot-jury { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.4rem; }
+.copilot-jury button { width: 100%; text-align: left; padding: 0.6rem 0.8rem; }
+.copilot-tag {
+  display: inline-block; margin-right: 0.4rem; padding: 0 0.45rem; border-radius: 999px;
+  background: #2b2540; color: #d9b8ff; font-size: 0.8rem; font-weight: 700;
+}
+.copilot-answer { margin-top: 1rem; min-height: 2rem; }
+.copilot-text { font-size: 1.05rem; color: var(--fg); white-space: pre-wrap; }
+.copilot-badges { display: flex; gap: 0.4rem; flex-wrap: wrap; margin: 0 0 0.5rem; }
+.badge { padding: 0.1rem 0.55rem; border-radius: 999px; border: 1px solid #525866; font-size: 0.82rem; color: var(--fg); }
+.badge-ai { border-color: #7cc4ff; color: #a9d8ff; }
+.badge-simple { border-color: #f2c14e; color: #f2c14e; }
+.badge-guard { border-color: #c48bff; color: #d9b8ff; }
+.badge-unsure { border-color: #ff9f7a; color: #ffbfa6; }
+.copilot-sources-h { margin: 0.6rem 0 0.2rem; color: var(--muted); font-size: 0.9rem; }
+.copilot-sources { margin: 0; padding-left: 1.2rem; font-size: 0.95rem; }
+
+.copilot-facts { display: grid; gap: 0.6rem; margin: 0; }
+.copilot-facts div { padding: 0.7rem 0.9rem; border: 1px solid #3a3f4d; border-radius: var(--radius); background: var(--surface); }
+.copilot-facts dt { font-weight: 700; color: var(--fg); }
+.copilot-facts dd { margin: 0.2rem 0 0; color: #d8d6d0; }
+
+.topbar-copilot { border-color: #c48bff; }
