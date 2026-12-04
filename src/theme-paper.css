@@ -1,0 +1,211 @@
+/* WP23 — « Étiquettes de musée » (owner: Malak, agreed with Youssef and Ahmed).
+   One look for everything around the 3D room: warm paper, dark ink, brass for the real past,
+   lavender for the imagined future — like the labels next to real exhibits.
+   Places with their own identity keep it: the intro, the casino table, the hidden room, the 404.
+   To remove the whole look: delete `import './theme-paper.css'` in src/main.jsx.
+   Every rule starts with `body` so it wins over component styles loaded later (lazy chunks). */
+
+:root {
+  --paper: #f6f0e6; --paper-2: #eee5d6; --paper-3: #fffbf4;
+  --ink: #2b251d; --ink-2: #554b3e; --ink-3: #74685a;
+  --rule: rgba(43, 37, 29, 0.14); --rule-2: rgba(43, 37, 29, 0.26);
+  --brass: #8a6320; --brass-2: #c9a35a; --brass-soft: #f1e1bd;
+  --lav: #6551b5; --lav-2: #a796e8; --lav-soft: #ebe5fc;
+  --sage: #2c7560; --rose: #a3404f;
+  --label-shadow: 0 1px 0 rgba(255, 255, 255, 0.75) inset, 0 14px 34px -18px rgba(43, 30, 10, 0.55);
+}
+
+/* Inside these places the app tokens become paper tokens, so text and buttons follow. */
+body .topbar, body .world-hud, body .year-corridor, body .exhibit-panel, body .dd-page, body .copilot-page,
+body .page-overlay, body .accessible-view.is-active {
+  --bg: var(--paper); --fg: var(--ink); --muted: var(--ink-3); --surface: var(--paper-3);
+  --accent: var(--brass); --focus: #4153c8;
+}
+
+/* ───────── top bar: brand · room · actions ───────── */
+body .topbar {
+  min-height: 3.1rem; padding: 0.45rem 1rem; color: var(--ink);
+  background: rgba(246, 240, 230, 0.9); border-bottom: 1px solid var(--rule);
+  backdrop-filter: blur(12px) saturate(1.1);
+}
+body .topbar .brand { font-weight: 700; letter-spacing: 0.01em; font-size: 0.98rem; }
+body .topbar-actions { gap: 0.4rem; align-items: center; }
+body .topbar button {
+  border-radius: 999px; border: 1px solid var(--rule-2); background: var(--paper-3); color: var(--ink);
+  padding: 0.4rem 0.85rem; font-size: 0.88rem; font-weight: 600; line-height: 1.2;
+}
+body .topbar button:hover { background: #fff; border-color: var(--ink-3); }
+body .topbar .topbar-copilot { border-color: var(--lav-2); color: var(--lav); }
+body .topbar .topbar-plan { border-color: var(--brass-2); color: var(--brass); }
+body .topbar button[aria-pressed='true'] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+/* the room's name: a paper tab just under the bar (centred inside the bar on wide screens) */
+body .world-hud { z-index: 11; }
+body .room-title {
+  position: fixed; top: 3.55rem; left: 1rem; transform: none; display: flex; align-items: center; gap: 0.5rem;
+  pointer-events: none; padding: 0.3rem 0.8rem; border-radius: 4px 999px 999px 4px;
+  background: rgba(255, 251, 244, 0.94); border: 1px solid var(--rule); border-left: 4px solid var(--ink); box-shadow: var(--label-shadow);
+}
+body .room-title h1 { margin: 0; font-size: 0.95rem; font-weight: 700; letter-spacing: 0.05em; color: var(--ink); text-shadow: none; }
+body .badge-future {
+  font-size: 0.72rem; padding: 0.1rem 0.5rem; border-radius: 999px; font-weight: 700;
+  color: var(--lav); background: var(--lav-soft); border: 1px solid var(--lav-2);
+}
+@media (min-width: 1440px) {
+  body .room-title { top: 0; left: 50%; transform: translateX(-50%); height: 3.1rem; padding: 0; background: none; border: 0; box-shadow: none; }
+}
+@media (max-width: 1100px) { body .topbar .brand { display: none; } }
+@media (max-width: 640px) {
+  body .topbar { padding: 0.45rem 0.6rem; justify-content: flex-end; }
+  body .topbar-actions { gap: 0.3rem; }
+  body .topbar button { padding: 0.36rem 0.6rem; font-size: 0.8rem; }
+  body .room-title { left: 0.6rem; top: 3.4rem; }
+  body .room-title h1 { font-size: 0.85rem; }
+}
+body .topbar .short { display: none; }
+@media (max-width: 760px) { body .topbar .long { display: none; } body .topbar .short { display: inline; } }
+
+/* the floating « Mode accessible » button is now « Version texte » in the top bar */
+body .accessible-view.accessible-view .accessible-view__toolbar { display: none; }
+body .accessible-view.is-active { inset: 3.1rem 0 0 0; padding-bottom: 6rem; background: var(--paper); }
+/* the mascot steps aside while the text version is open */
+body:has(.accessible-view.is-active) .mascot { display: none; }
+
+/* ───────── in the room: labels, not widgets ───────── */
+body .hover-label {
+  top: 4.4rem; background: var(--paper-3); color: var(--ink); border: 1px solid var(--rule);
+  box-shadow: var(--label-shadow); font-size: 0.9rem; font-weight: 600;
+}
+body .focus-caption {
+  background: var(--paper-3); color: var(--ink); border: 1px solid var(--rule); border-left: 4px solid var(--brass);
+  box-shadow: var(--label-shadow); font-size: 1rem; border-radius: 4px 12px 12px 4px;
+}
+body .focus-year { color: var(--brass); font-weight: 800; }
+
+body .viewpoint-nav { width: min(820px, calc(100% - 2rem)); gap: 0.55rem; }
+body .vp-switch {
+  gap: 0; padding: 0.2rem; border-radius: 999px; background: rgba(255, 251, 244, 0.94);
+  border: 1px solid var(--rule); box-shadow: var(--label-shadow);
+}
+body .vp-switch button { border: 0; background: transparent; color: var(--ink); border-radius: 999px; padding: 0.35rem 0.75rem; font-size: 1.05rem; }
+body .vp-switch button:hover { background: var(--paper-2); }
+body .vp-name { min-width: 8.5rem; background: none; color: var(--ink); font-weight: 700; font-size: 0.92rem; padding: 0.3rem 0.4rem; }
+body .here-list { gap: 0.45rem; }
+body .here-list button {
+  background: var(--paper-3); color: var(--ink); border: 1px solid var(--rule); border-left: 4px solid var(--brass);
+  border-radius: 4px 999px 999px 4px; padding: 0.45rem 0.95rem; font-size: 0.9rem; font-weight: 600; box-shadow: var(--label-shadow);
+}
+body .here-list button:hover { background: #fff; }
+body .here-list .is-ghost { border-left-color: var(--lav-2); border-style: dashed; border-left-style: solid; color: var(--lav); font-style: normal; }
+body .here-list .is-door { border-left-color: var(--ink-3); color: var(--ink-2); }
+body .here-list .is-secret { border-left-color: var(--lav); color: var(--lav); }
+body .here-list .muted, body .overflow-note {
+  background: rgba(255, 251, 244, 0.9); color: var(--ink-2); border: 1px solid var(--rule);
+}
+body .viewpoint-nav > button { background: var(--paper-3); color: var(--ink); border: 1px solid var(--rule); border-radius: 999px; box-shadow: var(--label-shadow); font-weight: 600; }
+
+/* ───────── the timeline at the bottom ───────── */
+body .year-corridor {
+  background: rgba(246, 240, 230, 0.95); border-top: 1px solid var(--rule); backdrop-filter: blur(12px);
+  padding-top: 0.45rem; padding-bottom: calc(0.45rem + env(safe-area-inset-bottom, 0px));
+}
+body .year-corridor__years { gap: 0.15rem; padding-bottom: 0.2rem; }
+body .year-corridor__button {
+  min-width: 3rem; min-height: 2.4rem; padding-inline: 0.5rem; border: 0; border-radius: 999px;
+  background: transparent; color: var(--ink-2); font-size: 0.86rem; font-weight: 600;
+}
+body .year-corridor__button:hover { background: var(--paper-2); color: var(--ink); }
+body .year-corridor__button[data-decade] { color: var(--ink); font-weight: 800; }
+body .year-corridor__button[data-era='future'] { color: var(--lav); }
+body .year-corridor__button[aria-current='true'] { background: var(--ink); color: var(--paper); box-shadow: none; border: 0; }
+body .year-corridor__button[aria-current='true'][data-era='future'] { background: var(--lav); }
+:root { --corridor-h: 3.6rem; }
+
+/* ───────── exhibit label (panel) ───────── */
+body .exhibit-panel {
+  background: var(--paper); color: var(--ink); border: 1px solid var(--rule); border-radius: 6px 18px 18px 18px;
+  box-shadow: 0 24px 60px -24px rgba(43, 30, 10, 0.6); padding: 1.1rem 1.2rem 1.2rem; gap: 0.7rem;
+  top: 3.7rem;
+}
+body .exhibit-year { color: var(--ink); background: var(--brass-soft); border: 1px solid var(--brass-2); border-radius: 4px; }
+body .exhibit-kind { color: var(--ink-3); }
+body .exhibit-close { border-radius: 999px; background: var(--paper-3); color: var(--ink); border: 1px solid var(--rule-2); }
+body .exhibit-title { font-size: 1.45rem; letter-spacing: -0.01em; color: var(--ink); }
+body .fiction-badge { border-color: var(--lav-2); color: var(--lav); background: var(--lav-soft); }
+body .fiction-range { color: var(--ink-3); }
+body .exhibit-summary { color: var(--ink-2); line-height: 1.6; }
+body .exhibit-sources { color: var(--ink-3); }
+body .exhibit-sources a { color: var(--lav); }
+body .exhibit-branch { border-top: 1px solid var(--rule); }
+body .exhibit-branch h3 { color: var(--ink); font-size: 0.95rem; }
+body .exhibit-panel .why-btn { border-color: var(--lav-2); color: var(--lav); background: var(--paper-3); border-radius: 999px; }
+body .exhibit-panel .dd-open { border-color: var(--sage); color: var(--sage); background: var(--paper-3); border-radius: 999px; }
+body .exhibit-panel .why-badge { border-color: var(--lav-2); color: var(--lav); }
+body .exhibit-panel .why-unsure { border-color: var(--rose); color: var(--rose); }
+body .exhibit-panel .why-calls { border-color: var(--rule-2); color: var(--ink-3); }
+body .exhibit-panel .why-muted { color: var(--ink-3); }
+body .exhibit-panel .why-link { background: var(--paper-3); color: var(--ink); border-color: var(--rule-2); border-radius: 999px; }
+body .exhibit-panel .why-how { color: var(--lav); }
+body .exhibit-panel .dd-corrected { color: var(--sage); }
+body .exhibit-panel .mm-branch-view { border-color: var(--rule); }
+body .exhibit-panel .mm-branch-list button { background: var(--paper-3); color: var(--ink); border-color: var(--rule); }
+body .exhibit-panel .mm-branch-list button.is-future { border-left-color: var(--lav-2); }
+body .exhibit-panel .mm-branch-open { background: var(--paper-3); color: var(--lav); border-color: var(--lav-2); }
+/* 2D fallback map (no WebGL): softer ground */
+body .exhibit-panel .branch-scroll { background: var(--paper-2); border-color: var(--rule); }
+body .exhibit-panel .map-info { background: var(--paper-3); color: var(--ink-2); border-color: var(--rule); }
+body .exhibit-panel .branch-legend { color: var(--ink-3); }
+
+/* ───────── Data Detective ───────── */
+body .dd-eyebrow, body .dd-page h3 { color: var(--sage); }
+body .dd-subject, body .dd-muted { color: var(--ink-3); }
+body .dd-result { background: #eef4ef; border-color: #a9cdbf; }
+body .dd-steps li, body .dd-check p, body .dd-log li { color: var(--ink-2); }
+body .dd-data summary { color: var(--lav); }
+body .dd-data th, body .dd-data td { border-color: var(--rule); }
+body .dd-check { background: var(--paper-3); border-color: var(--rule); border-radius: 6px 14px 14px 14px; }
+body .dd-ok .dd-status { color: var(--sage); border-color: var(--sage); }
+body .dd-found { border-color: var(--brass-2); }
+body .dd-found .dd-status { color: var(--brass); border-color: var(--brass-2); }
+body .dd-replay .dd-status { color: var(--lav); border-color: var(--lav-2); }
+body .dd-compare > div:not(.dd-arrow) { background: var(--paper-2); border-color: var(--rule); }
+body .dd-check textarea { background: #fff; color: var(--ink); border-color: var(--rule-2); }
+body .dd-error { color: var(--rose) !important; }
+body .dd-decided { color: var(--sage) !important; }
+body .dd-open { border-color: var(--sage); }
+
+/* ───────── copilot page + « comment nous nous sommes souvenus du futur » ───────── */
+body .copilot-page section > p, body .copilot-page li, body .copilot-facts dd { color: var(--ink-2); }
+body .copilot-try { background: var(--lav-soft); border-color: var(--lav-2); }
+body .copilot-try h2 { color: var(--lav); }
+body .copilot-row input { background: #fff; color: var(--ink); border-color: var(--rule-2); }
+body .copilot-tag { background: #fff; color: var(--lav); border: 1px solid var(--lav-2); }
+body .copilot-text { color: var(--ink); }
+body .copilot-page .badge { border-color: var(--rule-2); color: var(--ink-2); }
+body .copilot-page .badge-ai, body .copilot-page .badge-guard { border-color: var(--lav-2); color: var(--lav); }
+body .copilot-page .badge-simple { border-color: var(--brass-2); color: var(--brass); }
+body .copilot-page .badge-unsure { border-color: var(--rose); color: var(--rose); }
+body .copilot-facts div { background: var(--paper-3); border-color: var(--rule); }
+body .copilot-jury button, body .copilot-page button { background: var(--paper-3); color: var(--ink); border-color: var(--rule-2); }
+
+/* ───────── About · Credits ───────── */
+body .page-overlay-bar { background: rgba(246, 240, 230, 0.94); border-bottom-color: var(--rule); }
+body .page-overlay button { background: var(--paper-3); color: var(--ink); border-color: var(--rule-2); }
+body .page-overlay-tabs button[aria-current='page'] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+body .about-eyebrow, body .credits-eyebrow { color: var(--brass); }
+body .about-nav, body .about-stack-list li, body .about-detail-list li, body .about-challenge-list li, body .credits-license-note, body .credits-table thead th {
+  background: var(--paper-3); border-color: var(--rule);
+}
+body .about-nav a, body .credits-table a { color: var(--lav); }
+body .about-section p, body .credits-heading p:last-child, body .credits-empty { color: var(--ink-2); }
+body .credits-table-wrap, body .credits-table th, body .credits-table td { border-color: var(--rule); }
+body .credits-table caption { color: var(--ink); }
+body .credits-license-note { border-left-color: var(--brass-2); }
+
+/* ───────── text version (accessible mode) ───────── */
+body .accessible-view.is-active { color: var(--ink); }
+body .accessible-view__content h2, body .accessible-view__event, body .accessible-view__event details { border-color: var(--rule); }
+body .accessible-view__event { background: var(--paper-3); }
+body .accessible-view__fiction { color: var(--lav); }
+body .accessible-view.is-active button { background: var(--paper-3); color: var(--ink); border-color: var(--rule-2); }
+body .accessible-view.is-active .accessible-view__skip { color: var(--lav); background: var(--paper-3); padding: 0.2rem 0.5rem; border-radius: 6px; }

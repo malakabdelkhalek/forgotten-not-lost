@@ -416,5 +416,9 @@
   "mesh.openHere": "Ouvrir dans le plan des souvenirs",
   "pages.tabs": "Pages d'information",
   "pages.credits": "Crédits",
-  "pages.close": "Fermer"
+  "pages.close": "Fermer",
+  "topbar.plan": "Plan",
+  "topbar.text": "Version texte",
+  "topbar.textShort": "Texte",
+  "topbar.textLabel": "Version texte du musée (accessible)"
 }
