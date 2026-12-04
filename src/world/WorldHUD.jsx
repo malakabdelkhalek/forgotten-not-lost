@@ -6,6 +6,7 @@ import { useMuseum } from '../state/store.js'
 import { t, field } from '../i18n/index.js'
 import { useCamera } from './cameraStore.js'
 import { DOORS } from './layout.js'
+import { shownEventYear, shownNextYear } from './glitches.js'
 
 const isTyping = (el) => el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT' || el.isContentEditable)
 
@@ -61,7 +62,7 @@ export default function WorldHUD({ room, actions }) {
   const hoverText = hovered
     ? exhibitLabel(hovered)
     : hoveredId === 'door-prev' ? t('world.doorPrev', lang, { year: room.prevYear })
-    : hoveredId === 'door-next' ? t('world.doorNext', lang, { year: room.nextYear })
+    : hoveredId === 'door-next' ? t('world.doorNext', lang, { year: shownNextYear(room.year, room.nextYear) }) // WP14 anomaly
     : hoveredId === 'door-secret' ? t('world.doorHidden', lang) : null
 
   const focusedEx = focus && room.exhibits.find((e) => e.event.id === focus.id)
@@ -77,7 +78,7 @@ export default function WorldHUD({ room, actions }) {
 
       {focusedEx && (
         <div className="focus-caption" role="status" aria-live="polite">
-          <span className="focus-year">{focusedEx.event.year}</span>
+          <span className="focus-year">{shownEventYear(focusedEx.event) /* WP14 anomaly */}</span>
           <span>{focusedEx.state === 'revealable' ? t('world.forgottenHint', lang) : field(focusedEx.event, 'title', lang)}</span>
         </div>
       )}

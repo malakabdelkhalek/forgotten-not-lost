@@ -1,0 +1,30 @@
+[
+  {
+    "id": "g1_upside_down",
+    "type": "upsideDown",
+    "year": 2008,
+    "eventId": "e2008_seed_vault",
+    "note": "In 2008, the year the world's finances turned upside down, the seed-vault statue stands on its head, its plinth balanced in the air."
+  },
+  {
+    "id": "g2_door_loop",
+    "type": "doorLoop",
+    "year": 2012,
+    "shownYear": 2012,
+    "note": "In 2012, the year the world was supposed to end, the next door claims to lead to 2012 again (it still opens on 2013)."
+  },
+  {
+    "id": "g3_year_swap",
+    "type": "yearSwap",
+    "year": 2019,
+    "eventId": "e2019_ervebo",
+    "shownYear": 2091,
+    "note": "Walking up to the 2019 Ebola vaccine, its caption reads 2091: two digits swapped by a tired memory."
+  },
+  {
+    "id": "g4_sand_up",
+    "type": "sandUp",
+    "year": 2020,
+    "note": "In 2020, the year time stood still, Minute's sand flows upwards."
+  }
+]
