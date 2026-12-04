@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from 'vitest'
 import events from '../data/events.json'
 import edges from '../data/edges.json'
-import { knownGraph, looksLikeInjection, retrieve, outOfMemory, templateAnswer, parseReply, buildUserMessage, tokenize } from './core.js'
+import { knownGraph, looksLikeInjection, retrieve, outOfMemory, templateAnswer, parseReply, buildUserMessage, tokenize, blurredTarget } from './core.js'
 import { createHandler, MODEL, MAX_TOKENS } from '../../api/copilot.js'
 
 function fakeRes() {
@@ -130,6 +130,12 @@ describe('api/copilot', () => {
     res = fakeRes()
     await createHandler({ client })(post({ question: "Qu'est-il arrivé après l'assistant hors ligne de 2031 ?", revealed: ['e2031_offline_assistant'] }, '6.6.6.2'), res)
     expect(client.messages.create).toHaveBeenCalledTimes(1)
+  })
+  it('a vague question is not mistaken for a hidden memory (needs a clear match)', () => {
+    for (const q of ['Tell me about the future', "Quel futur pour l'eau ?", "Pourquoi le musée s'arrête en 2046 ?"]) {
+      expect(blurredTarget(q, { events, edges, revealed: [] })).toBeNull()
+    }
+    expect(blurredTarget("Qu'est-il arrivé après l'assistant hors ligne de 2031 ?", { events, edges, revealed: [] })?.id).toBe('e2031_offline_assistant')
   })
   it('rejects GET, empty and too long questions', async () => {
     const h = createHandler({ client: fakeClient('{}') })

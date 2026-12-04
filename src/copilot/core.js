@@ -180,7 +180,15 @@ export function knownGraph(events, edges, revealed = []) {
 export function blurredTarget(question, { events, edges, revealed = [], currentId = null }) {
   const r = new Set(Array.isArray(revealed) ? revealed : [])
   const best = retrieve(question, { events, edges, currentId, limit: 1 }).best
-  return best && best.fictional && !r.has(best.id) ? best : null
+  if (!best || !best.fictional || r.has(best.id)) return null
+  // Only when the question is clearly about THIS memory: it is the open exhibit, or the question
+  // shares 2+ words with it, or names its year + 1 shared word. A vague question ("tell me about
+  // the future", "why does the museum stop in 2046?") falls through to the normal, spoiler-free answer.
+  if (best.id === currentId) return best
+  const q = new Set(tokenize(question))
+  const shared = new Set(tokenize(eventText(best)).filter((w) => q.has(w))).size
+  const namesYear = yearsIn(question).includes(best.year)
+  return shared >= 2 || (namesYear && shared >= 1) ? best : null
 }
 
 export function blurredAnswer(event, lang) {
