@@ -5,6 +5,7 @@ import Intro from './intro/Intro.jsx'
 import { t } from './i18n/index.js'
 import { useMuseum } from './state/store.js'
 import ExhibitPanel from './ui/ExhibitPanel/ExhibitPanel.jsx'
+import HowCopilotWorks from './pages/HowCopilotWorks.jsx' // WP9 (Malak): copilot + « Comment marche notre copilote ? »
 
 // Three.js is heavy: load the 3D world only after the intro (fast first paint, eco-friendlier).
 const MuseumCanvas = lazy(() => import('./world/MuseumCanvas.jsx'))
@@ -12,6 +13,12 @@ const MuseumCanvas = lazy(() => import('./world/MuseumCanvas.jsx'))
 export default function App() {
   const [stage, setStage] = useState('intro') // 'intro' | 'museum'  (WP4 will remember "skip" via settings.introSeen)
   const [hiddenRoomOpen, setHiddenRoomOpen] = useState(false)
+  // WP9: the copilot page opens over the museum (visit kept). Direct link: /copilote
+  const [copilotOpen, setCopilotOpen] = useState(() => /^\/copilo/.test(window.location.pathname))
+  const closeCopilot = () => {
+    setCopilotOpen(false)
+    if (/^\/copilo/.test(window.location.pathname)) window.history.replaceState(null, '', '/')
+  }
   const lang = useMuseum((s) => s.settings.lang)
   const setSetting = useMuseum((s) => s.setSetting)
   useEffect(() => { document.documentElement.lang = lang }, [lang])
@@ -22,6 +29,9 @@ export default function App() {
       <header className="topbar">
         <span className="brand">{t('app.title', lang)}</span>
         <div className="topbar-actions">
+          <button type="button" className="topbar-copilot" title={t('copilot.openHint', lang)} onClick={() => setCopilotOpen(true)}>
+            {t('copilot.open', lang)}
+          </button>
           {stage === 'museum' && (
             <button type="button" disabled title="WP6 (Ahmed)">{t('museum.accessibleMode', lang)}</button>
           )}
@@ -54,6 +64,7 @@ export default function App() {
           </Suspense>
         )}
       </main>
+      {copilotOpen && <HowCopilotWorks lang={lang} onClose={closeCopilot} />}
     </>
   )
 }
