@@ -1,4 +1,6 @@
 /* 3D world HUD (owner: Youssef, WP3) */
+/* Height of Ahmed's year corridor (fixed bar at the bottom): the HUD sits above it. */
+:root { --corridor-h: 4.6rem; }
 .world-hud { position: fixed; inset: 0; pointer-events: none; z-index: 5; }
 .world-hud button, .world-hud a, .world-hud ul { pointer-events: auto; }
 
@@ -22,7 +24,7 @@
 }
 
 .focus-caption {
-  position: absolute; left: 1rem; bottom: 8.5rem; max-width: min(520px, calc(100% - 2rem));
+  position: absolute; left: 1rem; bottom: calc(8.5rem + var(--corridor-h)); max-width: min(520px, calc(100% - 2rem));
   display: flex; gap: 0.8rem; align-items: baseline;
   background: rgba(10, 11, 15, 0.8); border-left: 3px solid var(--accent); padding: 0.7rem 1rem;
   border-radius: 0 var(--radius) var(--radius) 0; font-size: 1.1rem;
@@ -30,7 +32,7 @@
 .focus-year { color: var(--accent); font-variant-numeric: tabular-nums; }
 
 .viewpoint-nav {
-  position: absolute; left: 50%; bottom: 1rem; transform: translateX(-50%);
+  position: absolute; left: 50%; bottom: calc(1rem + var(--corridor-h)); transform: translateX(-50%);
   width: min(900px, calc(100% - 2rem));
   display: flex; flex-direction: column; align-items: center; gap: 0.6rem;
 }
@@ -60,5 +62,17 @@ kbd { font-size: 0.75em; opacity: 0.7; margin-left: 0.4rem; }
 
 @media (max-width: 600px) {
   .room-title { top: 3.2rem; }
-  .focus-caption { bottom: 10rem; font-size: 1rem; }
+  .focus-caption { bottom: calc(10rem + var(--corridor-h)); font-size: 1rem; }
 }
+
+/* Other overlays that sat on the bottom edge move above the year corridor. */
+.dev-picker { bottom: calc(1rem + var(--corridor-h)) !important; }
+.exhibit-panel { bottom: calc(1rem + var(--corridor-h)) !important; }
+@media (max-width: 640px) { .exhibit-panel { bottom: calc(0.5rem + var(--corridor-h)) !important; } }
+/* Keep the centred HUD clear of the accessible-mode toggle (bottom right, above the corridor). */
+.viewpoint-nav { width: min(760px, calc(100% - 22rem)); }
+@media (max-width: 900px) {
+  .viewpoint-nav { width: calc(100% - 2rem); }
+  .accessible-view:not(.is-active) .accessible-view__toolbar { top: 3.9rem; bottom: auto; right: 0.5rem; }
+}
+.accessible-view.is-active { padding-bottom: calc(2rem + var(--corridor-h)); } /* last events stay above the corridor */

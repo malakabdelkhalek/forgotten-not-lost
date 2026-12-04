@@ -22,6 +22,8 @@ export default function WorldHUD({ room, actions }) {
 
   useEffect(() => {
     const onKey = (e) => {
+      // Skip keys another control already used (e.g. ← → inside the year corridor) and the accessible text view.
+      if (e.defaultPrevented || useMuseum.getState().settings.accessibleMode) return
       if (isTyping(document.activeElement) || e.altKey || e.ctrlKey || e.metaKey) return
       if (e.key === 'ArrowLeft') { turn(-1); e.preventDefault() }
       else if (e.key === 'ArrowRight') { turn(1); e.preventDefault() }
