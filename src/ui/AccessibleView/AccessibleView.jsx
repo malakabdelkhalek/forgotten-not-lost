@@ -63,7 +63,7 @@ export default function AccessibleView() {
     }
 
     return (
-      <li key={id}>
+      <li key={id} tabIndex="-1">
         <span>{t('accessibleView.branchEvent', lang, {
           year: event.year,
           title: field(event, 'title', lang),
@@ -88,7 +88,7 @@ export default function AccessibleView() {
     const descendants = branch.descendants.filter((id) => id !== event.id && isVisible(id))
 
     return (
-      <li key={event.id} className="accessible-view__event">
+      <li key={event.id} className="accessible-view__event" tabIndex="-1">
         <article>
           <h3>{field(event, 'title', lang)}</h3>
           <p>{field(event, 'summary', lang)}</p>
