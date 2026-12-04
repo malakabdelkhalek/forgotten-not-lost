@@ -71,7 +71,7 @@
       "https://en.wikipedia.org/wiki/IPhone_(1st_generation)"
     ],
     "image": null,
-    "model": null,
+    "model": "/models/objects/e2007_iphone.glb",
     "fictional": false,
     "year_range": null,
     "confidence": null
@@ -109,7 +109,7 @@
       "https://www.npr.org/2008/02/26/38254288/doomsday-seed-vault-opens"
     ],
     "image": null,
-    "model": null,
+    "model": "/models/objects/e2008_seed_vault.glb",
     "fictional": false,
     "year_range": null,
     "confidence": null
@@ -167,7 +167,7 @@
       "https://bitcoin.org/bitcoin.pdf"
     ],
     "image": null,
-    "model": null,
+    "model": "/models/objects/e2009_bitcoin.glb",
     "fictional": false,
     "year_range": null,
     "confidence": null
@@ -262,7 +262,7 @@
       "https://www.nobelprize.org/prizes/chemistry/2020/press-release/"
     ],
     "image": null,
-    "model": null,
+    "model": "/models/objects/e2012_crispr.glb",
     "fictional": false,
     "year_range": null,
     "confidence": null
@@ -378,7 +378,7 @@
       "https://www.planetary.org/articles/20151221-spacex-rtf-sticks-landing"
     ],
     "image": null,
-    "model": null,
+    "model": "/models/objects/e2015_falcon9_landing.glb",
     "fictional": false,
     "year_range": null,
     "confidence": null
@@ -455,7 +455,7 @@
       "https://www.nature.com/articles/nature16961"
     ],
     "image": null,
-    "model": null,
+    "model": "/models/objects/e2016_alphago.glb",
     "fictional": false,
     "year_range": null,
     "confidence": null
@@ -666,7 +666,7 @@
       "https://www.qualcomm.com/news/onq/2021/03/journey-mars-how-our-collaboration-jet-propulsion-laboratory-fostered-innovation"
     ],
     "image": null,
-    "model": null,
+    "model": "/models/objects/e2021_ingenuity.glb",
     "fictional": false,
     "year_range": null,
     "confidence": null
@@ -705,7 +705,7 @@
       "https://science.nasa.gov/missions/webb/nasas-webb-reveals-steamy-atmosphere-of-distant-planet-in-detail/"
     ],
     "image": null,
-    "model": null,
+    "model": "/models/objects/e2022_jwst.glb",
     "fictional": false,
     "year_range": null,
     "confidence": null
