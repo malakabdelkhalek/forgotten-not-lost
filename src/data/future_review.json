@@ -1,0 +1,79 @@
+{
+  "model": "claude-haiku-5-5",
+  "runs": [
+    {
+      "date": "2026-12-04",
+      "ai_calls": 22,
+      "candidates": 22,
+      "kept": 16
+    },
+    {
+      "date": "2026-12-04",
+      "ai_calls": 16,
+      "candidates": 8,
+      "kept": 6,
+      "note": "run launched twice by mistake: the first 8 answers were overwritten, never reviewed"
+    }
+  ],
+  "hand_written": [
+    "e2031_offline_assistant"
+  ],
+  "rejected": [
+    {
+      "id": "e2040_locally_brewed_antivenom_reaches",
+      "year": 2040,
+      "title_fr": "Un antivenin fabriqué sur place, au plus près des patients",
+      "title_en": "Locally brewed antivenom reaches rural clinics",
+      "reason": "repeat"
+    },
+    {
+      "id": "e2042_nurses_trained_to_audit",
+      "year": 2042,
+      "title_fr": "Des infirmières formées à auditer l'IA au chevet des patients",
+      "title_en": "Nurses trained to audit medical AI at the bedside",
+      "reason": "place"
+    },
+    {
+      "id": "e2046_the_first_patients_treated",
+      "year": 2046,
+      "title_fr": "Les premiers patients soignés à Dakar deviennent adultes",
+      "title_en": "The first patients treated in Dakar reach adulthood",
+      "reason": "weak"
+    },
+    {
+      "id": "e2046_antivenoms_tailored_to_each",
+      "year": 2046,
+      "title_fr": "Des antivenins adaptés à chaque région",
+      "title_en": "Antivenoms tailored to each region",
+      "reason": "repeat"
+    },
+    {
+      "id": "e2046_insulin_pumps_with_machine",
+      "year": 2046,
+      "title_fr": "Pompes à insuline à logiciel vérifié par preuve",
+      "title_en": "Insulin pumps with machine-verified software",
+      "reason": "repeat"
+    },
+    {
+      "id": "e2046_an_open_test_set",
+      "year": 2046,
+      "title_fr": "Un jeu d'essai ouvert en langues locales pour auditer les outils de santé",
+      "title_en": "An open test set in local languages for auditing health tools",
+      "reason": "repeat"
+    },
+    {
+      "id": "e2046_formally_verified_infusion_pumps",
+      "year": 2046,
+      "title_fr": "Pompes à perfusion au logiciel vérifié dans les îles du Pacifique",
+      "title_en": "Formally verified infusion pumps reach Pacific island hospitals",
+      "reason": "repeat"
+    },
+    {
+      "id": "e2046_a_low_cost_potency",
+      "year": 2046,
+      "title_fr": "Un test de puissance peu coûteux pour vérifier les antidotes en clinique",
+      "title_en": "A low-cost potency test lets rural clinics check antidote batches",
+      "reason": "weak"
+    }
+  ]
+}

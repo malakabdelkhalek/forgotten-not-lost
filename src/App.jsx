@@ -6,6 +6,7 @@ import { t } from './i18n/index.js'
 import { useMuseum } from './state/store.js'
 import ExhibitPanel from './ui/ExhibitPanel/ExhibitPanel.jsx'
 import HowCopilotWorks from './pages/HowCopilotWorks.jsx' // WP9 (Malak): copilot + « Comment marche notre copilote ? »
+import HowWeRemembered from './pages/HowWeRemembered.jsx' // WP17 (Malak): how the future was made
 
 // Three.js is heavy: load the 3D world only after the intro (fast first paint, eco-friendlier).
 const MuseumCanvas = lazy(() => import('./world/MuseumCanvas.jsx'))
@@ -19,6 +20,18 @@ export default function App() {
     setCopilotOpen(false)
     if (/^\/copilo/.test(window.location.pathname)) window.history.replaceState(null, '', '/')
   }
+  // WP17: « Comment nous nous sommes souvenus du futur » — /futur, or any component can
+  // dispatch window event 'museum:open-page' with detail 'future' (Data Detective, copilot page).
+  const [futureOpen, setFutureOpen] = useState(() => /^\/futur/.test(window.location.pathname))
+  const closeFuture = () => {
+    setFutureOpen(false)
+    if (/^\/futur/.test(window.location.pathname)) window.history.replaceState(null, '', '/')
+  }
+  useEffect(() => {
+    const open = (e) => { if (e.detail === 'future') setFutureOpen(true) }
+    window.addEventListener('museum:open-page', open)
+    return () => window.removeEventListener('museum:open-page', open)
+  }, [])
   const lang = useMuseum((s) => s.settings.lang)
   const setSetting = useMuseum((s) => s.setSetting)
   useEffect(() => { document.documentElement.lang = lang }, [lang])
@@ -65,6 +78,7 @@ export default function App() {
         )}
       </main>
       {copilotOpen && <HowCopilotWorks lang={lang} onClose={closeCopilot} />}
+      {futureOpen && <HowWeRemembered lang={lang} onClose={closeFuture} />}
     </>
   )
 }

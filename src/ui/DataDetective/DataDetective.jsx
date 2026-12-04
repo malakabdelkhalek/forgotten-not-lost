@@ -67,7 +67,10 @@ export default function DataDetective({ eventId, lang = 'fr', onClose }) {
 
   useEffect(() => {
     headingRef.current?.focus()
-    const onKey = (e) => { if (e.key === 'Escape') { e.stopPropagation(); onClose?.() } }
+    const onKey = (e) => {
+      if (e.key !== 'Escape' || document.querySelector('.hwr-page')) return   // a page opened on top closes first
+      e.stopPropagation(); onClose?.()
+    }
     window.addEventListener('keydown', onKey, true)
     return () => window.removeEventListener('keydown', onKey, true)
   }, [onClose])
@@ -96,6 +99,8 @@ export default function DataDetective({ eventId, lang = 'fr', onClose }) {
               : t('dd.resultStored', lang)}
           </p>
         </section>
+
+        <p><button type="button" className="dd-open" onClick={() => window.dispatchEvent(new CustomEvent('museum:open-page', { detail: 'future' }))}>{t('hwr.open', lang)}</button></p>
 
         <section aria-labelledby="dd-how-h">
           <h3 id="dd-how-h">{t('dd.how', lang)}</h3>
