@@ -44,8 +44,8 @@ export default function App() {
       <header className="topbar">
         <span className="brand">{t('app.title', lang)}</span>
         <div className="topbar-actions">
-          <button type="button" className="topbar-copilot" title={t('copilot.openHint', lang)} onClick={() => setCopilotOpen(true)}>
-            {t('copilot.open', lang)}
+          <button type="button" className="topbar-copilot" title={t('copilot.openHint', lang)} aria-label={t('copilot.open', lang)} onClick={() => setCopilotOpen(true)}>
+            <span className="copilot-long">{t('copilot.open', lang)}</span><span className="copilot-short" aria-hidden="true">{t('copilot.openShort', lang)}</span>
           </button>
           <button type="button" onClick={() => setSetting('lang', lang === 'fr' ? 'en' : 'fr')} lang={lang === 'fr' ? 'en' : 'fr'}>
             {t('lang.switch', lang)}

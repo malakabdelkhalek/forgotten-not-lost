@@ -267,5 +267,6 @@
   "hwr.bias.1": "Au premier passage, l'IA a placé 6 souvenirs sur 22 dans la même ville, copiée d'un exemple de nos consignes. Nous avons changé les consignes (lieux variés, ne pas répéter) : le 2e passage est allé dans les Andes, le delta du Mékong, le désert de Gobi, en Tunisie…",
   "hwr.bias.2": "La santé reste sur-représentée : {list}. Notre passé réel contient peu de liens en énergie et en transport, donc peu de branches à prolonger.",
   "hwr.bias.3": "Le Data Detective a trouvé de vraies anomalies dans nos propres données ({n} souvenirs concernés) : une date posée à la main, des confiances trop hautes, un domaine avec un seul exemple réel. Nous les avons laissées visibles pour que vous décidiez.",
-  "hwr.bias.4": "Deux erreurs du pipeline trouvées ainsi sont corrigées pour les prochains passages (comptage des étapes, fichier des règles écrasé)."
+  "hwr.bias.4": "Deux erreurs du pipeline trouvées ainsi sont corrigées pour les prochains passages (comptage des étapes, fichier des règles écrasé).",
+  "copilot.openShort": "Copilote"
 }

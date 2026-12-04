@@ -267,5 +267,6 @@
   "hwr.bias.1": "In the first run, the AI put 6 of 22 memories in the same city, copied from an example in our instructions. We changed the instructions (varied places, no repeats): the 2nd run went to the Andes, the Mekong Delta, the Gobi desert, Tunisia…",
   "hwr.bias.2": "Health is still over-represented: {list}. Our real past has few links in energy and transport, so few branches to extend.",
   "hwr.bias.3": "The Data Detective found real anomalies in our own data ({n} memories affected): a date set by hand, confidences too high, a domain with a single real example. We left them visible so you can decide.",
-  "hwr.bias.4": "Two pipeline errors found this way are fixed for future runs (step count, rules file overwritten)."
+  "hwr.bias.4": "Two pipeline errors found this way are fixed for future runs (step count, rules file overwritten).",
+  "copilot.openShort": "Copilot"
 }
