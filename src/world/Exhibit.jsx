@@ -10,6 +10,7 @@ import { useGLTF } from '@react-three/drei'
 import { MeshStandardMaterial } from 'three'
 import { useCamera } from './cameraStore.js'
 import { MODELS, STAND_NODE, STAND_TOP } from './layout.js'
+import { isUpsideDown } from './glitches.js'
 import { gradeFor } from './grade.js'
 
 const GOLD = '#f2c14e'
@@ -108,6 +109,11 @@ export default function Exhibit({ event, slot, state, title, onActivate, reduced
         onClick={(e) => { e.stopPropagation(); onActivate() }}
         name={title || undefined}
       >
+        {/* WP14 anomaly: one exhibit hangs upside down (see docs/BUG_MATRICE.md) */}
+        <group
+          rotation={[0, 0, isUpsideDown(event.id) ? Math.PI : 0]}
+          position={[0, isUpsideDown(event.id) && !isWall ? (STAND_TOP[event.kind] ?? 1) + (event.kind === 'human' ? 0.85 : 0.54) : 0, 0]}
+        >
         <Stand kind={event.kind} ghost={ghost} />
         <group ref={objRef}>
           {event.model && !ghost ? (
@@ -119,6 +125,7 @@ export default function Exhibit({ event, slot, state, title, onActivate, reduced
           ) : (
             <Placeholder kind={event.kind}>{placeholderMat}</Placeholder>
           )}
+        </group>
         </group>
       </group>
     </group>

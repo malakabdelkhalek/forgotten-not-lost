@@ -2,6 +2,7 @@
 // Honey-oak caps, gilded pillars, cream glass, honey sand (the museum's palette). The face lives
 // in the top bulb; a gilded plaque on its base shows the year of the current room.
 // Moods only swap face parts / add props; all motion is CSS (Mascot.css), switched off for reduced motion.
+import { sandFlowsUp } from '../../world/glitches.js'
 
 const OAK = '#b98a52'
 const OAK_DARK = '#7c5530'
@@ -60,7 +61,7 @@ function Mouth({ mood }) {
 
 export default function MinuteFigure({ mood = 'idle', year }) {
   return (
-    <svg className="mn" viewBox="0 0 120 150" role="img" aria-hidden="true" focusable="false">
+    <svg className={`mn${sandFlowsUp(year) ? ' mn-glitch-up' : ''}`} viewBox="0 0 120 150" role="img" aria-hidden="true" focusable="false">
       <g className="mn-body">
         {/* little oak feet */}
         <ellipse cx="40" cy="143" rx="8" ry="4" fill={OAK_DARK} />

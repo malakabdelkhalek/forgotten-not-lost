@@ -119,3 +119,9 @@ body:has(.dev-picker) .mascot { bottom: calc(3.4rem + var(--corridor-h, 4.6rem))
   .mascot-panel { max-height: min(60vh, 30rem); }
 }
 @media (max-width: 640px) { .mascot { z-index: 12; } } /* the exhibit sheet (z 20) covers Minute on phones */
+
+/* WP14 anomaly (docs/BUG_MATRICE.md): in 2020 the sand flows upwards. Static under reduced motion:
+   the sand simply sits in the top bulb. */
+.mn-glitch-up .mn-sand-top { transform: scaleY(1.35); transform-origin: 60px 52px; transform-box: view-box; }
+.mn-glitch-up .mn-sand-bottom { transform: scaleY(0.45); transform-origin: 60px 127px; transform-box: view-box; }
+.mn-glitch-up .mn-stream { animation-direction: reverse; }

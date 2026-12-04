@@ -184,7 +184,7 @@ export default function Mascot() {
       <aside className={`mascot is-min${still ? ' is-still' : ''}`} aria-label={t('mascot.label', lang, { name })}>
         <button type="button" className="mascot-mini" onClick={() => { setSetting('mascotMinimised', false); focusSoon('.mascot-figure') }}
           aria-label={t('mascot.restore', lang, { name })} title={t('mascot.restore', lang, { name })}>
-          <MinuteFigure mood={mood} />
+          <MinuteFigure mood={mood} year={year} />
         </button>
       </aside>
     )
