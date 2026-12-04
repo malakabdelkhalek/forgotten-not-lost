@@ -62,6 +62,7 @@ Copilot (optional locally): create `.env.local` with `ANTHROPIC_API_KEY=...` (as
 | Accessibility | The canvas is decorative (`aria-hidden`); every action (exhibits, doors, turning, secret panel) also exists as a **HUD button**, so the museum works with keyboard and screen reader. |
 | Year corridor & accessible mode | A **year corridor** bar along the bottom jumps to any year (`←` `→` move between years there without turning the 3D camera). The **Accessible mode** button (bottom right) opens a full **text version** of the museum: every visible year and event, its related events, and the "forgotten" memories to discover. The 3D HUD sits above the corridor. |
 | Bet on the future (casino odds) | Odds come from the pipeline's own uncertainty (`year`, `year_range`, `confidence`) over 4 periods (2027–31 · 32–36 · 37–41 · 42–46); payout = fair odds × 0.9, chips only, never real money. **When the memory is revealed, its year is drawn from those same odds** (`drawYear`), so the favourite usually wins but not always: a real bet, and the shown odds are the true chances. The exhibit keeps showing the pipeline's estimate and range; the bet result says the year the memory resurfaced at this time. |
+| Casino flow & memory chips | Clicking a forgotten future memory (3D branch map or accessible view) opens **"Bet on the future"**: the memory stays hidden, you bet 5–50 chips on one of the 4 periods (payout shown on each), the year is drawn, you see won/lost and the year it resurfaced, then **the memory is revealed**. "Continue without betting" reveals it for free. **Chips**: 100 on the first visit, +10 the first time you open each real (past) exhibit: learn the past to bet on the future. Bet window by Ahmed (`BetModal.jsx`), wired to the odds in `Casino.jsx`. |
 | Languages | **FR (default) + EN** toggle; missing EN text falls back to FR. |
 | Performance | The 3D world is lazy-loaded after the intro; textures are small JPEGs generated in Blender; no network fetch for lighting. |
 | Past events (WP7) | **53 curated real events, 2006–2026**, every year filled (1–5 per room, max 10). Each has FR + EN title and summary, a source opened during curation, and `model: null` (optional `.glb` path, checked by the validator). Full keep/merge/drop log: [docs/research/WP7_curation_log.md](docs/research/WP7_curation_log.md). |
@@ -124,10 +125,10 @@ Try it locally with the real model: `node scripts/try-copilot.mjs "Why does CRIS
 - Grading: relevance 30 %, integration quality 30 %, originality 20 %, playability of the investigation 20 %.
 
 ### F. Défi « All in sur l'expérience utilisateur » — CGI
-- [ ] Feature **directly integrated** in the main project, bringing **real value** to the user
-- [ ] Uses **at least one casino-inspired mechanic** (memory chips, bets, card reveal…)
-- [ ] **Smart AI component** (odds = our prediction pipeline's probabilities), not decorative
-- [ ] **No real money**
+- [x] Feature **directly integrated** in the main project, bringing **real value** to the user (click a forgotten future memory → bet on when it resurfaces, then it is revealed)
+- [x] Uses **at least one casino-inspired mechanic** (memory chips, bets on 4 periods, the reveal as the draw)
+- [x] **Smart AI component** (odds = our prediction pipeline's probabilities), not decorative
+- [x] **No real money** (memory chips only)
 - [ ] Bonus casino references (+1 each): themed 404, sounds, random mode, themed avatars, easter eggs… → list them here: `TODO`
 - [ ] Bonus demo (+1): project runs / site online
 - Graded on: relevance, integration, casino mechanic, AI component, UX quality, technical quality.
