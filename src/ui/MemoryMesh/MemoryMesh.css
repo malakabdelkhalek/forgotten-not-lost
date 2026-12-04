@@ -8,7 +8,7 @@
 
 /* corner plan */
 .mm-plan {
-  position: fixed; z-index: 14; top: 7.6rem; left: 1rem; width: 236px; padding: 0; cursor: pointer;
+  position: fixed; z-index: 14; top: 7.6rem; right: 1rem; width: 236px; /* top right: Minute owns the top left */ padding: 0; cursor: pointer;
   display: grid; grid-template-rows: minmax(0, 1fr) auto; grid-template-columns: minmax(0, 1fr); height: 168px; overflow: hidden; color: var(--mm-ink);
   border: 1px solid rgba(255, 255, 255, 0.7); border-radius: 18px;
   background: linear-gradient(160deg, rgba(251, 247, 242, 0.92), rgba(239, 234, 247, 0.9));
@@ -27,7 +27,7 @@
 .mm-plan-name { font-weight: 650; }
 .mm-plan-year { margin-left: auto; padding: 0 0.45rem; border-radius: 999px; background: var(--mm-past); color: #5b3a26; font-weight: 700; font-variant-numeric: tabular-nums; }
 .mm-plan svg { color: var(--mm-soft); }
-@media (max-width: 640px) { .mm-plan { top: 6.4rem; left: auto; right: 0.5rem; width: 156px; height: 118px; } .mm-plan-name { display: none; } }
+@media (max-width: 640px) { .mm-plan { top: 6.4rem; right: 0.5rem; width: 156px; height: 118px; } .mm-plan-name { display: none; } }
 
 /* full plan */
 .mm-full {
