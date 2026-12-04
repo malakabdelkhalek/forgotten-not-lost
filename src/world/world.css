@@ -82,3 +82,4 @@ kbd { font-size: 0.75em; opacity: 0.7; margin-left: 0.4rem; }
   .accessible-view:not(.is-active) .accessible-view__toolbar { top: 3.9rem; bottom: auto; right: 0.5rem; }
 }
 .accessible-view.is-active { padding-bottom: calc(2rem + var(--corridor-h)); } /* last events stay above the corridor */
+@media (max-width: 640px) { .room-title { top: 3.9rem; } } /* below the top bar on phones (WP22 UI scan) */

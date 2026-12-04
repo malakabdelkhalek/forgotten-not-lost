@@ -22,7 +22,7 @@ const v3 = (a) => new THREE.Vector3(a[0], a[1], a[2])
 // exponential smoothing that does not depend on the frame rate
 const damp = (k, dt) => 1 - Math.exp(-k * dt)
 
-function Room({ room, theme, dim, hovered, opened, selectedYear, onHover, onPick, labels, still }) {
+function Room({ room, theme, dim, hovered, opened, selectedYear, onHover, onPick, labels, still, mode, portal }) {
   const g = useRef()
   const col = PALETTE[room.kind]
   const phase = (room.year % 7) * 0.9
@@ -51,14 +51,14 @@ function Room({ room, theme, dim, hovered, opened, selectedYear, onHover, onPick
           roughness={0.25} metalness={0} clearcoat={1} clearcoatRoughness={0.2} sheen={1} sheenColor={col.fill} />
         <Edges threshold={15} color={edge} transparent opacity={dim ? 0.15 : hovered || opened ? 1 : 0.7} />
       </mesh>
-      {labels && (hovered || opened) && (
-        <Html center position={[0, ROOM_H * 0.5 + 0.42, 0]} className={`mm-tag mm-tag-year is-${room.kind}`} pointerEvents="none">{room.year}</Html>
+      {labels && (hovered || opened || mode === 'branch') && (
+        <Html portal={portal} center position={[0, ROOM_H * 0.5 + 0.42, 0]} className={`mm-tag mm-tag-year is-${room.kind}`} pointerEvents="none">{room.year}</Html>
       )}
     </group>
   )
 }
 
-function Memory({ m, theme, dim, hovered, selected, onHover, onPick, labels, still, title }) {
+function Memory({ m, theme, dim, hovered, selected, onHover, onPick, labels, still, title, big = false, portal }) {
   const outer = useRef()
   const g = useRef()
   const ring = useRef()
@@ -72,7 +72,7 @@ function Memory({ m, theme, dim, hovered, selected, onHover, onPick, labels, sti
     const bob = still ? 0 : Math.sin(clock.elapsedTime * 1.1 + m.pos[0] * 1.7) * 0.025
     target.set(0, bob + (hovered ? 0.1 : 0), 0)
     g.current.position.lerp(target, damp(7, dt))
-    const s = hovered ? 1.45 : selected ? 1.35 : 1
+    const s = (hovered ? 1.45 : selected ? 1.35 : 1) * (big ? 1.5 : 1)
     g.current.scale.lerp(target.set(s, s, s), damp(9, dt))
     if (!still) { g.current.rotation.x += dt * 0.25; g.current.rotation.y += dt * 0.35 }
     if (ring.current && !still) ring.current.rotation.z += dt * 1.2
@@ -98,7 +98,7 @@ function Memory({ m, theme, dim, hovered, selected, onHover, onPick, labels, sti
         </mesh>
       )}
       {labels && hovered && !selected && (
-        <Html position={[0.2, 0.24, 0]} className={`mm-tag is-${m.state}`} pointerEvents="none">{title(m)}</Html>
+        <Html portal={portal} position={[0.2, 0.24, 0]} className={`mm-tag is-${m.state}`} pointerEvents="none">{title(m)}</Html>
       )}
     </group>
   )
@@ -181,8 +181,9 @@ function Director({ shot, still, drift = 0 }) {
 export default function MeshScene({ mesh, focus = null, mode = 'full', theme = 'light', still = false, openYear = null,
   selectedId = null, shot = null, onPickMemory, onPickRoom, onEmpty, title }) {
   const [hoverRoom, setHoverRoom] = useState(null)
+  const wrap = useRef(null)   // labels live in this div, not inside the canvas' own container
   const [hoverMem, setHoverMem] = useState(null)
-  const only = mode === 'mini' && focus
+  const only = (mode === 'mini' || mode === 'branch') && focus   // branch = an exhibit's own branch, in its panel
   const show = (id) => !only || focus.has(id)
   const isDim = (id) => Boolean(focus) && !focus.has(id)
   const memories = mesh.memories.filter((m) => show(m.id))
@@ -191,16 +192,17 @@ export default function MeshScene({ mesh, focus = null, mode = 'full', theme = '
   const active = hoverMem || selectedId
   const lit = new Set(active ? mesh.links.filter((l) => l.from === active || l.to === active).map((l) => l.from + l.to) : [])
   const selectedYear = mesh.memories.find((m) => m.id === selectedId)?.year ?? null
-  const labels = mode === 'full'
+  const labels = mode === 'full' || mode === 'branch'
 
   const defaultShot = useMemo(() => {
     const pts = focus && mode !== 'intro' ? mesh.memories.filter((m) => focus.has(m.id)).map((m) => m.pos) : mesh.memories.map((m) => m.pos)
-    return { key: `${mode}:${[...(focus || [])].sort().join(',')}`, points: pts, distance: mode === 'intro' ? 0.82 : mode === 'mini' ? 0.7 : 1.1 }
+    return { key: `${mode}:${[...(focus || [])].sort().join(',')}`, points: pts, distance: mode === 'intro' ? 0.82 : mode === 'mini' ? 0.7 : mode === 'branch' ? 1.2 : 1.1 }
   }, [mesh, focus, mode])
   const minY = Math.min(...mesh.memories.map((m) => m.pos[1])) - 0.9
   const center = frame(mesh.memories.map((m) => m.pos)).center
 
   return (
+    <div ref={wrap} style={{ position: 'absolute', inset: 0 }}>
     <Canvas dpr={[1, mode === 'mini' ? 1.5 : 2]} camera={{ fov: 40, position: [0, 8, 26], near: 0.1, far: 200 }}
       gl={{ antialias: true, alpha: true }} frameloop={still && mode !== 'full' ? 'demand' : 'always'}
       aria-hidden="true" onPointerMissed={() => onEmpty?.()}>
@@ -214,13 +216,13 @@ export default function MeshScene({ mesh, focus = null, mode = 'full', theme = '
       {rooms.map((r) => (
         <Room key={r.year} room={r} theme={theme} dim={Boolean(focus) && !r.ids.some((id) => focus.has(id))}
           hovered={hoverRoom === r.year} opened={openYear === r.year} selectedYear={selectedYear}
-          onHover={labels ? setHoverRoom : () => {}} onPick={(y) => onPickRoom?.(y)} labels={labels} still={still} />
+          onHover={labels ? setHoverRoom : () => {}} onPick={(y) => onPickRoom?.(y)} labels={labels} still={still} mode={mode} portal={wrap} />
       ))}
       {memories.map((m) => (
         <Memory key={m.id} m={m} theme={theme} dim={isDim(m.id)} hovered={hoverMem === m.id} selected={selectedId === m.id}
-          onHover={labels ? setHoverMem : () => {}} onPick={(x) => onPickMemory?.(x)} labels={labels} still={still} title={title} />
+          onHover={labels ? setHoverMem : () => {}} onPick={(x) => onPickMemory?.(x)} labels={labels} still={still} title={title} big={mode === 'branch'} portal={wrap} />
       ))}
-      {mode !== 'mini' && (
+      {(mode === 'full' || mode === 'intro') && (
         <ContactShadows position={[center[0], minY, center[2]]} scale={44} blur={2.8} far={8}
           opacity={theme === 'light' ? 0.22 : 0.35} color={theme === 'light' ? '#8f7bd6' : '#000000'} />
       )}
@@ -228,7 +230,12 @@ export default function MeshScene({ mesh, focus = null, mode = 'full', theme = '
         <OrbitControls makeDefault enablePan={false} enableDamping dampingFactor={0.07} rotateSpeed={0.45} zoomSpeed={0.6}
           minDistance={2.5} maxDistance={48} minPolarAngle={0.25} maxPolarAngle={1.42} />
       )}
+      {mode === 'branch' && (
+        <OrbitControls makeDefault enablePan={false} enableZoom={false} enableDamping dampingFactor={0.08} rotateSpeed={0.4}
+          minPolarAngle={0.5} maxPolarAngle={1.35} />
+      )}
       <Director shot={shot || defaultShot} still={still} drift={mode === 'intro' ? 0.045 : mode === 'mini' ? 0.025 : 0} />
     </Canvas>
+    </div>
   )
 }

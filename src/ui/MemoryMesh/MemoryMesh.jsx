@@ -15,6 +15,8 @@ import './MemoryMesh.css'
 
 const MeshScene = lazy(() => import('./MeshScene.jsx'))
 const LAST_YEAR = 2046
+// Phones get a light pill instead of a live 3D thumbnail (less GPU, no clutter).
+const isPhone = () => typeof matchMedia === 'function' && matchMedia('(max-width: 640px)').matches
 export const meshEnabled = () => { try { return new URLSearchParams(window.location.search).get('mesh') !== '0' } catch { return true } }
 
 function usePrefersStill() {
@@ -29,6 +31,9 @@ function usePrefersStill() {
   }, [])
   return setting || os
 }
+
+/** True when the 3D plan can run here (WebGL + not switched off with ?mesh=0). */
+export const meshAvailable = () => webglOk() && meshEnabled()
 
 function webglOk() {
   try { const c = document.createElement('canvas'); return Boolean(c.getContext('webgl2') || c.getContext('webgl')) } catch { return false }
@@ -97,6 +102,8 @@ export function MemoryMeshCorner({ lang = 'fr' }) {
   const headRef = useRef(null)
   const shotN = useRef(0)
   const [ok] = useState(webglOk)
+  const [phone, setPhone] = useState(isPhone)
+  useEffect(() => { const on = () => setPhone(isPhone()); window.addEventListener('resize', on); return () => window.removeEventListener('resize', on) }, [])
 
   // Where we are: the inspected exhibit, else every memory of the current room.
   const focusIds = useMemo(() => (inspected ? [inspected] : events.filter((e) => e.year === year).map((e) => e.id)), [inspected, year])
@@ -107,7 +114,7 @@ export function MemoryMeshCorner({ lang = 'fr' }) {
   const fly = (points, distance) => { shotN.current += 1; setShot({ key: `s${shotN.current}`, points, distance }) }
   const close = () => {
     setOpen(false); setOpenYear(null); setSelectedId(null); setShot(null); setListOpen(false)
-    requestAnimationFrame(() => btnRef.current?.focus())
+    requestAnimationFrame(() => (btnRef.current || document.querySelector('.mm-branch-open'))?.focus())
   }
   const pickRoom = (y) => {
     if (y === openYear) { setOpenYear(null); return }
@@ -133,6 +140,13 @@ export function MemoryMeshCorner({ lang = 'fr' }) {
     st.setYear(m.year); st.selectEvent(m.id)
   }
 
+  // the exhibit panel's « Ouvrir dans le plan » opens this same plan, centred on that exhibit
+  useEffect(() => {
+    const onOpen = () => setOpen(true)
+    window.addEventListener('museum:open-plan', onOpen)
+    return () => window.removeEventListener('museum:open-plan', onOpen)
+  }, [])
+
   useEffect(() => {
     if (!open) return undefined
     headRef.current?.focus()
@@ -154,18 +168,22 @@ export function MemoryMeshCorner({ lang = 'fr' }) {
 
   return (
     <>
-      <button type="button" ref={btnRef} className="mm-plan" onClick={() => setOpen(true)} aria-label={t('mesh.open', lang)}>
+      {!inspected && (
+      <button type="button" ref={btnRef} className={`mm-plan${phone ? ' is-pill' : ''}`} onClick={() => setOpen(true)} aria-label={t('mesh.open', lang)}>
+        {!phone && (
         <span className="mm-plan-view">
           <Suspense fallback={null}>
             {!open && <MeshScene mesh={mesh} focus={focus} mode="mini" theme="light" still={still} title={title} />}
           </Suspense>
         </span>
+        )}
         <span className="mm-plan-foot" aria-hidden="true">
           <span className="mm-plan-name">{t('mesh.tag', lang)}</span>
           <span className="mm-plan-year">{year}</span>
           <PlanIcon />
         </span>
       </button>
+      )}
 
       {open && (
         <div className="mm-full" role="dialog" aria-modal="true" aria-labelledby="mm-title">
@@ -226,6 +244,57 @@ export function MemoryMeshCorner({ lang = 'fr' }) {
         </div>
       )}
     </>
+  )
+}
+
+/**
+ * An exhibit's branch in 3D, inside its panel (replaces the 2D branch map; the 2D one stays as the
+ * fallback without WebGL). Hover a memory for its name, click to go there, click a « ? » to bet and
+ * bring it back. The list under it does the same with keyboard and screen readers.
+ */
+export function MemoryMeshBranch({ eventId, lang = 'fr', onAnnounce }) {
+  const still = usePrefersStill()
+  const revealed = useMuseum((s) => s.revealed)
+  const mesh = useMemo(() => buildMesh(events, edges, revealed, null), [revealed])
+  const focus = useMemo(() => relatedSet([eventId], mesh), [eventId, mesh])
+  const items = mesh.memories.filter((m) => focus.has(m.id)).sort((a, b) => a.year - b.year || (a.id === eventId ? -1 : 1))
+  const title = (m) => (m.state === 'blur' ? `${m.year} · ${t('mesh.forgotten', lang)}` : `${m.year} · ${field(m.event, 'title', lang)}`)
+  const pick = (m) => {
+    if (m.id === eventId) return
+    const st = useMuseum.getState()
+    if (m.state === 'blur') {
+      requestReveal(m.id, () => {
+        if (useMuseum.getState().reveal(m.id)) onAnnounce?.(t('panel.revealedAnnounce', lang, { year: m.year, title: field(m.event, 'title', lang) }))
+      })
+      return
+    }
+    st.setYear(m.year); st.selectEvent(m.id)
+  }
+  return (
+    <div className="mm-branch">
+      <div className="mm-branch-view">
+        <Suspense fallback={<p className="mm-wait">{t('mesh.loading', lang)}</p>}>
+          <MeshScene mesh={mesh} focus={focus} mode="branch" theme="light" still={still} selectedId={eventId}
+            title={title} onPickMemory={pick} />
+        </Suspense>
+        <span className="mm-branch-hint" aria-hidden="true">{t('mesh.branchHint', lang)}</span>
+      </div>
+      {items.length > 1 ? (
+        <ol className="mm-branch-list" aria-label={t('panel.branch', lang)}>
+          {items.map((m) => (
+            <li key={m.id}>
+              <button type="button" className={`is-${m.state}${m.id === eventId ? ' is-here' : ''}`}
+                aria-current={m.id === eventId ? 'true' : undefined} onClick={() => pick(m)}>
+                {title(m)}{m.id === eventId ? ` — ${t('panel.youAreHere', lang)}` : ''}
+              </button>
+            </li>
+          ))}
+        </ol>
+      ) : <p className="mm-branch-alone">{t('mesh.alone', lang)}</p>}
+      <button type="button" className="mm-branch-open" onClick={() => window.dispatchEvent(new CustomEvent('museum:open-plan'))}>
+        {t('mesh.openHere', lang)}
+      </button>
+    </div>
   )
 }
 

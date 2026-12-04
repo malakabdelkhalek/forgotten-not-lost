@@ -44,6 +44,7 @@ button:disabled { opacity: 0.5; cursor: not-allowed; }
   padding: 0.6rem 1rem; background: rgba(13, 15, 20, 0.7);
 }
 .brand { font-weight: 600; letter-spacing: 0.02em; }
+@media (max-width: 640px) { .brand { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 0.9rem; } } /* one line: no clash with the room title */
 .topbar-actions { display: flex; gap: 0.5rem; }
 
 main { height: 100%; }

@@ -4,7 +4,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { useMuseum } from '../../state/store.js'
 import { t, field } from '../../i18n/index.js'
-import BranchView from './BranchView.jsx'
+import BranchView from './BranchView.jsx' // 2D fallback (no WebGL / ?mesh=0)
+import { MemoryMeshBranch, meshAvailable } from '../MemoryMesh/MemoryMesh.jsx' // WP22: the branch in 3D
 import DevExhibitPicker from './DevExhibitPicker.jsx'
 import DataDetective from '../DataDetective/DataDetective.jsx'
 import { displayedResult } from '../DataDetective/detective.js'
@@ -135,7 +136,9 @@ export default function ExhibitPanel({ lang: langProp }) {
 
       <section className="exhibit-branch" aria-labelledby="branch-title">
         <h3 id="branch-title">{t('panel.branch', lang)}</h3>
-        <BranchView eventId={ev.id} lang={lang} onAnnounce={setAnnounce} />
+        {meshAvailable()
+          ? <MemoryMeshBranch eventId={ev.id} lang={lang} onAnnounce={setAnnounce} />
+          : <BranchView eventId={ev.id} lang={lang} onAnnounce={setAnnounce} />}
       </section>
 
       <p className="visually-hidden" aria-live="polite">{announce}</p>

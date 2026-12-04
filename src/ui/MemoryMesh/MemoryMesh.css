@@ -120,3 +120,28 @@
 /* inside the intro's AI screen (.ai): a dim backdrop under the chat, never above it */
 .mm-intro { position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 0.45; }
 .ai > .ai-top, .ai > .ai-center, .ai > .ai-bottom { position: relative; z-index: 1; }
+
+/* WP22 — an exhibit's branch in 3D, inside its panel */
+.mm-branch { display: grid; gap: 0.6rem; }
+.mm-branch-view {
+  position: relative; height: 220px; border-radius: 14px; overflow: hidden;
+  background: radial-gradient(80% 90% at 20% 10%, rgba(243, 185, 143, 0.3), transparent 60%),
+              radial-gradient(70% 80% at 90% 90%, rgba(196, 179, 242, 0.35), transparent 60%),
+              linear-gradient(180deg, var(--mm-paper), var(--mm-mist));
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+.mm-branch-view .mm-wait { color: var(--mm-soft); }
+.mm-branch-hint { position: absolute; left: 0.6rem; bottom: 0.45rem; font-size: 0.72rem; color: var(--mm-soft); pointer-events: none; }
+.mm-branch-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.mm-branch-list button { padding: 0.28rem 0.6rem; border-radius: 999px; font-size: 0.8rem; border-left: 4px solid var(--mm-past); }
+.mm-branch-list button.is-future { border-left-color: var(--mm-future); }
+.mm-branch-list button.is-blur { border-left-color: var(--mm-blur); border-style: dashed; }
+.mm-branch-list button.is-here { font-weight: 700; border-color: var(--mm-past); cursor: default; }
+.mm-branch-alone { margin: 0; font-size: 0.85rem; color: var(--muted); }
+.mm-branch-open { justify-self: start; padding: 0.4rem 0.85rem; border-radius: 999px; font-weight: 600; font-size: 0.85rem; border-color: var(--mm-future-ink); }
+@media (max-width: 640px) { .mm-branch-view { height: 190px; } }
+
+/* phones: the corner plan is a light pill (no live 3D) */
+.mm-plan.is-pill { width: auto; height: auto; grid-template-rows: auto; border-radius: 999px; }
+.mm-plan.is-pill .mm-plan-foot { border-top: 0; padding: 0.4rem 0.7rem; background: transparent; }
+.mm-plan.is-pill .mm-plan-name { display: inline; }
