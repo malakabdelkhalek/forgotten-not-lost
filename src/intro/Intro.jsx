@@ -3,11 +3,14 @@
 // the P.S. about the hidden room in 2026, reduced-motion variant, remembered skip.
 import { useState } from 'react'
 import { t } from '../i18n/index.js'
+import { MemoryMeshIntro } from '../ui/MemoryMesh/MemoryMesh.jsx' // WP20: remove with the line below to drop it
 
 export default function Intro({ lang, onDone }) {
   const [value, setValue] = useState('')
 
   return (
+    <>
+    <MemoryMeshIntro />
     <section className="intro" aria-labelledby="intro-title">
       <h1 id="intro-title" className="visually-hidden">{t('app.title', lang)}</h1>
       <form
@@ -30,5 +33,6 @@ export default function Intro({ lang, onDone }) {
       </form>
       <button type="button" className="intro-skip" onClick={onDone}>{t('intro.skip', lang)}</button>
     </section>
+    </>
   )
 }
