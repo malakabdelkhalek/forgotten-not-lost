@@ -15,8 +15,9 @@ const WAGER = { min: 5, max: 50, step: 5 }
 const fmtMult = (m, lang) => new Intl.NumberFormat(lang === 'en' ? 'en' : 'fr', { maximumFractionDigits: 1 }).format(m)
 
 /** Odds → the offer shape BetModal expects. */
-export function offerFor(eventId, lang = 'fr') {
-  const odds = oddsFor(eventId)
+// WP24: `now` = the room you stand in, so every period offered is still in your future.
+export function offerFor(eventId, lang = 'fr', now = useMuseum.getState().currentYear) {
+  const odds = oddsFor(eventId, undefined, now)
   if (!odds) return null
   return {
     explain: odds.explain[lang === 'en' ? 'en' : 'fr'],
@@ -34,7 +35,7 @@ export default function Casino() {
 
   const getProbabilityData = useCallback((eventId, _event, lang) => offerFor(eventId, lang), [])
   const onWagerPlaced = useCallback(({ eventId, choice, wager }) => {
-    const r = settleBet(eventId, choice.id, wager)
+    const r = settleBet(eventId, choice.id, wager, undefined, Math.random, useMuseum.getState().currentYear)
     if (!r) return false
     if (r.payout > 0) addChips(r.payout)
     return { result: { ...r, stake: wager } }

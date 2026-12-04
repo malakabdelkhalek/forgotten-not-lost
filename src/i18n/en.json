@@ -420,5 +420,12 @@
   "topbar.plan": "Map",
   "topbar.text": "Text version",
   "topbar.textShort": "Text",
-  "topbar.textLabel": "Text version of the museum (accessible)"
+  "topbar.textLabel": "Text version of the museum (accessible)",
+  "mesh.roomCard": "Room on the branch",
+  "mesh.roomTitle": "Room {year}",
+  "mesh.roomKnown": "{n} discovered memory(ies) of this branch here:",
+  "mesh.roomOnlyLost": "This branch's memories here are still forgotten: find them first (click a pale gem).",
+  "mesh.roomOffBranch": "This room is not on the branch shown.",
+  "mesh.enterRoom": "Enter room {year} →",
+  "mesh.roomHere": "You are here."
 }

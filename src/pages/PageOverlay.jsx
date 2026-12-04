@@ -18,7 +18,7 @@ export default function PageOverlay({ page, lang = 'fr', onChange, onClose }) {
 
   const label = page === 'credits' ? t('credits.title', lang) : page === 'about' ? t('about.title', lang) : t('notFound.title', lang)
   return (
-    <div className="page-overlay" role="dialog" aria-modal="true" aria-label={label} tabIndex={-1} ref={ref}>
+    <div className={`page-overlay is-${page}`} role="dialog" aria-modal="true" aria-label={label} tabIndex={-1} ref={ref}>
       <div className="page-overlay-bar">
         {page !== 'notfound' && (
           <nav className="page-overlay-tabs" aria-label={t('pages.tabs', lang)}>

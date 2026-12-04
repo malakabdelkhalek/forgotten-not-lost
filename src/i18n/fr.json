@@ -420,5 +420,12 @@
   "topbar.plan": "Plan",
   "topbar.text": "Version texte",
   "topbar.textShort": "Texte",
-  "topbar.textLabel": "Version texte du musée (accessible)"
+  "topbar.textLabel": "Version texte du musée (accessible)",
+  "mesh.roomCard": "Salle de la branche",
+  "mesh.roomTitle": "Salle {year}",
+  "mesh.roomKnown": "{n} souvenir(s) découvert(s) de cette branche ici :",
+  "mesh.roomOnlyLost": "Les souvenirs de cette branche ici sont encore oubliés : retrouvez-les d'abord (cliquez sur une gemme pâle).",
+  "mesh.roomOffBranch": "Cette salle n'est pas sur la branche affichée.",
+  "mesh.enterRoom": "Entrer dans la salle {year} →",
+  "mesh.roomHere": "Vous y êtes."
 }

@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import events from '../../data/events.json'
-import { oddsFor, yearDistribution, settleBet, winningBucket, drawYear, insideShare, multiplierFor, BUCKETS } from './odds.js'
+import { oddsFor, yearDistribution, settleBet, winningBucket, drawYear, insideShare, multiplierFor, BUCKETS, bucketsFrom } from './odds.js'
+const allEvents = events
 
 const future = events.filter((e) => e.fictional)
 const sum = (xs) => xs.reduce((a, b) => a + b, 0)
@@ -96,5 +97,31 @@ describe('settleBet', () => {
       expect(y).toBeLessThanOrEqual(2046)
     }
     expect(settleBet(id, '2032-2036', 1, events, () => 0.5).resolvedYear).toBeTypeOf('number')
+  })
+})
+
+describe('WP24: bets are always in your future', () => {
+  it('splits the years left into periods that start after now', () => {
+    expect(bucketsFrom(2027)).toEqual([[2027, 2031], [2032, 2036], [2037, 2041], [2042, 2046]])
+    expect(bucketsFrom(2036)).toEqual([[2036, 2037], [2038, 2040], [2041, 2043], [2044, 2046]])
+    expect(bucketsFrom(2045)).toEqual([[2045, 2045], [2046, 2046]])
+    expect(bucketsFrom(2047)).toEqual([])
+  })
+  it('never offers or draws a year that is already past', () => {
+    const fut = allEvents.filter((e) => e.fictional)
+    for (const now of [2026, 2030, 2035, 2040, 2044]) {
+      for (const e of fut) {
+        const o = oddsFor(e.id, allEvents, now)
+        expect(o.buckets.every((b) => b.from > now)).toBe(true)
+        expect(o.buckets.reduce((a, b) => a + b.p, 0)).toBeCloseTo(1, 6)
+        for (const r of [0, 0.3, 0.7, 0.999]) expect(drawYear(e, () => r, now)).toBeGreaterThan(now)
+        const s = settleBet(e.id, o.buckets[0].id, 10, allEvents, () => 0.5, now)
+        expect(s.resolvedYear).toBeGreaterThan(now)
+      }
+    }
+  })
+  it('has nothing to bet on in the last room', () => {
+    const e = allEvents.find((x) => x.fictional)
+    expect(oddsFor(e.id, allEvents, 2046)).toBeNull()
   })
 })

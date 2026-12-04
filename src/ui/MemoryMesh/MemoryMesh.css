@@ -145,3 +145,10 @@
 .mm-plan.is-pill { width: auto; height: auto; grid-template-rows: auto; border-radius: 999px; }
 .mm-plan.is-pill .mm-plan-foot { border-top: 0; padding: 0.4rem 0.7rem; background: transparent; }
 .mm-plan.is-pill .mm-plan-name { display: inline; }
+
+/* WP24: room card — enter a room of the branch */
+.mm-room-card { border-top-color: var(--mm-past, #b8892f); }
+.mm-room-known { margin: 0.2rem 0 0.4rem; padding-left: 1.1rem; font-size: 0.88rem; line-height: 1.4; }
+.mm-here { align-self: center; font-size: 0.85rem; font-weight: 700; }
+/* WP24: in the panel's branch, small labels so the 3D rooms stay visible */
+.mm-branch-view .mm-tag { font-size: 0.68rem; padding: 0.08rem 0.4rem; }
