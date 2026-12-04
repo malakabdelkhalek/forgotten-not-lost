@@ -54,5 +54,12 @@
     "author": "Forgotten, Not Lost team — generated with Blender by blender/build_museum.py",
     "license": "CC BY 4.0",
     "url": "https://www.blender.org/"
+  },
+  {
+    "name": "Minute, the hourglass mascot (src/ui/Mascot/MinuteFigure.jsx)",
+    "type": "illustration",
+    "author": "Forgotten, Not Lost team — original character drawn as SVG",
+    "license": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
   }
 ]
