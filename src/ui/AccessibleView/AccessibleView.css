@@ -1,0 +1,132 @@
+.accessible-view__toolbar {
+  position: fixed;
+  right: 1rem;
+  bottom: 4.7rem;
+  z-index: 15;
+}
+
+.accessible-view.is-active {
+  position: fixed;
+  z-index: 11;
+  inset: 3.6rem 0 0;
+  overflow-y: auto;
+  padding: 1rem clamp(1rem, 4vw, 3rem) 2rem;
+  background: var(--bg);
+}
+
+.accessible-view.is-active .accessible-view__toolbar {
+  position: sticky;
+  top: 0;
+  right: auto;
+  bottom: auto;
+  z-index: 1;
+  display: flex;
+  justify-content: flex-end;
+  padding-bottom: 0.75rem;
+  background: var(--bg);
+}
+
+.accessible-view__skip {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: inline-block;
+  margin-bottom: 0.75rem;
+}
+
+.accessible-view__content {
+  width: min(100%, 70rem);
+  margin-inline: auto;
+  padding-bottom: 2rem;
+  line-height: 1.6;
+}
+
+.accessible-view__content h1,
+.accessible-view__content h2,
+.accessible-view__content h3,
+.accessible-view__content h4 {
+  line-height: 1.25;
+}
+
+.accessible-view__content h1 {
+  margin-top: 0;
+}
+
+.accessible-view__content h2 {
+  margin: 2rem 0 0.75rem;
+  border-bottom: 1px solid #3a3f4d;
+  padding-bottom: 0.35rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.accessible-view__content h3 {
+  margin: 0;
+}
+
+.accessible-view__content h4 {
+  margin: 1rem 0 0.25rem;
+}
+
+.accessible-view__years,
+.accessible-view__years ul {
+  padding-left: 1.5rem;
+}
+
+.accessible-view__years > li {
+  margin-bottom: 1.25rem;
+}
+
+.accessible-view__event {
+  margin: 0.8rem 0;
+  padding: 0.85rem;
+  border: 1px solid #3a3f4d;
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.accessible-view__event article > p {
+  margin: 0.4rem 0;
+}
+
+.accessible-view__event details {
+  margin-top: 0.75rem;
+  border-top: 1px solid #3a3f4d;
+  padding-top: 0.5rem;
+}
+
+.accessible-view__event summary {
+  width: fit-content;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.accessible-view__event li {
+  margin-block: 0.35rem;
+}
+
+.accessible-view__fiction {
+  color: #d9d0ff;
+}
+
+.accessible-view__content :focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.accessible-view__content li:focus {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+  .accessible-view__toolbar {
+    right: 0.5rem;
+    bottom: 4.5rem;
+  }
+
+  .accessible-view.is-active {
+    padding-right: 0.75rem;
+    padding-left: 0.75rem;
+  }
+}
