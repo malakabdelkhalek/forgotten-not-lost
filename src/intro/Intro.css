@@ -1,0 +1,109 @@
+/* Intro (WP4): the obscure AI. Covers the whole screen, top bar included. */
+.intro {
+  position: fixed; inset: 0; z-index: 90; display: block; padding: 0;
+  background: #07080b; color: #e9e7e2; overflow: hidden;
+}
+.intro-skip {
+  position: fixed; right: 1rem; bottom: 1rem; z-index: 3;
+  background: transparent; color: #8b8d96; border: 1px solid #2a2d36; padding: 0.5rem 0.9rem;
+}
+.intro-skip:hover { color: #e9e7e2; border-color: #4a4e5a; }
+
+/* ---------- act 1: the chatbot ---------- */
+.ai {
+  height: 100%; display: grid; grid-template-rows: auto 1fr auto;
+  background: radial-gradient(ellipse at 50% 38%, #12151d 0%, #07080b 62%);
+}
+.ai-top { display: flex; justify-content: space-between; align-items: center; padding: 1rem 1.2rem; }
+.ai-model {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  font-family: ui-monospace, "SFMono-Regular", Consolas, monospace; font-size: 0.85rem;
+  color: #8b8d96; letter-spacing: 0.04em;
+}
+.ai-dot { width: 7px; height: 7px; border-radius: 50%; background: #7fe0d6; box-shadow: 0 0 8px #7fe0d6; }
+.ai-lang { background: transparent; color: #8b8d96; border: 1px solid #2a2d36; padding: 0.35rem 0.7rem; font-size: 0.85rem; }
+
+.ai-center { display: grid; place-items: center; align-content: center; gap: 1.4rem; padding: 1rem; }
+.ai-orb {
+  width: 92px; height: 92px; border-radius: 50%;
+  background: radial-gradient(circle at 38% 32%, #f3fffd 0%, #9fe7df 22%, #3c7f90 55%, #121a24 78%);
+  box-shadow: 0 0 40px rgba(127, 224, 214, 0.25), inset 0 0 18px rgba(255, 255, 255, 0.15);
+  animation: ai-breathe 4.5s ease-in-out infinite;
+}
+.ai-orb-small { width: 22px; height: 22px; flex: none; box-shadow: 0 0 12px rgba(127, 224, 214, 0.3); }
+@keyframes ai-breathe { 0%, 100% { transform: scale(1); filter: brightness(0.9); } 50% { transform: scale(1.06); filter: brightness(1.15); } }
+.ai-greeting { margin: 0; font-size: clamp(1.4rem, 3.6vw, 2rem); font-weight: 500; color: #f1efe9; text-align: center; }
+
+.ai-log { width: min(680px, 100%); display: grid; gap: 1rem; }
+.ai-msg { margin: 0; max-width: 85%; line-height: 1.55; font-size: 1.05rem; }
+.ai-user { justify-self: end; background: #1b1f29; border: 1px solid #2a2f3b; padding: 0.7rem 1rem; border-radius: 18px 18px 4px 18px; }
+.ai-bot { display: flex; gap: 0.75rem; align-items: flex-start; color: #e9e7e2; }
+.ai-typing { display: inline-flex; gap: 5px; padding-top: 0.45rem; }
+.ai-typing i { width: 7px; height: 7px; border-radius: 50%; background: #8b8d96; animation: ai-dot 1.2s infinite ease-in-out; }
+.ai-typing i:nth-child(2) { animation-delay: 0.15s; }
+.ai-typing i:nth-child(3) { animation-delay: 0.3s; }
+@keyframes ai-dot { 0%, 80%, 100% { opacity: 0.25; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-3px); } }
+
+.ai-bottom { display: grid; justify-items: center; gap: 0.7rem; padding: 0 1rem 3.6rem; }
+.ai-suggest { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; width: min(680px, 100%); }
+.ai-suggest button {
+  background: #10131a; color: #c9c7c1; border: 1px solid #262a34; border-radius: 999px;
+  padding: 0.45rem 0.9rem; font-size: 0.92rem;
+}
+.ai-suggest button:hover { border-color: #3d6f78; color: #f1efe9; }
+.ai-input {
+  display: flex; align-items: center; gap: 0.4rem; width: min(680px, 100%);
+  background: #12151c; border: 1px solid #2a2f3b; border-radius: 26px; padding: 0.35rem 0.4rem 0.35rem 1.1rem;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+}
+.ai-input:focus-within { border-color: #3d7f88; }
+.ai-input input { flex: 1; background: transparent; border: 0; color: #f1efe9; font: inherit; font-size: 1.02rem; padding: 0.55rem 0; }
+.ai-input input:focus { outline: none; }
+.ai-input button {
+  width: 40px; height: 40px; border-radius: 50%; border: 0; padding: 0;
+  background: #e9e7e2; color: #07080b; font-size: 1.15rem; font-weight: 700;
+}
+.ai-input button:disabled { opacity: 0.35; }
+.ai-disclaimer { margin: 0; font-size: 0.78rem; color: #6c6f78; text-align: center; }
+
+/* ---------- act 2: the flashbang ---------- */
+.intro-flash { position: absolute; inset: 0; background: #000; }
+.intro-flash::after {
+  content: ""; position: absolute; inset: 0; background: #fffdf6; opacity: 0;
+  animation: flashbang 1.6s ease-out forwards;
+}
+@keyframes flashbang {
+  0% { opacity: 0; } 6% { opacity: 1; } 18% { opacity: 1; } 100% { opacity: 0; }
+}
+.is-reduced .intro-flash::after { animation: none; }
+
+/* ---------- act 3: the story ---------- */
+.story {
+  position: absolute; inset: 0; display: grid; place-items: center; align-content: center;
+  background: #000; padding: 2rem; cursor: pointer; outline: none;
+}
+.story-line {
+  margin: 0; max-width: 22em; text-align: center; font-size: clamp(1.5rem, 4.2vw, 2.6rem);
+  font-weight: 300; letter-spacing: 0.01em; line-height: 1.35; color: #ece9e2;
+  animation: story-in 0.7s ease-out both; transition: opacity 0.65s ease, filter 0.65s ease;
+}
+.story-line.is-out { opacity: 0; filter: blur(4px); }
+.story-line.is-ps { font-size: clamp(1.05rem, 2.6vw, 1.45rem); color: #f2c14e; font-style: italic; letter-spacing: 0.03em; }
+@keyframes story-in { from { opacity: 0; filter: blur(6px); } to { opacity: 1; filter: blur(0); } }
+.story-word { opacity: 0.12; transition: opacity 0.35s ease, text-shadow 0.6s ease; }
+.story-word.is-read { opacity: 1; text-shadow: 0 0 18px rgba(200, 235, 230, 0.25); }
+.story-glitch {
+  display: inline-block; color: #9fe7df;
+  text-shadow: -2px 0 rgba(255, 60, 90, 0.7), 2px 0 rgba(60, 200, 255, 0.7);
+  transform: translateX(1px) skewX(-6deg);
+}
+.story-hint {
+  position: absolute; bottom: 1.4rem; left: 0; right: 0; margin: 0; text-align: center;
+  font-size: 0.78rem; color: #4a4d55; letter-spacing: 0.05em;
+}
+.intro-leave .story { animation: story-leave 0.9s ease-in forwards; }
+@keyframes story-leave { to { background: #0d0f14; } }
+
+.is-reduced .ai-orb, .is-reduced .ai-typing i { animation: none; }
+.is-reduced .story-line { animation: none; filter: none; transition: none; }
+.is-reduced .story-word { transition: none; }
