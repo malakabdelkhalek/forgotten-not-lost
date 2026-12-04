@@ -6,7 +6,7 @@ import { createRequire } from 'node:module'
 import Anthropic from '@anthropic-ai/sdk'
 import {
   MAX_QUESTION, retrieve, outOfMemory, outOfMemoryAnswer, looksLikeInjection, refusalAnswer, templateAnswer,
-  SYSTEM, buildUserMessage, parseReply,
+  SYSTEM, buildUserMessage, parseReply, knownGraph,
 } from '../src/copilot/core.js'
 
 const require = createRequire(import.meta.url)
@@ -52,8 +52,10 @@ export function createHandler({ client = null, events = EVENTS, edges = EDGES, n
 
     if (looksLikeInjection(question)) return res.status(200).json({ ...refusalAnswer(lang), degraded: false, aiCalls: 0 })
 
-    const ctx = retrieve(question, { events, edges, currentId })
-    const degraded = (reason) => res.status(200).json({ ...templateAnswer(ctx, { lang, events, edges }), degraded: true, reason, aiCalls: 0 })
+    // No spoilers: only the past + the future memories this visitor has revealed.
+    const known = knownGraph(events, edges, body.revealed)
+    const ctx = retrieve(question, { events: known.events, edges: known.edges, currentId })
+    const degraded = (reason) => res.status(200).json({ ...templateAnswer(ctx, { lang, events: known.events, edges: known.edges }), degraded: true, reason, aiCalls: 0 })
 
     const ai = client || (process.env.ANTHROPIC_API_KEY
       ? new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY, timeout: 15_000, maxRetries: 1 })

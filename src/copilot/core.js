@@ -160,6 +160,17 @@ export function refusalAnswer(lang) {
   return { answer: text(lang).refuse, sources: [], uncertain: true }
 }
 
+/**
+ * No spoilers: the copilot only knows the past + the future memories this visitor has already revealed.
+ * revealed = array of event ids sent by the browser (unknown ids are ignored).
+ */
+export function knownGraph(events, edges, revealed = []) {
+  const r = new Set(Array.isArray(revealed) ? revealed.slice(0, 300).filter((x) => typeof x === 'string') : [])
+  const ev = events.filter((e) => !e.fictional || r.has(e.id))
+  const ids = new Set(ev.map((e) => e.id))
+  return { events: ev, edges: edges.filter((ed) => ids.has(ed.from) && ids.has(ed.to)) }
+}
+
 // Degraded mode: a template answer built straight from the graph (no LLM).
 export function templateAnswer(ctx, { lang = 'fr', events, edges }) {
   const L = text(lang)
