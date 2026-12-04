@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import fr from '../i18n/fr.json'
 import en from '../i18n/en.json'
-import { LINE_KEYS, STORY_YEAR, RUMBLE_WORDS, corrupt, rumbleYear, wordAt, glitchedYear, lineTiming, shouldShowIntro } from './script.js'
+import { LINE_KEYS, STORY_YEAR, RUMBLE_WORDS, corrupt, rumbleYear, wordAt, glitchedYear, lineTiming, shouldShowIntro, prosody } from './script.js'
 
 describe('intro script', () => {
   it('every line exists in FR and EN, is short, and ends with the hidden-room P.S.', () => {
@@ -38,5 +38,10 @@ describe('intro script', () => {
     expect(shouldShowIntro(false)).toBe(true)
     expect(shouldShowIntro(true, '')).toBe(false)
     expect(shouldShowIntro(true, '?intro')).toBe(true)
+  })
+  it('each sentence gets its own pace: short lines weigh, the last call is slowest, the P.S. is lighter', () => {
+    expect(prosody('intro.line5', 'Ne paniquez pas.').rate).toBeLessThan(1)
+    expect(prosody('intro.line9', 'Entrez. Souvenez-vous.').rate).toBeLessThan(prosody('intro.line5', 'Ne paniquez pas.').rate)
+    expect(prosody('intro.ps', 'P.S. Trouvez la salle cachée de 2026.').pitch).toBeGreaterThan(1)
   })
 })
