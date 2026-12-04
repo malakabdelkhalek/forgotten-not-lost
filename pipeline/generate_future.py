@@ -15,7 +15,7 @@ Usage (from the repo root):
   python pipeline/generate_future.py generate --mode offline --answers pipeline/out/answers.json
   python pipeline/generate_future.py apply                         # adds approved candidates to src/data + validates
 
-Options: --target 22 (number of future events) · --seed 7 · --max-rounds 6
+Options: --target 22 (number of future events) · --per-round 6 (smaller = longer chains) · --max-rounds 8 · --seed 7
 """
 import argparse
 import json
@@ -299,6 +299,24 @@ class Offline:
 
 
 # --------------------------------------------------------------------------- generation
+def pick_tips(tips, budget):
+    """Choose which open tips to extend this round, so the future grows in CHAINS up to 2046
+    instead of 20 one-step branches stuck in the early 2030s:
+    1. future tips first (extend what we just imagined → deeper branches),
+    2. then past tips, round-robin across domains (variety), most recent first."""
+    future = sorted([t for t in tips if t["year"] > LAST_PAST], key=lambda t: t["year"])
+    past = [t for t in tips if t["year"] <= LAST_PAST]
+    by_dom = defaultdict(list)
+    for t in sorted(past, key=lambda t: -t["year"]):
+        by_dom[t["domain"]].append(t)
+    mixed = []
+    while any(by_dom.values()):
+        for d in sorted(by_dom, key=lambda d: -len(by_dom[d])):
+            if by_dom[d]:
+                mixed.append(by_dom[d].pop(0))
+    return (future + mixed)[:budget]
+
+
 def slug(text):
     s = re.sub(r"[^a-z0-9]+", "_", text.lower().replace("[mock]", "")).strip("_")
     return "_".join(s.split("_")[:4]) or "memory"
@@ -321,6 +339,7 @@ def generate(args):
         tips = [e for e in pool if not children[e["id"]] and e["year"] < LAST_YEAR - 1]
         if not tips:
             break
+        tips = pick_tips(tips, args.per_round)
         jobs = []
         for m in merge_candidates(tips):
             jobs.append({"type": "merge", "parents": m["parents"], "similarity": m["similarity"]})
@@ -429,7 +448,8 @@ def main():
     g = sub.add_parser("generate")
     g.add_argument("--mode", choices=["mock", "llm", "offline"], default="mock")
     g.add_argument("--target", type=int, default=22)
-    g.add_argument("--max-rounds", type=int, default=6)
+    g.add_argument("--max-rounds", type=int, default=8)
+    g.add_argument("--per-round", type=int, default=6, help="tips extended per round (smaller = deeper chains)")
     g.add_argument("--seed", type=int, default=7)
     g.add_argument("--answers", default=None, help="offline mode: JSON list of answers")
     a = sub.add_parser("apply")
