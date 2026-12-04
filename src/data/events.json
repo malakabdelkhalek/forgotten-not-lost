@@ -205,7 +205,7 @@
       "https://en.wikipedia.org/wiki/2010_Copiap%C3%B3_mining_accident"
     ],
     "image": null,
-    "model": null,
+    "model": "/models/objects/e2010_chile_miners.glb",
     "fictional": false,
     "year_range": null,
     "confidence": null
@@ -416,7 +416,7 @@
       "https://news.mit.edu/2016/ligo-first-detection-gravitational-waves-0211"
     ],
     "image": null,
-    "model": null,
+    "model": "/models/objects/e2016_ligo.glb",
     "fictional": false,
     "year_range": null,
     "confidence": null
@@ -513,7 +513,7 @@
       "https://eur-lex.europa.eu/content/news/general-data-protection-regulation-GDPR-applies-from-25-May-2018.html"
     ],
     "image": null,
-    "model": null,
+    "model": "/models/objects/e2018_gdpr.glb",
     "fictional": false,
     "year_range": null,
     "confidence": null
@@ -608,7 +608,7 @@
       "https://www.pfizer.com/news/press-release/press-release-detail/pfizer-and-biontech-achieve-first-authorization-world"
     ],
     "image": null,
-    "model": null,
+    "model": "/models/objects/e2020_mrna_vaccine.glb",
     "fictional": false,
     "year_range": null,
     "confidence": null
@@ -627,7 +627,7 @@
       "https://www.nature.com/articles/s41586-021-03819-2"
     ],
     "image": null,
-    "model": null,
+    "model": "/models/objects/e2020_alphafold.glb",
     "fictional": false,
     "year_range": null,
     "confidence": null
@@ -646,7 +646,7 @@
       "https://www.carbonbrief.org/solar-is-now-cheapest-electricity-in-history-confirms-iea"
     ],
     "image": null,
-    "model": null,
+    "model": "/models/objects/e2020_solar_cheapest.glb",
     "fictional": false,
     "year_range": null,
     "confidence": null
@@ -724,7 +724,7 @@
       "https://www.nasa.gov/news-release/nasa-confirms-dart-mission-impact-changed-asteroids-motion-in-space"
     ],
     "image": null,
-    "model": null,
+    "model": "/models/objects/e2022_dart.glb",
     "fictional": false,
     "year_range": null,
     "confidence": null
@@ -743,7 +743,7 @@
       "https://www.history.com/this-day-in-history/chatgpt-released-openai"
     ],
     "image": null,
-    "model": null,
+    "model": "/models/objects/e2022_chatgpt.glb",
     "fictional": false,
     "year_range": null,
     "confidence": null
@@ -991,7 +991,7 @@
       "https://www.npr.org/2026/04/06/nx-s1-5773187/nasa-artemis-ii-moon-lunar-flyby"
     ],
     "image": null,
-    "model": null,
+    "model": "/models/objects/e2026_artemis2.glb",
     "fictional": false,
     "year_range": null,
     "confidence": null

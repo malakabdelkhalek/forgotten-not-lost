@@ -37,7 +37,7 @@ def lin(c):
     return tuple(v ** 2.2 for v in c)
 
 
-def mat(name, color, rough=0.5, metal=0.0, emit=None, strength=0.0):
+def mat(name, color, rough=0.5, metal=0.0, emit=None, strength=0.0, alpha=1.0):
     if name in M:
         return M[name]
     m = bpy.data.materials.new(name)
@@ -52,6 +52,13 @@ def mat(name, color, rough=0.5, metal=0.0, emit=None, strength=0.0):
     if emit is not None:
         b.inputs["Emission Color"].default_value = (*lin(emit), 1)
         b.inputs["Emission Strength"].default_value = strength
+    if alpha < 1.0:
+        b.inputs["Alpha"].default_value = alpha
+        for attr, val in (("surface_render_method", "BLENDED"), ("blend_method", "BLEND")):
+            try:
+                setattr(m, attr, val)
+            except (AttributeError, TypeError):
+                pass
     M[name] = m
     return m
 
@@ -94,6 +101,25 @@ def palette():
         mat(f"Icon{i}", c, 0.3, 0.0, emit=c, strength=1.4)
     for i, c in enumerate([(0.93, 0.47, 0.38), (0.36, 0.72, 0.55), (0.96, 0.76, 0.33), (0.42, 0.56, 0.92)]):
         mat(f"Base{i}", c, 0.4)
+    mat("VialGlass", (0.85, 0.92, 0.95), 0.05, 0.0, alpha=0.35)
+    mat("Liquid", (0.96, 0.86, 0.82), 0.3)
+    mat("CapBlue", (0.25, 0.38, 0.85), 0.3, 0.8)
+    mat("Rubber", (0.12, 0.12, 0.13), 0.7)
+    mat("KeyDark", (0.14, 0.14, 0.15), 0.6)
+    mat("ChatScreen", (0.92, 0.93, 0.95), 0.4, 0.0, emit=(0.92, 0.93, 0.95), strength=0.7)
+    mat("BubbleUser", (0.62, 0.86, 0.72), 0.4, 0.0, emit=(0.62, 0.86, 0.72), strength=0.6)
+    mat("BubbleBot", (0.98, 0.98, 0.98), 0.4, 0.0, emit=(0.98, 0.98, 0.98), strength=0.7)
+    mat("TextLine", (0.25, 0.27, 0.3), 0.6)
+    mat("RockLight", (0.55, 0.52, 0.48), 0.95)
+    mat("Red", (0.78, 0.15, 0.15), 0.45)
+    mat("Blue", (0.12, 0.25, 0.62), 0.45)
+    mat("EUBlue", (0.1, 0.2, 0.55), 0.35, 0.3)
+    mat("Moon", (0.72, 0.71, 0.68), 0.95)
+    mat("MoonDark", (0.42, 0.41, 0.4), 0.95)
+    mat("Ripple", (0.7, 0.62, 0.9), 0.35, 0.6)
+    mat("Sun", (1.0, 0.8, 0.35), 0.4, 0.0, emit=(1.0, 0.75, 0.3), strength=3.0)
+    for i, c in enumerate([(0.05, 0.32, 0.85), (0.4, 0.75, 0.95), (0.98, 0.85, 0.25), (0.98, 0.5, 0.2)]):
+        mat(f"Conf{i}", c, 0.35)
     for i, c in enumerate([(0.45, 1.0, 0.92), (0.25, 0.85, 0.75), (0.85, 1.0, 1.0), (0.55, 1.0, 0.65)]):
         mat(f"Art{i}", c, 0.3, 0.0, emit=c, strength=3.0)
 
@@ -232,10 +258,10 @@ def text(s, loc, size, extrude, m, rot=(0, 0, 0)):
     return o
 
 
-def finish(name, extra=()):
-    """Apply modifiers, join every part made since the last finish() into one object, smooth by angle."""
-    objs = list(PARTS) + list(extra)
-    PARTS.clear()
+def finish(name, extra=(), start=0):
+    """Apply modifiers, join the parts made since the last finish() (or since index `start`) into one object."""
+    objs = list(PARTS[start:]) + list(extra)
+    del PARTS[start:]
     bpy.ops.object.select_all(action="DESELECT")
     for o in objs:
         o.select_set(True)
@@ -521,8 +547,339 @@ def jwst():
     return finish("e2022_jwst")
 
 
-BUILDERS = [smartphone, coin, falcon, goban, ingenuity, seed_vault, crispr, jwst]
-WALL = {"e2012_crispr", "e2022_jwst"}
+def mrna():
+    """2020: the first mRNA vaccines. A vial and a syringe on a tray; the messenger strand above."""
+    box((0, 0, 0.01), (0.5, 0.3, 0.02), "White", bevel=0.008)
+    vx, vy = -0.12, 0.03
+    cyl((vx, vy, 0.1), 0.055, 0.16, "VialGlass", seg=40)
+    cyl((vx, vy, 0.07), 0.049, 0.09, "Liquid", seg=40)
+    cyl((vx, vy, 0.12), 0.0565, 0.07, "White", seg=40)
+    cyl((vx, vy, 0.12), 0.057, 0.012, "CapBlue", seg=40)
+    cyl((vx, vy, 0.195), 0.055, 0.03, "VialGlass", seg=40, r2=0.025)
+    cyl((vx, vy, 0.22), 0.025, 0.02, "VialGlass", seg=24)
+    cyl((vx, vy, 0.245), 0.032, 0.035, "Alu", seg=32, bevel=0.003)
+    cyl((vx, vy, 0.266), 0.028, 0.008, "CapBlue", seg=32, bevel=0.002)
+    sy, sz = -0.07, 0.04
+    rx = (0, math.pi / 2, 0)
+    cyl((0.08, sy, sz), 0.018, 0.2, "VialGlass", rot=rx, seg=32)
+    cyl((0.13, sy, sz), 0.014, 0.1, "Liquid", rot=rx, seg=24)
+    cyl((0.075, sy, sz), 0.0165, 0.012, "Rubber", rot=rx, seg=24)
+    cyl((0.01, sy, sz), 0.006, 0.13, "White", rot=rx, seg=12)
+    cyl((-0.058, sy, sz), 0.02, 0.006, "White", rot=rx, seg=24)
+    box((-0.02, sy, sz), (0.006, 0.075, 0.02), "White", bevel=0.002)
+    cyl((0.19, sy, sz), 0.012, 0.02, "VialGlass", rot=rx, seg=16, r2=0.006)
+    rod((0.2, sy, sz), (0.3, sy, sz), 0.0018, "Steel", seg=8)
+    # the messenger: a single strand rising above the vial
+    pts, n = [], 70
+    for i in range(n + 1):
+        t = i / n
+        a = t * 2 * math.pi * 1.6
+        pts.append((vx + 0.06 * math.cos(a), vy + 0.06 * math.sin(a), 0.32 + 0.24 * t))
+    tube(pts, 0.008, "Gold")
+    for i in range(0, n, 5):
+        x, y, z = pts[i]
+        rod((x, y, z), (vx + (x - vx) * 0.35, vy + (y - vy) * 0.35, z), 0.006, f"Base{(i // 5) % 4}", seg=8)
+    return finish("e2020_mrna_vaccine")
+
+
+def laptop_chat():
+    """2022: ChatGPT arrives. A laptop with a chat on screen, a speech bubble rising from it."""
+    box((0, 0.02, 0.012), (0.42, 0.3, 0.018), "Alu", bevel=0.006)
+    box((0, 0.045, 0.0215), (0.37, 0.15, 0.002), "Carbon")
+    for i in range(12):
+        for j in range(4):
+            box((-0.165 + i * 0.03, 0.0 + j * 0.031, 0.0235), (0.024, 0.025, 0.004), "KeyDark", bevel=0.001)
+    box((0, -0.08, 0.0215), (0.13, 0.07, 0.001), "Steel")
+    mark = len(PARTS)   # lid, built upright then opened
+    box((0, 0.006, 0.135), (0.42, 0.012, 0.27), "Alu", bevel=0.006)
+    box((0, -0.0005, 0.135), (0.4, 0.002, 0.255), "Glass")
+    box((0, -0.002, 0.14), (0.37, 0.002, 0.22), "ChatScreen")
+    bubbles = [(1, 0.22, 0.15, 0.03, 1), (-1, 0.165, 0.25, 0.062, 3), (1, 0.11, 0.12, 0.03, 1), (-1, 0.068, 0.2, 0.034, 0)]
+    for side, z, w, h, lines in bubbles:
+        x = side * (0.17 - w / 2)
+        box((x, -0.0035, z), (w, 0.002, h), "BubbleUser" if side > 0 else "BubbleBot", bevel=0.0008)
+        for k in range(lines):
+            lw = w * (0.8 if k < lines - 1 or lines == 1 else 0.5)
+            box((x - (w - lw) / 2 + 0.006, -0.0048, z + h / 2 - 0.012 - k * 0.017), (lw - 0.02, 0.001, 0.006), "TextLine")
+        if lines == 0:
+            for k in range(3):
+                cyl((x - 0.03 + k * 0.014, -0.0048, z), 0.0045, 0.002, "TextLine", rot=(math.pi / 2, 0, 0), seg=12)
+    box((0, -0.0035, 0.042), (0.33, 0.002, 0.022), "BubbleBot", bevel=0.0008)
+    lid = finish("lid", start=mark)
+    place(lid, (0, 0.17, 0.021), (math.radians(-14), 0, 0))
+    bx, by, bz = 0.15, 0.02, 0.43
+    prism([(bx + x, by + 0.015, bz + z) for x, z in rounded_rect(0.17, 0.1, 0.035)], (0, -0.03, 0), "White", bevel=0.006)
+    prism([(bx - 0.05, by + 0.012, bz - 0.04), (bx - 0.015, by + 0.012, bz - 0.04), (bx - 0.07, by + 0.012, bz - 0.085)],
+          (0, -0.024, 0), "White", bevel=0.004)
+    for k in range(3):
+        sphere((bx - 0.035 + k * 0.035, by - 0.017, bz), 0.011, "Ink", seg=16, rings=10)
+    return finish("e2022_chatgpt", extra=[lid])
+
+
+def dart():
+    """2022: we nudge an asteroid. Didymos, its moonlet Dimorphos, and the DART probe hitting it."""
+    cyl((0, 0, 0.01), 0.2, 0.02, "Carbon", seg=48, bevel=0.004)
+    rod((0, 0, 0.02), (0, 0, 0.22), 0.008, "Steel")
+    rock((0, 0, 0.33), 0.13, "Rock", scale=(1, 1, 0.85), strength=0.035, noise=0.07, sub=5)
+    rnd = random.Random(22)
+    for _ in range(9):
+        v = Vector((rnd.uniform(-1, 1), rnd.uniform(-1, 1), rnd.uniform(-0.8, 1))).normalized()
+        rock(tuple(Vector((0, 0, 0.33)) + v * Vector((0.13, 0.13, 0.11))), rnd.uniform(0.014, 0.028), "RockLight",
+             strength=0.01, noise=0.03, sub=2)
+    torus((0, 0, 0.36), 0.245, 0.0018, "Steel", rot=(math.radians(-8), math.radians(12), 0), seg=96)
+    dm = Vector((0.24, -0.02, 0.41))
+    rock(tuple(dm), 0.05, "RockLight", scale=(1.15, 1, 0.9), strength=0.015, noise=0.04, sub=4)
+    hit = Vector((-0.6, -0.7, 0.25)).normalized()
+    imp = dm + hit * 0.05
+    sphere(tuple(imp), 0.018, "Glint", seg=16, rings=10)
+    for _ in range(26):   # ejecta plume, thrown out away from the impact
+        d = (-hit + Vector((rnd.uniform(-0.6, 0.6), rnd.uniform(-0.6, 0.6), rnd.uniform(-0.4, 0.6)))).normalized()
+        p = dm + d * rnd.uniform(0.07, 0.2)
+        rock(tuple(p), rnd.uniform(0.004, 0.011), "RockLight", strength=0.004, noise=0.02, sub=1)
+    mark = len(PARTS)   # the probe, a little before contact
+    box((0, 0, 0), (0.034, 0.034, 0.03), "Copper", bevel=0.003)
+    for side in (-1, 1):
+        rod((0, side * 0.017, 0), (0, side * 0.03, 0), 0.002, "Steel", seg=8)
+        cyl((0, side * 0.075, 0), 0.012, 0.09, "Solar", rot=(math.pi / 2, 0, 0), seg=16)
+        box((0, side * 0.075, -0.006), (0.04, 0.09, 0.002), "Solar")
+    cyl((0.02, 0, 0), 0.014, 0.006, "Alu", rot=(0, math.pi / 2, 0), seg=20)
+    probe = finish("probe", start=mark)
+    pos = imp + hit * 0.07
+    yaw = math.atan2(-hit.y, -hit.x)
+    pitch = -math.asin(-hit.z)
+    place(probe, tuple(pos), (0, pitch, yaw))
+    return finish("e2022_dart", extra=[probe])
+
+
+def solar():
+    """2020: solar becomes the cheapest electricity in history. A tilted array under a small sun."""
+    for i in range(3):
+        for j in range(2):
+            cx, cy = -0.18 + i * 0.18, -0.058 + j * 0.116
+            box((cx, cy, 0), (0.17, 0.11, 0.008), "Alu", bevel=0.002)
+            for a in range(6):
+                for b in range(4):
+                    box((cx - 0.07 + a * 0.028, cy - 0.04 + b * 0.0267, 0.0045), (0.026, 0.025, 0.002), "Solar")
+    panel = finish("panel")
+    tilt = math.radians(28)
+    place(panel, (0, 0, 0.21), (tilt, 0, 0))
+    fy, fz = -0.116 * math.cos(tilt), 0.21 - 0.116 * math.sin(tilt)
+    by, bz = 0.116 * math.cos(tilt), 0.21 + 0.116 * math.sin(tilt)
+    for x in (-0.22, 0.22):
+        rod((x, fy, 0.012), (x, fy, fz - 0.006), 0.008, "Steel")
+        rod((x, by, 0.012), (x, by, bz - 0.006), 0.008, "Steel")
+        box((x, 0, 0.006), (0.03, 0.3, 0.012), "DarkMetal", bevel=0.002)
+    sun = Vector((0.2, 0.2, 0.56))
+    rod((0.22, by, bz), tuple(sun), 0.004, "Steel")
+    sphere(tuple(sun), 0.055, "Sun", seg=32, rings=16)
+    for k in range(14):
+        z = 1 - 2 * (k + 0.5) / 14
+        a = k * 2.39996
+        d = Vector((math.sqrt(1 - z * z) * math.cos(a), math.sqrt(1 - z * z) * math.sin(a), z))
+        cyl(tuple(sun + d * 0.085), 0.008, 0.04, "Sun", seg=10, r2=0.0)
+        PARTS[-1].rotation_mode = "QUATERNION"
+        PARTS[-1].rotation_quaternion = d.to_track_quat("Z", "Y")
+    return finish("e2020_solar_cheapest", extra=[panel])
+
+
+def fenix():
+    """2010: 33 miners brought back to the surface. The Fénix capsule rising from the shaft, the winch above."""
+    rock((0, 0, 0), 0.42, "Rock", scale=(1, 1, 0.14), strength=0.03, noise=0.08, sub=5)
+    cyl((0, 0, 0.055), 0.11, 0.012, "Ink", seg=40)
+    torus((0, 0, 0.06), 0.112, 0.012, "Concrete", seg=40)
+    z0, z1, r = 0.08, 0.52, 0.075
+    cyl((0, 0, (z0 + z1) / 2), r, z1 - z0, "White", seg=40)
+    cyl((0, 0, 0.15), r + 0.0008, 0.07, "Red", seg=40)
+    cyl((0, 0, 0.4), r + 0.0008, 0.05, "Blue", seg=40)
+    sphere((0, 0, z1), r, "White", scale=(1, 1, 0.45), seg=40, rings=16)
+    cyl((0, 0, z0), r * 0.9, 0.02, "DarkMetal", seg=40)
+    box((0, -r + 0.002, 0.3), (0.06, 0.006, 0.16), "Steel", bevel=0.002)
+    box((0, -r - 0.001, 0.33), (0.03, 0.004, 0.05), "Glass", bevel=0.002)
+    for k in range(4):
+        a = math.pi / 4 + k * math.pi / 2
+        c, s_ = math.cos(a), math.sin(a)
+        rod((c * 0.084, s_ * 0.084, z0 + 0.01), (c * 0.084, s_ * 0.084, z1 - 0.01), 0.005, "Steel", seg=8)
+        for z in (z0 + 0.03, z1 - 0.03):
+            torus((c * 0.092, s_ * 0.092, z), 0.012, 0.004, "DarkMetal", rot=(math.pi / 2, 0, a + math.pi / 2), seg=16)
+    torus((0, 0, z1 + 0.05), 0.016, 0.004, "Steel", rot=(math.pi / 2, 0, 0), seg=16)
+    top = Vector((0.05, 0, 0.84))
+    for foot in ((-0.3, -0.06, 0.04), (-0.3, 0.06, 0.04), (0.3, -0.06, 0.04), (0.3, 0.06, 0.04)):
+        rod(foot, tuple(top), 0.01, "DarkMetal", seg=10)
+    torus(tuple(top), 0.05, 0.008, "DarkMetal", rot=(math.pi / 2, 0, 0), seg=32)
+    cyl(tuple(top), 0.012, 0.03, "Steel", rot=(math.pi / 2, 0, 0), seg=16)
+    rod((0, 0, 0.84), (0, 0, z1 + 0.066), 0.0025, "Steel", seg=8)
+    rod((0.1, 0, 0.84), (0.27, 0, 0.1), 0.0025, "Steel", seg=8)
+    cyl((0.27, 0, 0.08), 0.03, 0.08, "Red", rot=(math.pi / 2, 0, 0), seg=24, bevel=0.003)
+    box((0, -0.29, 0.07), (0.1, 0.03, 0.05), "Ink", bevel=0.004)
+    text("33", (0, -0.306, 0.07), 0.04, 0.003, "Gold", rot=(math.pi / 2, 0, 0))
+    return finish("e2010_chile_miners")
+
+
+def star_pts(cx, y, cz, R, r):
+    return [(cx + (R if i % 2 == 0 else r) * math.sin(i * math.pi / 5), y, cz + (R if i % 2 == 0 else r) * math.cos(i * math.pi / 5))
+            for i in range(10)]
+
+
+def gdpr():
+    """2018: the GDPR. A blue padlock inside the ring of twelve gold stars."""
+    cyl((0, 0, 0.02), 0.17, 0.04, "OakDark", seg=48, bevel=0.006)
+    zb = 0.05
+    prism([(x, 0.04, zb + 0.09 + z) for x, z in rounded_rect(0.22, 0.18, 0.03)], (0, -0.08, 0), "EUBlue", bevel=0.008)
+    cyl((0, -0.041, zb + 0.1), 0.032, 0.004, "Gold", rot=(math.pi / 2, 0, 0), seg=32)
+    cyl((0, -0.0435, zb + 0.105), 0.011, 0.004, "Ink", rot=(math.pi / 2, 0, 0), seg=16)
+    box((0, -0.0435, zb + 0.088), (0.009, 0.004, 0.026), "Ink")
+    pts = [(-0.065, 0, zb + 0.17), (-0.065, 0, zb + 0.26)]
+    for i in range(1, 24):
+        a = math.pi - math.pi * i / 24
+        pts.append((0.065 * math.cos(a), 0, zb + 0.26 + 0.065 * math.sin(a)))
+    pts += [(0.065, 0, zb + 0.26), (0.065, 0, zb + 0.17)]
+    tube(pts, 0.017, "Steel")
+    c = Vector((0, 0.08, 0.3))
+    torus(tuple(c), 0.23, 0.003, "Gold", rot=(math.pi / 2, 0, 0), seg=96)
+    for k in range(12):
+        a = k * math.pi / 6
+        prism(star_pts(c.x + 0.23 * math.cos(a), c.y + 0.006, c.z + 0.23 * math.sin(a), 0.032, 0.013), (0, -0.012, 0), "Gold",
+              bevel=0.002)
+    rod((0, 0.08, 0.04), (0, 0.08, 0.07), 0.006, "Gold")
+    return finish("e2018_gdpr")
+
+
+def artemis():
+    """2026: Artemis II, humans return around the Moon. Orion on its free-return loop around a cratered Moon."""
+    cyl((0, 0, 0.01), 0.18, 0.02, "Carbon", seg=48, bevel=0.004)
+    rod((0, 0, 0.02), (0, 0, 0.2), 0.008, "Steel")
+    mc = Vector((0, 0, 0.36))
+    rock(tuple(mc), 0.16, "Moon", strength=0.01, noise=0.06, sub=5)
+    rnd = random.Random(26)
+    for k in range(16):
+        n = Vector((rnd.uniform(-1, 1), rnd.uniform(-1, 1), rnd.uniform(-0.6, 1))).normalized()
+        q = n.to_track_quat("Z", "Y")
+        if k < 4:
+            sphere(tuple(mc + n * 0.147), rnd.uniform(0.045, 0.07), "MoonDark", scale=(1, 1, 0.12), rot=q.to_euler(), seg=24, rings=10)
+        else:
+            torus(tuple(mc + n * 0.162), rnd.uniform(0.012, 0.03), 0.004, "MoonDark", rot=q.to_euler(), seg=24)
+    path = []
+    for i in range(34):
+        a = math.radians(-60 + i * 8.5)
+        p = Vector((-0.05 + 0.27 * math.cos(a), 0.2 * math.sin(a), 0))
+        p = Euler((math.radians(18), 0, math.radians(25))).to_matrix() @ p
+        path.append(mc + p)
+        sphere(tuple(mc + p), 0.005, "Glint" if i % 3 == 0 else "White", seg=10, rings=6)
+    mark = len(PARTS)   # Orion: crew module, heat shield, service module, four wings
+    cyl((0, 0, 0.03), 0.045, 0.05, "Alu", seg=32, r2=0.016, bevel=0.002)
+    cyl((0, 0, 0.003), 0.047, 0.006, "Copper", seg=32)
+    cyl((0, 0, -0.03), 0.04, 0.054, "White", seg=32)
+    cyl((0, 0, -0.065), 0.012, 0.02, "DarkMetal", seg=16, r2=0.02)
+    for k in range(4):
+        a = math.pi / 4 + k * math.pi / 2
+        box((0.09 * math.cos(a), 0.09 * math.sin(a), -0.03), (0.1, 0.03, 0.003), "Solar", rot=(0, 0, a))
+    orion = finish("orion", start=mark)
+    end = path[-1]
+    place(orion, tuple(end + Vector((0.03, -0.03, 0.03))), (math.radians(65), 0, math.radians(30)))
+    return finish("e2026_artemis2", extra=[orion])
+
+
+def ligo():
+    """2016: we 'hear' gravitational waves. Two black holes merging, ripples spreading, the L-shaped detector."""
+    yc = -0.1
+    for side in (-1, 1):
+        p = (side * 0.055, yc - 0.03, 0.0)
+        sphere(p, 0.04, "Glass", seg=32, rings=16)
+        torus(p, 0.058, 0.004, "Glint", rot=(math.radians(70), math.radians(side * 20), 0), seg=40)
+    rings = [(0.14, 0.011, "Gold"), (0.22, 0.009, "Gold"), (0.3, 0.008, "Steel"), (0.38, 0.007, "Ripple"),
+             (0.47, 0.006, "Ripple"), (0.57, 0.005, "Ripple"), (0.68, 0.004, "Ripple")]
+    for i, (R, r, m) in enumerate(rings):
+        seg = []
+        for k in range(97):
+            a = 2 * math.pi * k / 96
+            x, z = R * math.cos(a), R * math.sin(a)
+            y = yc + 0.035 * math.sin(i * 1.3 + a * 2)
+            if abs(z) < 0.37 and abs(x) < 0.72:
+                seg.append((x, y, z))
+            elif len(seg) > 2:
+                tube(seg, r, m, res=2)
+                seg = []
+            else:
+                seg = []
+        if len(seg) > 2:
+            tube(seg, r, m, res=2)
+    cx, cz, L = 0.4, 0.22, 0.28
+    box((cx, -0.07, cz), (0.05, 0.04, 0.05), "White", bevel=0.004)
+    rod((cx, -0.07, cz), (cx + L, -0.07, cz), 0.009, "Alu")
+    rod((cx, -0.07, cz), (cx, -0.07, cz + L), 0.009, "Alu")
+    box((cx + L, -0.07, cz), (0.03, 0.03, 0.03), "White", bevel=0.003)
+    box((cx, -0.07, cz + L), (0.03, 0.03, 0.03), "White", bevel=0.003)
+    rod((cx, -0.085, cz), (cx + L, -0.085, cz), 0.003, "Glint", seg=8)
+    rod((cx, -0.085, cz), (cx, -0.085, cz + L), 0.003, "Glint", seg=8)
+    chirp = []
+    for k in range(160):
+        t = k / 159
+        x = -0.7 + 1.4 * t
+        amp = 0.006 + 0.034 * t ** 3
+        ph = 2 * math.pi * (6 * t + 18 * t ** 3)
+        chirp.append((x, -0.06, -0.45 + amp * math.sin(ph)))
+    tube(chirp, 0.005, "Glint", res=2)
+    return finish("e2016_ligo")
+
+
+def catmull(pts, n=8):
+    out = []
+    P = [pts[0]] + pts + [pts[-1]]
+    for i in range(1, len(P) - 2):
+        p0, p1, p2, p3 = (Vector(P[j]) for j in (i - 1, i, i + 1, i + 2))
+        for k in range(n):
+            t = k / n
+            out.append(tuple(0.5 * ((2 * p1) + (-p0 + p2) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t * t
+                                    + (-p0 + 3 * p1 - 3 * p2 + p3) * t ** 3)))
+    out.append(tuple(pts[-1]))
+    return out
+
+
+def helix(a, b, radius=0.045, turns=3.5, n=110):
+    a, b = Vector(a), Vector(b)
+    ax = (b - a).normalized()
+    u = ax.cross(Vector((0, 1, 0)))
+    if u.length < 1e-3:
+        u = ax.cross(Vector((1, 0, 0)))
+    u.normalize()
+    v = ax.cross(u)
+    return [tuple(a + (b - a) * (i / n) + radius * (math.cos(2 * math.pi * turns * i / n) * u + math.sin(2 * math.pi * turns * i / n) * v))
+            for i in range(n + 1)]
+
+
+def alphafold():
+    """2020: AlphaFold predicts protein shapes. A folded chain in AlphaFold's confidence colours."""
+    y = -0.15
+    h1 = helix((-0.62, y, 0.26), (-0.3, y + 0.03, 0.34))
+    h2 = helix((0.12, y - 0.02, -0.3), (0.5, y + 0.02, -0.08))
+    h3 = helix((0.24, y - 0.03, 0.38), (0.6, y, 0.22), turns=3)
+    tube(h1, 0.016, "Conf0")
+    tube(h2, 0.016, "Conf1")
+    tube(h3, 0.016, "Conf0")
+    strands = [(-0.17, -0.3, 0.12, 1), (-0.07, 0.12, -0.3, -1), (0.03, -0.3, 0.12, 1)]
+    for x, za, zb, d in strands:
+        z0, z1 = min(za, zb), max(za, zb)
+        body_end = zb - d * 0.05
+        box((x, y, (za + body_end) / 2), (0.05, 0.01, abs(body_end - za)), "Conf1", bevel=0.002)
+        prism([(x - 0.042, y + 0.005, body_end), (x + 0.042, y + 0.005, body_end), (x, y + 0.005, zb)], (0, -0.01, 0), "Conf1",
+              bevel=0.002)
+    loops = [
+        ([(-0.7, y + 0.05, 0.05), (-0.68, y, 0.18), h1[0]], "Conf3"),
+        ([h1[-1], (-0.22, y - 0.05, 0.3), (-0.2, y - 0.02, 0.2), (-0.17, y, 0.12 + 0.0)], "Conf2"),
+        ([(-0.17, y, -0.3), (-0.12, y - 0.06, -0.38), (-0.07, y, -0.3)], "Conf1"),
+        ([(-0.07, y, 0.12), (-0.02, y - 0.06, 0.2), (0.03, y, 0.12)], "Conf1"),
+        ([(0.03, y, -0.3), (0.07, y - 0.06, -0.4), h2[0]], "Conf2"),
+        ([h2[-1], (0.62, y - 0.06, 0.02), (0.68, y, 0.15), (0.64, y - 0.04, 0.3), h3[-1]], "Conf2"),
+        ([h3[0], (0.14, y - 0.05, 0.42), (0.08, y + 0.02, 0.3), (0.16, y - 0.04, 0.2)], "Conf3"),
+    ]
+    for pts, m in loops:
+        tube(catmull([tuple(p) for p in pts]), 0.007, m)
+    return finish("e2020_alphafold")
+
+
+BUILDERS = [smartphone, coin, falcon, goban, ingenuity, seed_vault, crispr, jwst,
+            mrna, laptop_chat, dart, solar, fenix, gdpr, artemis, ligo, alphafold]
+WALL = {"e2012_crispr", "e2022_jwst", "e2016_ligo", "e2020_alphafold"}
 
 
 # ----------------------------------------------------------------------------- export + preview
@@ -594,7 +951,10 @@ def main():
     palette()
     os.makedirs(OUT_DIR, exist_ok=True)
     objs = []
+    only = ARGS[ARGS.index("--only") + 1].split(",") if "--only" in ARGS else None
     for build in BUILDERS:
+        if only and build.__name__ not in only:
+            continue
         o = build()
         export(o)
         objs.append(o)
