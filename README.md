@@ -3,7 +3,7 @@
 
 > You typed something into an obscure AI and woke up in 2046. You saw everything — then came back, and the memories started fading. This is the museum you built before you forgot.
 
-🔗 **Live site:** `TODO (Vercel URL)` · 🧭 Team: Youssef, Malak, Ahmed (TEK-UP, Ariana, Tunisia)
+🔗 **Live site:** **[forgotten-not-lost-nine.vercel.app](https://forgotten-not-lost-nine.vercel.app)** · 🧭 Team: Youssef, Malak, Ahmed (TEK-UP, Ariana, Tunisia)
 
 ## What it is
 - A **3D museum**: one room per year from 2006 to 2046; paintings, pedestals, statues and cracked plaques are exhibits.
